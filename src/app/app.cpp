@@ -18,6 +18,7 @@
 #include "sound_player.h"
 #include "base_viewmodel.h"
 #include "theme.h"
+#include "timer_alerts.h"
 #include "toast.h"
 
 #include <cstdlib>
@@ -350,6 +351,9 @@ int Application::run() {
     LOG_INFO("data dir: {}", app_services.store.root().string());
     load_content(app_services.content, assets, app_services.store);
     app_services.sound.set_player(make_sound_player());
+
+    // Load the timers before any screen can show them.
+    TimerAlerts timer_alerts(view_model, assets, app_services);
 
     ScreenManager screen_manager(view_model, assets, app_services);
     screen_manager.start();

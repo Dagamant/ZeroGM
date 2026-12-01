@@ -54,6 +54,11 @@ void HomeScreen::build_content(lv_obj_t* content) {
         item.icon = tool_icon(tool.page);
         item.title = std::string(1, tool.shortcut) + "  " + tool.name;
         item.subtitle = tool.summary;
+        if (tool.page == model::AppPage::Timers) {
+            if (const auto running = view_model().table_tools().running_count(); running > 0) {
+                item.subtitle = std::to_string(running) + (running == 1 ? " timer running" : " timers running");
+            }
+        }
         if (!tool.available) {
             item.badge = tool.milestone;
             item.dimmed = true;
