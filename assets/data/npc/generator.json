@@ -60,21 +60,6 @@
       "hub": "name"
     },
     {
-      "key": "people",
-      "label": "People",
-      "option": "people"
-    },
-    {
-      "key": "gender",
-      "label": "Gender",
-      "option": "gender"
-    },
-    {
-      "key": "age",
-      "label": "Age",
-      "option": "age"
-    },
-    {
       "key": "role",
       "label": "Role",
       "table": "npc.role.$role",
@@ -100,6 +85,12 @@
       "table": "npc.trait"
     },
     {
+      "key": "wants",
+      "label": "Wants",
+      "table": "npc.wants.$tone",
+      "hub": "wants"
+    },
+    {
       "key": "voice",
       "label": "Voice",
       "table": "npc.voice",
@@ -110,12 +101,6 @@
           "full"
         ]
       }
-    },
-    {
-      "key": "wants",
-      "label": "Wants",
-      "table": "npc.wants.$tone",
-      "hub": "wants"
     },
     {
       "key": "secret",
@@ -158,6 +143,21 @@
           "full"
         ]
       }
+    },
+    {
+      "key": "people",
+      "label": "People",
+      "option": "people"
+    },
+    {
+      "key": "gender",
+      "label": "Gender",
+      "option": "gender"
+    },
+    {
+      "key": "age",
+      "label": "Age",
+      "option": "age"
     }
   ]
 }

@@ -10,6 +10,7 @@
 #include "dice_screen.h"
 #include "gallery_screen.h"
 #include "home_screen.h"
+#include "npc_screen.h"
 #include "placeholder_screen.h"
 #include "tables_screen.h"
 #include "timers_screen.h"
@@ -97,6 +98,7 @@ std::unique_ptr<screen::BaseScreen> ScreenManager::create_screen(model::AppPage 
         case model::AppPage::Campaign:
             return std::make_unique<screen::CampaignScreen>(view_model_, assets_, services_);
         case model::AppPage::Npcs:
+            return std::make_unique<screen::NpcScreen>(view_model_, assets_, services_);
         case model::AppPage::Dungeons:
             return std::make_unique<screen::PlaceholderScreen>(page, view_model_, assets_, services_);
     }

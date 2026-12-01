@@ -98,7 +98,7 @@ Notes for running a campaign, organised by type.
 - Session log with quick timestamped notes during play.
 - Export and import a campaign as Markdown/JSON for backup and editing on a computer.
 
-## M5: NPC generator
+## M5: NPC generator (done)
 
 System-agnostic NPC generation with selectable options.
 

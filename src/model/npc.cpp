@@ -643,7 +643,7 @@ campaign::Entry Engine::to_entry(const Npc& npc) const {
         const auto it = npc.picks.find(option.key);
         if (it == npc.picks.end()) continue;
         if (const auto* choice = option.find(it->second)) {
-            tags += (tags.empty() ? "" : ", ") + lower(choice->name);
+            tags += (tags.empty() ? "" : ", ") + campaign::slugify(choice->name);
         }
     }
     entry.tags = campaign::parse_tags(tags);
