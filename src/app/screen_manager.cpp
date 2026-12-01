@@ -6,8 +6,9 @@
 
 #include "screen_manager.h"
 
-#include "apple_screen.h"
-#include "butter_screen.h"
+#include "gallery_screen.h"
+#include "home_screen.h"
+#include "placeholder_screen.h"
 
 namespace app {
 namespace {
@@ -30,8 +31,10 @@ void current_page_observer(lv_observer_t* observer, lv_subject_t* subject) {
 
 } // namespace
 
-ScreenManager::ScreenManager(viewmodel::BaseViewModel& view_model, AssetManager& assets)
-    : view_model_(view_model), assets_(assets) {}
+ScreenManager::ScreenManager(viewmodel::BaseViewModel& view_model,
+                             AssetManager& assets,
+                             services::Services& services)
+    : view_model_(view_model), assets_(assets), services_(services) {}
 
 ScreenManager::~ScreenManager() {
     lv_async_call_cancel(flush_requested_page_async, this);
@@ -53,18 +56,6 @@ void ScreenManager::start() {
                                                          nullptr);
 }
 
-void ScreenManager::show_apple_screen() {
-    load_screen(std::make_unique<screen::AppleScreen>(view_model_, assets_));
-    loaded_page_ = model::AppPage::Apple;
-    has_loaded_page_ = true;
-}
-
-void ScreenManager::show_butter_screen() {
-    load_screen(std::make_unique<screen::ButterScreen>(view_model_, assets_));
-    loaded_page_ = model::AppPage::Butter;
-    has_loaded_page_ = true;
-}
-
 void ScreenManager::request_page(model::AppPage page) {
     requested_page_ = page;
 
@@ -82,12 +73,35 @@ void ScreenManager::flush_requested_page() {
         return;
     }
 
-    if (requested_page_ == model::AppPage::Butter) {
-        show_butter_screen();
-        return;
-    }
+    load_screen(create_screen(requested_page_));
+    loaded_page_ = requested_page_;
+    has_loaded_page_ = true;
+}
 
-    show_apple_screen();
+std::unique_ptr<screen::BaseScreen> ScreenManager::create_screen(model::AppPage page) {
+    switch (page) {
+        case model::AppPage::Home:
+            return std::make_unique<screen::HomeScreen>(view_model_, assets_, services_);
+        case model::AppPage::Gallery:
+            return std::make_unique<screen::GalleryScreen>(view_model_, assets_, services_);
+        case model::AppPage::Dice:
+        case model::AppPage::Tables:
+        case model::AppPage::Campaign:
+        case model::AppPage::Npcs:
+        case model::AppPage::Dungeons:
+        case model::AppPage::Timers:
+            return std::make_unique<screen::PlaceholderScreen>(page, view_model_, assets_, services_);
+    }
+    return std::make_unique<screen::HomeScreen>(view_model_, assets_, services_);
+}
+
+bool ScreenManager::handle_key(uint32_t key, bool long_pressed) {
+    // Ignore keys while a page switch is pending so they do not land on the
+    // screen that is about to be replaced.
+    if (page_switch_scheduled_ || !current_screen_) {
+        return false;
+    }
+    return current_screen_->handle_key(key, long_pressed);
 }
 
 lv_obj_t* ScreenManager::current_screen() const {

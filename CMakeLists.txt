@@ -6,7 +6,7 @@
 
 cmake_minimum_required(VERSION 3.31)
 
-project(template_app VERSION 0.2.1 LANGUAGES C CXX)
+project(zerogm VERSION 0.1.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -20,7 +20,7 @@ set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
 set(USE_DESKTOP ON CACHE BOOL "Build the desktop emulator target with LVGL SDL support")
 set(APP_NAME "${PROJECT_NAME}" CACHE STRING "Application name used for installed asset lookup")
 set(APP_ASSETS_ROOT "" CACHE PATH "Optional runtime assets root. Expected subdirectories include fonts/")
-set(APP_CONFIG_FILE "" CACHE FILEPATH "Application config file; defaults to the repository file on desktop and /etc/template-app.conf on device")
+set(APP_CONFIG_FILE "" CACHE FILEPATH "Application config file; defaults to the repository file on desktop and /etc/zerogm.conf on device")
 set(APP_KEY_INPUT_DEVICE "" CACHE STRING "Optional Linux evdev keyboard/keypad device path, e.g. /dev/input/event0")
 set(APP_FRAMEBUFFER_DEVICE "/dev/fb0" CACHE STRING "Linux framebuffer device path used by embedded builds")
 set(APP_DRM_DEVICE "/dev/dri/card0" CACHE STRING "Linux DRM device path used when APP_USE_DRM=ON")
@@ -33,9 +33,9 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON CACHE BOOL "Export compile_commands.json" F
 
 if(NOT APP_CONFIG_FILE)
     if(USE_DESKTOP)
-        set(APP_CONFIG_FILE "${CMAKE_CURRENT_SOURCE_DIR}/config/template-app.conf")
+        set(APP_CONFIG_FILE "${CMAKE_CURRENT_SOURCE_DIR}/config/zerogm.conf")
     else()
-        set(APP_CONFIG_FILE "/etc/template-app.conf")
+        set(APP_CONFIG_FILE "/etc/zerogm.conf")
     endif()
 endif()
 
@@ -396,6 +396,41 @@ endif()
 
 
 # ====================================================
+# Shared services (no LVGL): randomness, persistence, content loading
+# ====================================================
+set(ZEROGM_JSON_URL "https://github.com/nlohmann/json/releases/download/v3.11.3/json.tar.xz")
+FetchContent_Declare(
+    nlohmann_json
+    URL      ${ZEROGM_JSON_URL}
+    URL_HASH SHA256=d6c65aca6b1ed68e7a182f4757257b107ae403032760ed6ef121c9d55e81757d
+    DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+)
+set(JSON_Install OFF CACHE INTERNAL "")
+set(JSON_BuildTests OFF CACHE INTERNAL "")
+FetchContent_MakeAvailable(nlohmann_json)
+
+file(GLOB_RECURSE SERVICE_SOURCES CONFIGURE_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/services/*.cpp"
+)
+
+add_library(${PROJECT_NAME}_services STATIC
+    ${SERVICE_SOURCES}
+)
+
+target_include_directories(${PROJECT_NAME}_services
+    PUBLIC
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/services"
+        ${PLATFORM_INCLUDE_DIR}
+)
+
+target_link_libraries(${PROJECT_NAME}_services
+    PUBLIC
+        nlohmann_json::nlohmann_json
+    PRIVATE
+        ${PLATFORM_LIBS}
+)
+
+# ====================================================
 # Platform sources
 # ====================================================
 # Create application platform sources and static library
@@ -444,6 +479,11 @@ add_library(${PROJECT_NAME}_model
 target_include_directories(${PROJECT_NAME}_model
     PUBLIC
         "${CMAKE_CURRENT_SOURCE_DIR}/src/model"
+)
+
+target_link_libraries(${PROJECT_NAME}_model
+    PUBLIC
+        ${PROJECT_NAME}_services
 )
 
 # ====================================================
@@ -497,6 +537,8 @@ target_include_directories(${PROJECT_NAME}_view
 target_link_libraries(${PROJECT_NAME}_view
     PUBLIC
         lvgl
+        logger
+        ${PROJECT_NAME}_model
         ${PROJECT_NAME}_reactive
         ${PROJECT_NAME}_platform
 )
@@ -628,6 +670,15 @@ target_link_libraries(${PROJECT_NAME}
         ${PROJECT_NAME}_view
         ${PROJECT_NAME}_viewmodel
 )
+
+# ====================================================
+# Unit tests for non-UI logic (desktop builds only)
+# ====================================================
+set(ZEROGM_BUILD_TESTS ${USE_DESKTOP} CACHE BOOL "Build the ZeroGM unit tests")
+if(ZEROGM_BUILD_TESTS)
+    enable_testing()
+    add_subdirectory(tests)
+endif()
 
 # Package deb
 include(cmake/cm0-package.cmake)

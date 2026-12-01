@@ -62,9 +62,6 @@ uint32_t map_control_key(SDL_Keycode key) {
             return platform::kKeyPrintScreen;
         case SDLK_HELP:
             return platform::kKeyHelp;
-        case SDLK_4:
-        case SDLK_KP_4:
-            return '4';
         default:
             return 0;
     }
@@ -126,7 +123,7 @@ bool DesktopSimulatorFrame::initialize_sdl() {
         return false;
     }
 
-    window_ = SDL_CreateWindow("Template App",
+    window_ = SDL_CreateWindow("ZeroGM",
                                SDL_WINDOWPOS_CENTERED,
                                SDL_WINDOWPOS_CENTERED,
                                kWidth,
@@ -387,7 +384,7 @@ void DesktopSimulatorFrame::handle_event(const SDL_Event& event, bool& running) 
                 std::copy_n(reinterpret_cast<const uint8_t*>(cursor),
                             std::min<uint32_t>(length, sizeof(key)),
                             reinterpret_cast<uint8_t*>(&key));
-                if (keypad_ && key != '4') {
+                if (keypad_) {
                     keypad_->emit_key(key);
                 }
                 cursor += length;

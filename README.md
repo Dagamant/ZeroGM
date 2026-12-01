@@ -2,60 +2,96 @@
   <picture>
     <source
       media="(prefers-color-scheme: dark)"
-      srcset="./screenshot/app-simulator-dark-darwin.png"
+      srcset="./screenshot/zerogm-simulator-dark.png"
     />
     <source
       media="(prefers-color-scheme: light)"
-      srcset="./screenshot/app-simulator-light-darwin.png"
+      srcset="./screenshot/zerogm-simulator-light.png"
     />
   <img
-    src="./screenshot/app-simulator-light-darwin.png"
-    alt="CardputerZero Template running in the desktop simulator"
+    src="./screenshot/zerogm-simulator-light.png"
+    alt="ZeroGM home launcher running in the desktop simulator"
     width="315"
   />
   </picture>
 </p>
 
 <div align="center">
-    <h1>CardputerZero Application Template</h1>
+    <h1>ZeroGM</h1>
 </div>
 
 <div align="center">
-  <p>A simple starter template for building embedded Linux GUI applications with LVGL and CMake.</p>
+  <p>A system-agnostic game master toolkit for tabletop RPGs, for the CardputerZero.</p>
 </div>
 
-<p align="center" style="margin: 20px 0; display: flex; justify-content: center; flex-wrap: wrap; gap: 12px;">
-  <img src="https://img.shields.io/badge/SDL3-173B73?style=flat-square&logo=sdl&logoColor=white" alt="SDL3" />
-  <img src="https://img.shields.io/badge/CMake-064F8C?style=flat-square&logo=cmake&logoColor=white" alt="CMake" />
-  <img src="https://img.shields.io/badge/LVGL-2A9FD6?style=flat-square&logo=lvgl&logoColor=white" alt="LVGL" />
-  <img src="https://img.shields.io/badge/Raspberry%20Pi-A22846?style=flat-square&logo=raspberrypi&logoColor=white" alt="Raspberry Pi" />
-</p>
+ZeroGM puts the tools a game master reaches for at the table on a pocket device:
+an animated dice roller, timers and counters, roll tables, NPC and dungeon
+generators, and a campaign hub for notes. It works offline, uses neutral language
+instead of any one game's rules, and keeps its content in editable JSON files.
 
-<p align="center">
-  <a href="https://discord.gg/ysQAWBUE9Q">
-    <img
-      src="https://img.shields.io/badge/Discord-Join%20Community-5865F2?style=flat-square&logo=discord&logoColor=white"
-      alt="Join Discord"
-    />
-  </a>
-</p>
-It is intended to be used as a clean development baseline: desktop builds use an SDL hardware-accelerated compositor for fast UI preview, while device builds use the Linux/LVGL platform drivers.
+The plan, milestone by milestone, is in [ROADMAP.md](ROADMAP.md). ZeroGM is built on
+the [CardputerZero app template](https://github.com/CardputerZero/Template).
+
+## Status
+
+**M0, foundation**: the app shell and shared pieces are in place. The home launcher
+lists every tool; tools not built yet open a page describing what is coming and in
+which milestone. Debug builds also list a widget gallery for testing the shared
+widgets.
+
+## Using ZeroGM
+
+| Key | Where | Action |
+| --- | --- | --- |
+| Up / Down (Fn+F / Fn+X) | lists | Move the selection |
+| Enter | lists | Open / activate |
+| 1 to 6 | home | Open a tool directly |
+| T | home | Switch light and dark theme |
+| Esc | any tool | Back to home |
+| Hold Esc | home | Quit |
+| Help (Fn+H) | anywhere | Keys for the current screen |
+| PrtSc (Fn+J) | anywhere | Save a screenshot |
+
+## Data and content
+
+- **Your data** is saved as JSON under `$XDG_DATA_HOME/zerogm/`, or
+  `~/.local/share/zerogm/` when that is not set. Set `ZEROGM_DATA_DIR` to use another
+  folder (handy for the simulator and tests).
+- **Content** (option lists today; roll tables, name lists and themes later) lives in
+  [`assets/data/`](assets/data/README.md). Put your own files, or replacements for
+  built-in ones, in `<data dir>/content/`. Files with mistakes are skipped, and the log
+  names the file, the field and the problem.
 
 ## Project Overview
 
-In this example project, we used small MVVM-style structure around LVGL:
+ZeroGM keeps the template's MVVM structure around LVGL:
 
-- **UI layer**: screens and widgets are implemented with LVGL objects. `BaseScreen` owns the page root, title bar, nav bar, and page content. Widgets derive from `BaseWidgets` and expose a `build()` entry point.
-- **Data model**: `BaseModel` stores application state such as current page and theme mode.
-- **View model**: `BaseViewModel` exposes model state as LVGL observer subjects and provides UI actions such as page switching, counter updates, theme toggle, and quit request.
-- **Reactive/data binding**: `src/reactive` wraps LVGL observer subjects and common bindings so labels, styles, flags, widget values, and events can be connected to application state.
-- **Data flow**: user input triggers widget callbacks, callbacks update `BaseViewModel`, view model publishes subjects, and bound UI objects refresh automatically through LVGL observers.
-- **Platform layer**: platform code owns Linux input integration and other hardware-facing services. The nav bar maps hardware/keyboard keys `4` to `8`, plus `ESC` for quit.
+- **Services** (`src/services`, no LVGL): `Random` (one seedable source of all
+  randomness), `DataStore` (atomic JSON save/load in the data dir) and
+  `ContentLibrary` (loads and validates `assets/data` JSON). Covered by unit tests.
+- **Model** (`src/model`): app state and the tool catalog shown on the launcher.
+- **View model** (`src/viewmodel`): exposes the current page, title and theme as LVGL
+  subjects, with actions such as `open_page()` and `go_home()`.
+- **Screens** (`src/view/screens`): derive from `BaseScreen`, receive keys through
+  `handle_key()`, and declare the hints shown in the bottom bar and help popup.
+- **Widgets** (`src/view/widgets`): `ListView`, `DetailView`, `OptionPicker`,
+  `TextInput` (single and multi-line) and `TextPrompt` (modal text entry), plus the
+  template's title bar, toast and help popup.
+- **Platform** (`src/platform`): evdev keyboard input on the device (full keyboard,
+  Shift and Caps Lock), screenshots and device status.
 
-Current demo UI:
+Key flow: input -> global shortcuts (help, screenshot, hold Esc) -> active screen's
+`handle_key()` -> Esc falls back to "go home".
 
-- Page 1: Hello World, font weight toggle, LVGL version info, light/dark theme toggle, page navigation.
-- Page 2: Counter page, increment/decrement actions, simple page navigation.
+## Tests
+
+Unit tests for the services and model build with the desktop preset:
+
+```sh
+cmake --preset linux-x86-64
+cmake --build --preset linux-x86-64-dbg
+ctest --test-dir build/linux-x86-64 -C Debug --output-on-failure
+```
 
 ## Repository Layout
 
@@ -64,9 +100,11 @@ Current demo UI:
 ├── assets/                 # Runtime assets used by the app
 │   ├── applications/       # Desktop/app launcher metadata
 │   ├── audio/              # Audio resources
+│   ├── data/               # JSON content files (option lists, later roll tables)
 │   ├── fonts/              # TTF fonts loaded through FreeType
 │   └── images/             # Image resources
-├── screenshot/             # Simulator screenshots for supported desktop platforms
+├── screenshot/             # Simulator and store screenshots
+├── tests/                  # Unit tests (doctest) for services and model
 ├── src/
 │   ├── app/                # Application lifecycle, asset loading, screen management
 │   ├── config/             # LVGL config headers for desktop and device builds
@@ -74,9 +112,10 @@ Current demo UI:
 │   ├── model/              # Base application data model
 │   ├── platform/           # Platform input/hardware integration
 │   ├── reactive/           # LVGL observer subjects and binding helpers
+│   ├── services/           # Random, DataStore, ContentLibrary (no LVGL)
 │   ├── view/               # Theme, UI constants, screens, and widgets
 │   │   ├── screens/        # Page-level LVGL screens
-│   │   └── widgets/        # Reusable LVGL widgets such as nav bar and icon button
+│   │   └── widgets/        # Reusable widgets: list, detail, option picker, text input
 │   ├── viewmodel/          # BaseViewModel and UI-facing actions/state subjects
 │   └── main.cpp            # Program entry point
 ├── CMakeLists.txt          # Build graph, dependencies, options, targets
@@ -87,14 +126,14 @@ Current demo UI:
 ### Modules
 
 - `src/app/asset_manager.*`: resolves runtime assets from the optional CMake asset root, source tree `assets/`, and installed `/usr/share/<APP_NAME>/` path.
-- `src/app/screen_namager.cpp`: switches LVGL screens when the current page subject changes.
+- `src/app/screen_manager.*`: creates the screen for the current page, switches LVGL screens when the page subject changes, and forwards keys to the active screen.
 - `src/app/desktop_simulator_frame.*`: owns the desktop SDL window, renderer, high-resolution shell textures, input, and LVGL texture composition.
 - `src/config/lv_conf_desktop.h`: desktop LVGL rendering settings.
 - `src/config/lv_conf_cm0.h`: embedded Linux/CardputerZero LVGL settings.
-- `src/platform/linux_input.*`: Linux evdev keypad support and desktop SDL keyboard routing for nav buttons.
+- `src/platform/linux_input.*`: Linux evdev keyboard support (characters, Shift, Caps Lock, arrows and paging) and key routing to global listeners.
 - `src/reactive/subjects.*`: typed wrappers around LVGL subjects.
 - `src/reactive/bindings.*`: helper bindings for labels, theme, widget values, flags, states, and events.
-- `src/view/widgets/navbar.*`: bottom navigation bar and icon-button action mapping.
+- `src/view/widgets/navbar.*`: bottom bar showing the current screen's key hints.
 - `src/view/widgets/icon_button.*`: transparent icon button with font/color/theme support.
 
 ## Build Options
@@ -104,9 +143,9 @@ Common CMake cache options:
 | Option | Default | Description |
 | --- | --- | --- |
 | `USE_DESKTOP` | `ON` | Build SDL desktop simulator when `ON`; build embedded Linux target when `OFF`. |
-| `APP_NAME` | `template_app` | Application name used by installed asset lookup. |
+| `APP_NAME` | `zerogm` | Application name used by installed asset lookup. |
 | `APP_ASSETS_ROOT` | empty | Optional runtime asset root. Expected layout includes `fonts/`, `images/`, etc. |
-| `APP_CONFIG_FILE` | platform default | Optional config path. Defaults to `config/template-app.conf` for desktop builds and `/etc/template-app.conf` for device builds. |
+| `APP_CONFIG_FILE` | platform default | Optional config path. Defaults to `config/zerogm.conf` for desktop builds and `/etc/zerogm.conf` for device builds. |
 | `APP_KEY_INPUT_DEVICE` | empty | Optional Linux evdev device path, e.g. `/dev/input/event0`. Empty means auto-scan `/dev/input/event*`. |
 | `APP_FRAMEBUFFER_DEVICE` | `/dev/fb0` | Linux framebuffer device used by embedded builds when `APP_USE_DRM=OFF`. |
 | `APP_USE_DRM` | `OFF` | Use LVGL's Linux DRM/KMS backend instead of fbdev for embedded builds. |
@@ -119,7 +158,7 @@ Asset lookup order:
 2. source-tree `assets/` for development
 3. `/usr/share/<APP_NAME>/` for installed deployments
 
-Theme startup behavior is configured in `config/template-app.conf`:
+Theme startup behavior is configured in `config/zerogm.conf`:
 
 ```ini
 [application]
@@ -127,9 +166,9 @@ dark_mode=yes
 ```
 
 Set `dark_mode` to `yes` or `no`. The parser also accepts `true`/`false` and `1`/`0`.
-Installed device builds use `/etc/template-app.conf` as the system default. Changing the theme
+Installed device builds use `/etc/zerogm.conf` as the system default. Changing the theme
 from the navigation bar (keyboard shortcut `6`) writes a per-user override to
-`$XDG_CONFIG_HOME/template-app/template-app.conf`, or `~/.config/template-app/template-app.conf`
+`$XDG_CONFIG_HOME/zerogm/zerogm.conf`, or `~/.config/zerogm/zerogm.conf`
 when `XDG_CONFIG_HOME` is not set. The per-user file takes precedence on the next launch.
 
 ## Desktop Builds
@@ -190,9 +229,9 @@ cmake --build --preset linux-x86-64-dbg
 Run:
 
 ```shell
-./build/linux-x86-64/Debug/template_app
+./build/linux-x86-64/Debug/zerogm
 # or launch release build
-# ./build/linux-x86-64/Release/template_app
+# ./build/linux-x86-64/Release/zerogm
 ```
 
 ### macOS Desktop
@@ -235,9 +274,9 @@ cmake --build --preset darwin-arm64-dbg
 Run:
 
 ```shell
-./build/darwin-arm64/Debug/template_app
+./build/darwin-arm64/Debug/zerogm
 # or launch release build
-# ./build/darwin-arm64/Release/template_app
+# ./build/darwin-arm64/Release/zerogm
 ```
 
 For Intel macOS, use the `darwin-x86-64` configure preset and matching build preset:
@@ -247,9 +286,9 @@ cmake --preset darwin-x86-64
 cmake --build --preset darwin-x86-64-dbg
 # alternatively, you can run release build
 # cmake --build --preset darwin-x86-64-rel
-./build/darwin-x86-64/Debug/template_app
+./build/darwin-x86-64/Debug/zerogm
 # or launch release build
-# ./build/darwin-x86-64/Release/template_app
+# ./build/darwin-x86-64/Release/zerogm
 ```
 
 ### Windows Desktop
@@ -315,11 +354,11 @@ Configure and build with MSVC:
 ```powershell
 cmake --preset win32-msvc
 cmake --build --preset win32-msvc-dbg
-.\build\msvc\Debug\template_app.exe
+.\build\msvc\Debug\zerogm.exe
 
 # alternatively for release build
 # cmake --build --preset win32-msvc-rel
-# .\build\msvc\Release\template_app.exe
+# .\build\msvc\Release\zerogm.exe
 ```
 
 Configure and build with MinGW-w64:
@@ -344,11 +383,11 @@ Configure and build with MinGW-w64:
 ```powershell
 cmake --preset win32-mingw64
 cmake --build --preset win32-mingw64-dbg
-.\build\mingw64\Debug\template_app.exe
+.\build\mingw64\Debug\zerogm.exe
 
 # alternatively for release build
 # cmake --build --preset win32-mingw64-rel
-#.\build\mingw64\Release\template_app.exe
+#.\build\mingw64\Release\zerogm.exe
 ```
 > [!NOTE]
 > `VCPKG` will handle the dependencies during CMake configuration process automatically, 
@@ -402,40 +441,21 @@ By default, the debian package is copied to '$HOME' folder, normally it's under 
 On your device, install the copied package with `apt` and replace the package file name with the one you copied:
 
 ```shell
-sudo apt install --no-install-recommends ./TemplateApp_0.2.1_rev1_arm64.deb
+sudo apt install --no-install-recommends ./ZeroGM_0.1.0_rev1_arm64.deb
 ```
 
 
 ## Development Guide
 
-### Navigation Keys
-
-The first page bottom nav bar maps hardware/keyboard keys from left to right:
-
-| Key | Nav item |
-| --- | --- |
-| `4` | First icon button |
-| `5` | Second icon button |
-| `6` | Third icon button |
-| `7` | Fourth icon button |
-| `8` | Fifth icon button |
-| `ESC` | First icon button / quit |
-
-The counter page uses direct keyboard shortcuts:
-
-| Key | Action |
-| --- | --- |
-| `ESC` | Return to the first page |
-| `Left` | Decrease the counter |
-| `Right` | Increase the counter |
-
 ### Adding a Screen
 
-1. Add a new page enum value in `src/model/base_model.h`.
-2. Add the page transition/state logic in `BaseModel` and `BaseViewModel`.
-3. Create a screen under `src/view/screens/` deriving from `BaseScreen`.
-4. Extend `ScreenManager` to load the new screen when the page subject changes.
-5. Update `NavBar` icons and callbacks as needed.
+1. Add a page to `model::AppPage` in `src/model/tools.h`, and a `ToolInfo` entry in
+   `src/model/tools.cpp` if it should appear on the home launcher.
+2. Create a screen under `src/view/screens/` deriving from `BaseScreen`. Build the
+   page in `build_content()`, handle keys in `handle_key()` (return `true` when a key
+   is used), and list key hints in `hints()` / `help()`.
+3. Return the new screen from `ScreenManager::create_screen()`.
+4. Use `services()` for randomness, saved data and content files.
 
 ### Adding a Widget
 
@@ -478,20 +498,20 @@ Debian packages are produced with CPack and written to `dist/`. The package file
 Default example:
 
 ```text
-dist/TemplateApp_0.2.1_rev1_arm64.deb
+dist/ZeroGM_0.1.0_rev1_arm64.deb
 ```
 
 Package layout:
 
 | Path | Content |
 | --- | --- |
-| `/usr/bin/template_app` | Application executable. |
-| `/etc/template-app.conf` | System-default application settings, including the startup theme. |
-| `/usr/share/template_app/` | Runtime assets: fonts, images, audio. |
-| `/usr/share/APPLaunch/applications/template_app.desktop` | APPLaunch launcher entry. |
-| `/usr/share/APPLaunch/share/images/template*.png` | APPLaunch launcher icons/fallbacks. |
-| `/usr/lib/systemd/system/template_app.service` | Optional systemd service for embedded autostart. |
-| `/usr/share/doc/template_app/` | README and third-party asset license notes. |
+| `/usr/bin/zerogm` | Application executable. |
+| `/etc/zerogm.conf` | System-default application settings, including the startup theme. |
+| `/usr/share/zerogm/` | Runtime assets: fonts, images, audio. |
+| `/usr/share/APPLaunch/applications/zerogm.desktop` | APPLaunch launcher entry. |
+| `/usr/share/APPLaunch/share/images/zerogm*.png` | APPLaunch launcher icons/fallbacks. |
+| `/usr/lib/systemd/system/zerogm.service` | Optional systemd service for embedded autostart. |
+| `/usr/share/doc/zerogm/` | README and third-party asset license notes. |
 
 Build and package:
 

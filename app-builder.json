@@ -1,21 +1,26 @@
 {
-  "app_name": "Template",
-  "package_name": "template_app",
-  "version": "0.2.1",
-  "description": "Template Application for CardputerZero",
-
+  "app_name": "ZeroGM",
+  "package_name": "zerogm",
+  "version": "0.1.0",
+  "description": "System-agnostic game master toolkit for tabletop RPGs",
   "store": {
-    "summary": "TODO: one line about your app (placeholders are auto-rejected)",
-    "description": "TODO: a longer description for the store detail page. Every TODO field in this store section must be replaced before publishing — the store validator rejects unedited template metadata.",
-    "categories": ["TODO: pick 1-2 real categories from docs/APP_BUILDER_JSON.md"],
-    "screenshots": [
-      "screenshot/app-simulator-dark-darwin.png",
-      "screenshot/app-simulator-light-darwin.png"
+    "summary": "Dice, roll tables, generators, timers and campaign notes for tabletop RPG game masters.",
+    "description": "ZeroGM is an offline, system-agnostic game master toolkit: an animated dice roller, roll tables for encounters and events, NPC and dungeon generators, timers and counters, and a campaign hub for notes on characters, NPCs, locations, factions, dungeons and sessions.",
+    "categories": [
+      "TODO: pick 1-2 real categories from docs/APP_BUILDER_JSON.md"
     ],
-    "icon": "assets/images/template.png",
-    "license": "TODO: an SPDX id, e.g. MIT",
-    "source_repo": "https://github.com/CardputerZero/Template",
-    "author": { "github": "TODO-your-github-login", "display_name": "TODO: Your Name" },
+    "screenshots": [
+      "screenshot/zerogm-home-light.png",
+      "screenshot/zerogm-home-dark.png",
+      "screenshot/zerogm-gallery-dark.png"
+    ],
+    "icon": "assets/images/zerogm.png",
+    "license": "MIT",
+    "source_repo": "https://github.com/Dagamant/ZeroGM",
+    "author": {
+      "github": "Dagamant",
+      "display_name": "Dagamant"
+    },
     "share_code": "TODO",
     "permissions": {
       "camera": false,

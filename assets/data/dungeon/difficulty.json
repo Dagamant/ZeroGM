@@ -1,0 +1,12 @@
+{
+  "id": "dungeon.difficulty",
+  "type": "option_list",
+  "version": 1,
+  "label": "Difficulty",
+  "options": [
+    { "name": "Easy", "description": "Few threats, plenty of ways out." },
+    { "name": "Moderate", "description": "Real danger, but the party should cope." },
+    { "name": "Tough", "description": "Expect losses without good plans." },
+    { "name": "Deadly", "description": "Only the careful or the lucky come back." }
+  ]
+}

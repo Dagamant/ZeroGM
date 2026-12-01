@@ -12,8 +12,10 @@
 
 namespace screen {
 
-BaseScreen::BaseScreen(viewmodel::BaseViewModel& view_model, app::AssetManager& assets)
-    : view_model_(view_model), assets_(assets) {}
+BaseScreen::BaseScreen(viewmodel::BaseViewModel& view_model,
+                       app::AssetManager& assets,
+                       services::Services& services)
+    : view_model_(view_model), assets_(assets), services_(services) {}
 
 BaseScreen::~BaseScreen() {
     title_bar_.reset();
@@ -50,10 +52,33 @@ void BaseScreen::init() {
     reactive::bind_theme(content_, view_model_.dark_mode_subject(), reactive::ThemeRole::Surface);
 
     build_content(content_);
+    refresh_hints();
 }
 
 lv_obj_t* BaseScreen::root() const {
     return root_;
+}
+
+bool BaseScreen::handle_key(uint32_t, bool) {
+    return false;
+}
+
+view::KeyHints BaseScreen::hints() const {
+    return {{"ESC", "Home"}};
+}
+
+view::KeyHints BaseScreen::help() const {
+    return hints();
+}
+
+std::string BaseScreen::help_badge() const {
+    return "ZEROGM";
+}
+
+void BaseScreen::refresh_hints() {
+    if (nav_bar_) {
+        nav_bar_->set_hints(hints());
+    }
 }
 
 viewmodel::BaseViewModel& BaseScreen::view_model() {
@@ -62,6 +87,10 @@ viewmodel::BaseViewModel& BaseScreen::view_model() {
 
 app::AssetManager& BaseScreen::assets() {
     return assets_;
+}
+
+services::Services& BaseScreen::services() {
+    return services_;
 }
 
 } // namespace screen
