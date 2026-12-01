@@ -1,0 +1,20 @@
+{
+  "id": "npc.attitude.indifferent",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Attitude: indifferent",
+  "category": "NPCs",
+  "hidden": true,
+  "entries": [
+    "Indifferent: busy, answers in as few words as possible",
+    "Indifferent: polite, but has seen it all before",
+    "Indifferent: only interested if there is money in it",
+    "Indifferent: keeps working while they talk",
+    "Indifferent: distracted by their own troubles",
+    "Indifferent: shrugs a lot",
+    "Indifferent: helps if it costs nothing",
+    "Indifferent: bored, could be won over",
+    "Indifferent: treats the party like any other customer",
+    "Indifferent: waiting for the party to leave"
+  ]
+}

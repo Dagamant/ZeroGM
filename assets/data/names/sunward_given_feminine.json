@@ -1,0 +1,18 @@
+{
+  "id": "names.sunward.given.feminine",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Sunward feminine given names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{Am|Ash|Dal|Esh|Far|Ila|Jas|Kal|Lei|Mar|Nas|Ram|Sa|Sha|Tam|Ya|Zah|Zey}{ira|ana|ya|eh|isa|una|ari|ine}",
+      "weight": 3
+    },
+    {
+      "text": "{Adra|Bisa|Elan|Hasra|Iyesa|Kamra|Liyan|Mireh|Nalia|Oseh|Qira|Saba|Tazmin|Yalun|Zeyra|Amaru}",
+      "weight": 4
+    }
+  ]
+}

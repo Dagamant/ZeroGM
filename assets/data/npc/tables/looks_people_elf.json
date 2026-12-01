@@ -1,0 +1,20 @@
+{
+  "id": "npc.looks.people.elf",
+  "type": "roll_table",
+  "version": 1,
+  "name": "People: elf",
+  "category": "NPCs",
+  "hidden": true,
+  "entries": [
+    "Pointed ears decorated with silver cuffs",
+    "Eyes the green of deep water",
+    "Hair so pale it looks silver",
+    "Moves without a sound",
+    "Features too perfect to trust",
+    "A faint scent of crushed leaves",
+    "Long fingers and an unhurried way of moving",
+    "Ears notched, which elves consider a great shame",
+    "Eyes that catch the light like a cat's",
+    "Wears flowers that never wilt in their hair"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "npc.attitude.any",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Attitudes",
+  "category": "NPCs",
+  "description": "How they treat the party",
+  "entries": [
+    "{@npc.attitude.friendly}",
+    "{@npc.attitude.helpful}",
+    "{@npc.attitude.indifferent}",
+    "{@npc.attitude.wary}",
+    "{@npc.attitude.unfriendly}",
+    "{@npc.attitude.hostile}"
+  ]
+}

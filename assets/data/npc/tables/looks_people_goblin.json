@@ -1,0 +1,20 @@
+{
+  "id": "npc.looks.people.goblin",
+  "type": "roll_table",
+  "version": 1,
+  "name": "People: goblin",
+  "category": "NPCs",
+  "hidden": true,
+  "entries": [
+    "Huge ears that twitch with every sound",
+    "Sharp little teeth",
+    "Yellow eyes that shine in the dark",
+    "A nose long enough to hang a hat on",
+    "Mottled green skin",
+    "Wears a stolen ring as an earring",
+    "Constantly scratching",
+    "Sharp, clever fingers",
+    "A grin far too wide",
+    "Smaller than most of their kind, and sore about it"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "npc.carries.arms",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Carries: arms",
+  "category": "NPCs",
+  "hidden": true,
+  "entries": [
+    "a well-kept blade and a badly kept boot",
+    "a whistle for calling the watch",
+    "a ring of cell keys",
+    "a dice set with a loaded six",
+    "a letter from home, read many times",
+    "a scarred shield with old colours",
+    "a pouch of dried meat",
+    "a wanted poster, folded small",
+    "a token from someone they protected",
+    "orders they do not agree with",
+    "a flask of something strong",
+    "a medal they never wear",
+    {
+      "roll_again": 2,
+      "weight": 4
+    }
+  ]
+}

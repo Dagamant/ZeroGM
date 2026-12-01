@@ -1,0 +1,19 @@
+{
+  "id": "names.warren.given.any",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Warren given names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{@names.warren.given.feminine}",
+      "weight": 6
+    },
+    {
+      "text": "{@names.warren.given.masculine}",
+      "weight": 6
+    },
+    "{@names.warren.given.neutral}"
+  ]
+}

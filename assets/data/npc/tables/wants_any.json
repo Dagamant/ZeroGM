@@ -1,0 +1,14 @@
+{
+  "id": "npc.wants.any",
+  "type": "roll_table",
+  "version": 1,
+  "name": "NPC motives",
+  "category": "NPCs",
+  "description": "What they want",
+  "entries": [
+    "{@npc.wants.everyday}",
+    "{@npc.wants.grim}",
+    "{@npc.wants.light}",
+    "{@npc.wants.strange}"
+  ]
+}

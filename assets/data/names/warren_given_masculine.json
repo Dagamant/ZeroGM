@@ -1,0 +1,18 @@
+{
+  "id": "names.warren.given.masculine",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Warren masculine given names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{Grik|Snag|Nub|Rot|Skab|Spik|Twig|Wig|Zag|Glob|Dreg|Krik}{gle|nik|ot|bit|wort|ix|ug|snout}",
+      "weight": 3
+    },
+    {
+      "text": "{Blotch|Gnash|Grub|Muck|Nob|Pox|Rattle|Scab|Sprat|Wart|Fungus|Clank}",
+      "weight": 2
+    }
+  ]
+}

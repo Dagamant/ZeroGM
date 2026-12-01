@@ -1,0 +1,18 @@
+{
+  "id": "names.sylvan.family",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Sylvan family names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{Moon|Star|Leaf|Dawn|Silver|Mist|Willow|Dusk|Song|Wind|Frost|Fern|Ash|River}{whisper|bough|shade|song|brook|glade|light|weave|fall|bloom|dancer}",
+      "weight": 4
+    },
+    {
+      "text": "{Ael|Ith|Syl|Vael|Ny|Cal|Ery}{arion|enor|aleth|ovar|issar|andel}",
+      "weight": 3
+    }
+  ]
+}

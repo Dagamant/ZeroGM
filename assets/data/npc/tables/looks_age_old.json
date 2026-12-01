@@ -1,0 +1,16 @@
+{
+  "id": "npc.looks.age.old",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Age: old",
+  "category": "NPCs",
+  "hidden": true,
+  "entries": [
+    "white-haired",
+    "stooped with age",
+    "with paper-thin skin",
+    "with a cane they rarely need",
+    "with hands knotted by years",
+    "old, but sharp as a tack"
+  ]
+}

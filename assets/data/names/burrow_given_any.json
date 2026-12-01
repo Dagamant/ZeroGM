@@ -1,0 +1,19 @@
+{
+  "id": "names.burrow.given.any",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Burrow given names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{@names.burrow.given.feminine}",
+      "weight": 6
+    },
+    {
+      "text": "{@names.burrow.given.masculine}",
+      "weight": 6
+    },
+    "{@names.burrow.given.neutral}"
+  ]
+}

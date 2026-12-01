@@ -1,0 +1,11 @@
+{
+  "id": "names.burrow.given.neutral",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Burrow neutral given names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    "{Bramble|Button|Clem|Dill|Fig|Kettle|Maple|Pip|Rue|Sprout|Thistle|Tuck|Wick|Nutmeg|Pebble|Hob}"
+  ]
+}

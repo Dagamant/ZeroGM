@@ -1,0 +1,128 @@
+{
+  "id": "npc.options.people",
+  "type": "option_list",
+  "version": 1,
+  "label": "People",
+  "options": [
+    {
+      "id": "human",
+      "name": "Human",
+      "weight": 12,
+      "description": "Short-lived, everywhere, endlessly varied.",
+      "sets": {
+        "style": [
+          "hearth",
+          "northern",
+          "imperial",
+          "sunward"
+        ]
+      }
+    },
+    {
+      "id": "elf",
+      "name": "Elf",
+      "weight": 2,
+      "description": "Long-lived, graceful folk with long memories.",
+      "sets": {
+        "style": [
+          "sylvan"
+        ]
+      }
+    },
+    {
+      "id": "dwarf",
+      "name": "Dwarf",
+      "weight": 2,
+      "description": "Stout, stubborn folk of stone, craft and clan.",
+      "sets": {
+        "style": [
+          "deep"
+        ]
+      }
+    },
+    {
+      "id": "halfling",
+      "name": "Halfling",
+      "weight": 2,
+      "description": "Small, cheerful folk who love comfort and stories.",
+      "sets": {
+        "style": [
+          "burrow",
+          "hearth"
+        ]
+      }
+    },
+    {
+      "id": "gnome",
+      "name": "Gnome",
+      "weight": 1,
+      "description": "Tiny, curious tinkerers and tricksters.",
+      "sets": {
+        "style": [
+          "tinker"
+        ]
+      }
+    },
+    {
+      "id": "orc",
+      "name": "Orc",
+      "weight": 1,
+      "description": "Strong, proud folk with tusks and long grudges.",
+      "sets": {
+        "style": [
+          "warband"
+        ]
+      }
+    },
+    {
+      "id": "goblin",
+      "name": "Goblin",
+      "weight": 1,
+      "description": "Small, quick, crafty and always hungry.",
+      "sets": {
+        "style": [
+          "warren"
+        ]
+      }
+    },
+    {
+      "id": "beastfolk",
+      "name": "Beastfolk",
+      "weight": 1,
+      "description": "People with the heads and hides of animals.",
+      "sets": {
+        "style": [
+          "wild"
+        ]
+      }
+    },
+    {
+      "id": "scalekin",
+      "name": "Scalekin",
+      "weight": 1,
+      "description": "Cold-blooded, scaled people of marsh and desert.",
+      "sets": {
+        "style": [
+          "scale"
+        ]
+      }
+    },
+    {
+      "id": "mixed",
+      "name": "Mixed heritage",
+      "weight": 2,
+      "description": "Born of two peoples, at home in neither.",
+      "sets": {
+        "style": [
+          "hearth",
+          "northern",
+          "imperial",
+          "sunward",
+          "sylvan",
+          "warband",
+          "burrow"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "names.tinker.given.masculine",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Tinker masculine given names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{Bod|Dim|Fiz|Glob|Jeb|Nack|Ort|Pock|Sprock|Tod|Wim|Zook|Fen|Bram}{ble|wick|nik|o|bin|kin|let}",
+      "weight": 3
+    },
+    {
+      "text": "{Alvig|Boddle|Dobbin|Fennick|Gizmo|Jorbin|Pocket|Sprocket|Tumblewig|Wobbet|Zook|Nackle|Orrin|Tibbs}",
+      "weight": 3
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "npc.options.detail",
+  "type": "option_list",
+  "version": 1,
+  "label": "Detail",
+  "options": [
+    {
+      "id": "quick",
+      "name": "Quick",
+      "description": "Name, who they are, looks, personality and wants."
+    },
+    {
+      "id": "standard",
+      "name": "Standard",
+      "description": "Adds voice and a secret."
+    },
+    {
+      "id": "full",
+      "name": "Full",
+      "description": "Adds a hook for the party, what they carry and their ties."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "names.scale.family",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Scale family names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    "of the {Warm Stone|Deep Pool|Sun Rock|Reed Bed|Black Mud|Green Shallows|Old Shell|Ninth Egg} clutch"
+  ]
+}

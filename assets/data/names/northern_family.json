@@ -1,0 +1,18 @@
+{
+  "id": "names.northern.family",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Northern family names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{Frost|Iron|Raven|Grey|Bear|Wolf|Storm|Ash|Salt|Elk|Ice|Pine|Whale|Rime}{beard|hand|fell|helm|shield|mane|tooth|arm|eye|cloak|heart|born}",
+      "weight": 4
+    },
+    {
+      "text": "of {Hvit|Kald|Myr|Skar|Ulf|Gra|Sol|Hrafn|Dun|Fjar}{vik|dal|fjord|holm|stad|ness|heim}",
+      "weight": 2
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "names.warband.given.masculine",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Warband masculine given names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{Brug|Dak|Ghor|Grul|Krag|Mug|Narg|Rok|Shag|Thrak|Urg|Zog|Gash|Dur}{ash|ul|nar|ok|gul|dush|mak|rim}",
+      "weight": 3
+    },
+    {
+      "text": "{Dushk|Gorm|Grashak|Krul|Morgash|Ognar|Rukh|Thokk|Ugrash|Varg|Yagul|Brakka|Uzgash|Hagrok}",
+      "weight": 3
+    }
+  ]
+}

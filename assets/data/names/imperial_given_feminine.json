@@ -1,0 +1,18 @@
+{
+  "id": "names.imperial.given.feminine",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Imperial feminine given names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{Aem|Aur|Cass|Claud|Drus|Fab|Flav|Jul|Liv|Luc|Marc|Octav|Pomp|Sab|Sev|Tull|Valer|Vib}{ia|illa|ina|ella|elia|ena}",
+      "weight": 3
+    },
+    {
+      "text": "{Agrippina|Aurelia|Camilla|Cornelia|Faustina|Galla|Hortensia|Junia|Lavinia|Nonia|Portia|Quintilla|Sulpicia|Valeria|Domitia|Albina}",
+      "weight": 4
+    }
+  ]
+}

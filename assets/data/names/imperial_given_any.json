@@ -1,0 +1,19 @@
+{
+  "id": "names.imperial.given.any",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Imperial given names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{@names.imperial.given.feminine}",
+      "weight": 6
+    },
+    {
+      "text": "{@names.imperial.given.masculine}",
+      "weight": 6
+    },
+    "{@names.imperial.given.neutral}"
+  ]
+}

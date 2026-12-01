@@ -1,0 +1,18 @@
+{
+  "id": "names.hearth.given.feminine",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Hearthland feminine given names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{Ad|Bel|Bry|Cor|Del|Em|Gwen|Hes|Ib|Lil|Mab|Mer|Nel|Ros|Tam|Win|Ed|Fen}{a|ina|wyn|ette|ora|essa|ie}",
+      "weight": 3
+    },
+    {
+      "text": "{Ada|Bettany|Clemmie|Dorrit|Elsie|Greta|Hattie|Ivy|Junie|Kit|Lark|Maudie|Nell|Orla|Pansy|Rue|Sorrel|Tilda|Wren|Mae|Agnes|Edie|Florrie|Gilly}",
+      "weight": 4
+    }
+  ]
+}

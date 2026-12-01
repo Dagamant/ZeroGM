@@ -1,0 +1,11 @@
+{
+  "id": "names.wild.family",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Wild family names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    "of the {Long Grass|Red Hills|Cedar|Riverbend|Standing Stones|Hollow Oak|Salt Flats|Burnt Forest|High Pass} {pack|herd|clan|den|pride|sounder}"
+  ]
+}

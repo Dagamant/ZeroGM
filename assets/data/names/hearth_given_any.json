@@ -1,0 +1,19 @@
+{
+  "id": "names.hearth.given.any",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Hearthland given names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{@names.hearth.given.feminine}",
+      "weight": 6
+    },
+    {
+      "text": "{@names.hearth.given.masculine}",
+      "weight": 6
+    },
+    "{@names.hearth.given.neutral}"
+  ]
+}

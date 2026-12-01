@@ -1,0 +1,30 @@
+{
+  "id": "npc.wants.strange",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Motives: strange",
+  "category": "NPCs",
+  "hidden": true,
+  "entries": [
+    "to remember their own name, which was taken from them",
+    "to return to a door that is no longer there",
+    "to finish the map that draws itself",
+    "to hear the song again, the one from under the hill",
+    "to stop the stars from moving",
+    "to be seen in a mirror once more",
+    "to give back a gift from the fair folk",
+    "to find the other half of their shadow",
+    "to visit the town that appears only in fog",
+    "to understand what the birds have been telling them",
+    "to end the dream they keep waking up inside",
+    "to repay a favour owed to something old in the forest",
+    "to meet the stranger who knows their future",
+    "to wake the sleeper in the barrow",
+    "to make the clocks agree",
+    "to collect one tear from every kind of folk",
+    "to learn what happened on the night that never ended",
+    "to break the bargain their grandmother made",
+    "to find the colour nobody else can see",
+    "to grow the seed that fell from the sky"
+  ]
+}

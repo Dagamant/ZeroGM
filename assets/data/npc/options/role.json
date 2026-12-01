@@ -1,0 +1,62 @@
+{
+  "id": "npc.options.role",
+  "type": "option_list",
+  "version": 1,
+  "label": "Role",
+  "options": [
+    {
+      "id": "commoner",
+      "name": "Common folk",
+      "weight": 5,
+      "description": "Farmers, labourers, servants, townsfolk."
+    },
+    {
+      "id": "trade",
+      "name": "Trade and craft",
+      "weight": 4,
+      "description": "Merchants, crafters, shopkeepers, innkeepers."
+    },
+    {
+      "id": "arms",
+      "name": "Guards and soldiers",
+      "weight": 3,
+      "description": "Watch, soldiers, sellswords, bodyguards."
+    },
+    {
+      "id": "faith",
+      "name": "Faith",
+      "weight": 2,
+      "description": "Priests, monks, pilgrims, keepers of shrines."
+    },
+    {
+      "id": "learning",
+      "name": "Learning and lore",
+      "weight": 2,
+      "description": "Scholars, healers, scribes, practitioners of magic."
+    },
+    {
+      "id": "gentry",
+      "name": "Nobles and officials",
+      "weight": 2,
+      "description": "Nobility, officials, courtiers and their staff."
+    },
+    {
+      "id": "underworld",
+      "name": "Underworld",
+      "weight": 3,
+      "description": "Thieves, smugglers, fences, informants."
+    },
+    {
+      "id": "road",
+      "name": "Road and wild",
+      "weight": 3,
+      "description": "Travellers, hunters, sailors, guides, hermits."
+    },
+    {
+      "id": "performer",
+      "name": "Performers and artists",
+      "weight": 2,
+      "description": "Minstrels, players, painters, storytellers."
+    }
+  ]
+}

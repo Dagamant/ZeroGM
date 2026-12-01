@@ -1,0 +1,22 @@
+{
+  "id": "npc.looks.people.any",
+  "type": "roll_table",
+  "version": 1,
+  "name": "People: any",
+  "category": "NPCs",
+  "hidden": true,
+  "entries": [
+    "Sun-browned skin and crow's feet",
+    "A shock of red hair",
+    "Dark, curly hair cut short",
+    "Long black hair in a single braid",
+    "Ruddy cheeks and a big laugh",
+    "Blonde stubble and blue eyes",
+    "Warm brown skin and a quick smile",
+    "A shaved head and a thick neck",
+    "Olive skin and a hooked nose",
+    "Pale skin that burns easily",
+    "Grey eyes like rain",
+    "A weak chin and a strong jaw, somehow"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "npc.role.any",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Occupations",
+  "category": "NPCs",
+  "description": "What they do for a living",
+  "entries": [
+    "{@npc.role.commoner}",
+    "{@npc.role.trade}",
+    "{@npc.role.arms}",
+    "{@npc.role.faith}",
+    "{@npc.role.learning}",
+    "{@npc.role.gentry}",
+    "{@npc.role.underworld}",
+    "{@npc.role.road}",
+    "{@npc.role.performer}"
+  ]
+}

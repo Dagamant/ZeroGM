@@ -1,0 +1,16 @@
+{
+  "id": "npc.looks.age.any",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Age: any",
+  "category": "NPCs",
+  "hidden": true,
+  "entries": [
+    "{@npc.looks.age.youth}",
+    "{@npc.looks.age.young}",
+    "{@npc.looks.age.adult}",
+    "{@npc.looks.age.middle}",
+    "{@npc.looks.age.old}",
+    "{@npc.looks.age.ancient}"
+  ]
+}

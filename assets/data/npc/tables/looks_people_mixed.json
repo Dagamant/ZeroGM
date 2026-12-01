@@ -1,0 +1,20 @@
+{
+  "id": "npc.looks.people.mixed",
+  "type": "roll_table",
+  "version": 1,
+  "name": "People: mixed",
+  "category": "NPCs",
+  "hidden": true,
+  "entries": [
+    "Features from two peoples that never quite settle",
+    "Slightly pointed ears hidden under a hood",
+    "Small tusks they file down",
+    "Eyes of one people, smile of another",
+    "Taller than either parent's folk",
+    "A face strangers stare at, trying to place",
+    "Fine features and heavy bones",
+    "Skin with a faint green tinge",
+    "Hair that grows in two colours",
+    "Dresses to blend in, and never does"
+  ]
+}

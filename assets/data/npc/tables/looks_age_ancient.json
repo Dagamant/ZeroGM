@@ -1,0 +1,16 @@
+{
+  "id": "npc.looks.age.ancient",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Age: ancient",
+  "category": "NPCs",
+  "hidden": true,
+  "entries": [
+    "ancient beyond counting",
+    "so old they seem made of roots",
+    "with skin like old parchment",
+    "older than the oldest building in town",
+    "frail, but with eyes that miss nothing",
+    "carrying centuries lightly"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "npc.hook.everyday",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Hooks: everyday",
+  "category": "NPCs",
+  "hidden": true,
+  "entries": [
+    "asks the party to find a missing delivery of {@tables.helper.valuable}",
+    "offers good pay to guard a shipment to the next town",
+    "needs someone to scare off a bully",
+    "wants a letter carried to a lover, discreetly",
+    "begs the party to find their missing {child|apprentice|dog|cart}",
+    "needs witnesses to sign a contract",
+    "asks for help settling a boundary dispute",
+    "wants someone to test a new {tool|recipe|boat|bridge}",
+    "offers a discount if the party clears the {rats|wasps|bats} out of the cellar",
+    "needs a stand-in for a duel of honour",
+    "wants the party to track down a con artist who fooled them",
+    "asks the party to escort an elderly relative",
+    "has found something odd in a field and wants it looked at",
+    "offers a meal for news from the road"
+  ]
+}

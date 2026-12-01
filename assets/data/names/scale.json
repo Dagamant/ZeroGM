@@ -1,0 +1,18 @@
+{
+  "id": "names.scale",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Scale names",
+  "category": "Names",
+  "description": "Sibilant scalekin names, e.g. Ssarith, Ixakka of the Warm Stone clutch",
+  "entries": [
+    {
+      "text": "{@names.scale.given.$gender} {@names.scale.family}",
+      "weight": 3
+    },
+    {
+      "text": "{@names.scale.given.$gender}",
+      "weight": 3
+    }
+  ]
+}

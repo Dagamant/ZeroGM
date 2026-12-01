@@ -1,0 +1,26 @@
+{
+  "id": "npc.carries.gentry",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Carries: gentry",
+  "category": "NPCs",
+  "hidden": true,
+  "entries": [
+    "a signet ring",
+    "perfumed gloves",
+    "a pocket watch that runs slow",
+    "a writ with a wax seal",
+    "a miniature portrait of a lover",
+    "a purse of {1d6} gold",
+    "an invitation to a ball",
+    "a letter of introduction, forged",
+    "a silver snuff box",
+    "a list of favours owed",
+    "the key to a locked room in their house",
+    "a petition nobody will read",
+    {
+      "roll_again": 2,
+      "weight": 4
+    }
+  ]
+}

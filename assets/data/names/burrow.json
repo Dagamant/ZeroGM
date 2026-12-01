@@ -1,0 +1,15 @@
+{
+  "id": "names.burrow",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Burrow names",
+  "category": "Names",
+  "description": "Cosy halfling-style names, e.g. Clover Teakettle, Bartle Underbank",
+  "entries": [
+    {
+      "text": "{@names.burrow.given.$gender} {@names.burrow.family}",
+      "weight": 6
+    },
+    "{@names.burrow.given.$gender}"
+  ]
+}

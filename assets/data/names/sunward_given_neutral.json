@@ -1,0 +1,15 @@
+{
+  "id": "names.sunward.given.neutral",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Sunward neutral given names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{Ari|Dasa|Emi|Inan|Kesh|Lior|Noor|Ravi|Sani|Tavi|Zuri|Avan|Esra|Idris}",
+      "weight": 4
+    },
+    "{Am|Kal|Sa|Tam|Zah}{i|ai|ei}"
+  ]
+}

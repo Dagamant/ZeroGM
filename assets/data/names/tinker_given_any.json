@@ -1,0 +1,19 @@
+{
+  "id": "names.tinker.given.any",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Tinker given names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{@names.tinker.given.feminine}",
+      "weight": 6
+    },
+    {
+      "text": "{@names.tinker.given.masculine}",
+      "weight": 6
+    },
+    "{@names.tinker.given.neutral}"
+  ]
+}

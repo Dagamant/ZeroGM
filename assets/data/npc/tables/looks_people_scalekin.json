@@ -1,0 +1,20 @@
+{
+  "id": "npc.looks.people.scalekin",
+  "type": "roll_table",
+  "version": 1,
+  "name": "People: scalekin",
+  "category": "NPCs",
+  "hidden": true,
+  "entries": [
+    "Scales in shades of {green|bronze|blue|sand|black}",
+    "A crest that rises when excited",
+    "Unblinking golden eyes",
+    "A forked tongue that tastes the air",
+    "Old scales flaking off in patches",
+    "A long tail wrapped in cloth",
+    "Claws painted in bright colours",
+    "A frill around the neck",
+    "Moves in sudden, still bursts",
+    "Basks in every patch of sun"
+  ]
+}

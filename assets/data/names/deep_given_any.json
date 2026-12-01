@@ -1,0 +1,19 @@
+{
+  "id": "names.deep.given.any",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Deep given names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{@names.deep.given.feminine}",
+      "weight": 6
+    },
+    {
+      "text": "{@names.deep.given.masculine}",
+      "weight": 6
+    },
+    "{@names.deep.given.neutral}"
+  ]
+}

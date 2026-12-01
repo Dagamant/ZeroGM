@@ -1,0 +1,15 @@
+{
+  "id": "names.hearth.given.neutral",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Hearthland neutral given names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{Ash|Bryn|Corey|Dale|Ellery|Fenn|Hollis|Jules|Lark|Merritt|Quill|Robin|Sage|Tally|Wynn|Rook|Avery|Morrow|Teal|Linden}",
+      "weight": 4
+    },
+    "{Al|Bry|Cal|Fen|Mer|Ros|Tam|Wil}{en|ey|ie|wyn|ry}"
+  ]
+}

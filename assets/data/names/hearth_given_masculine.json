@@ -1,0 +1,18 @@
+{
+  "id": "names.hearth.given.masculine",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Hearthland masculine given names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{Al|Bar|Cal|Ced|Dun|Ed|Gar|Hal|Jon|Mar|Ned|Os|Per|Rob|Tob|Wat|Wil|Hob}{in|an|ric|wick|by|ton|ard|ley|mund}",
+      "weight": 3
+    },
+    {
+      "text": "{Abe|Barnaby|Colm|Davey|Ezra|Fenwick|Gil|Hobb|Jory|Kip|Lem|Mattock|Ned|Ollie|Piers|Rowan|Silas|Tam|Walt|Yorick|Amos|Bert|Clement|Dobbs}",
+      "weight": 4
+    }
+  ]
+}

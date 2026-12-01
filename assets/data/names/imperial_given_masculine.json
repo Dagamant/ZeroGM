@@ -1,0 +1,18 @@
+{
+  "id": "names.imperial.given.masculine",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Imperial masculine given names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{Aem|Aul|Cass|Claud|Drus|Fab|Flav|Gall|Jul|Luc|Marc|Octav|Quint|Sev|Tib|Tull|Val|Vib}{us|ius|ian|o|ens|inus}",
+      "weight": 3
+    },
+    {
+      "text": "{Antonin|Bassus|Crispus|Decimus|Faustus|Galba|Laelius|Marius|Nerva|Otho|Rufus|Sextus|Titus|Varro|Vitus|Servius}",
+      "weight": 4
+    }
+  ]
+}

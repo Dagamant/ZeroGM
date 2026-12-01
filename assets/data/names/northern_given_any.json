@@ -1,0 +1,19 @@
+{
+  "id": "names.northern.given.any",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Northern given names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{@names.northern.given.feminine}",
+      "weight": 6
+    },
+    {
+      "text": "{@names.northern.given.masculine}",
+      "weight": 6
+    },
+    "{@names.northern.given.neutral}"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": "npc.options.age",
+  "type": "option_list",
+  "version": 1,
+  "label": "Age",
+  "options": [
+    {
+      "id": "youth",
+      "name": "Youth",
+      "weight": 1,
+      "description": "Barely grown, eager or reckless."
+    },
+    {
+      "id": "young",
+      "name": "Young adult",
+      "weight": 3,
+      "description": "Grown, still finding their way."
+    },
+    {
+      "id": "adult",
+      "name": "Adult",
+      "weight": 4,
+      "description": "In the prime of life."
+    },
+    {
+      "id": "middle",
+      "name": "Middle-aged",
+      "weight": 3,
+      "description": "Settled, with a past behind them."
+    },
+    {
+      "id": "old",
+      "name": "Old",
+      "weight": 2,
+      "description": "Grey, slower, full of stories."
+    },
+    {
+      "id": "ancient",
+      "name": "Ancient",
+      "weight": 1,
+      "description": "Far older than anyone around them."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "npc.wants.grim",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Motives: grim",
+  "category": "NPCs",
+  "hidden": true,
+  "entries": [
+    "revenge on the one who burned their home",
+    "to bury their past where nobody can dig it up",
+    "enough coin to bribe their way out of a death sentence",
+    "to find who poisoned the well",
+    "to protect a child the law wants dead",
+    "to hold power, whatever it costs",
+    "to die on their own terms",
+    "to make a corrupt official pay",
+    "to escape the gang that owns them",
+    "to find the bodies of their lost company",
+    "to end a curse on their family line",
+    "to survive one more winter",
+    "to be the last one standing",
+    "to buy their spouse's freedom from a debtor's prison",
+    "to atone for a massacre they took part in",
+    "to keep the plague out of their village, by any means",
+    "to take over a rival's territory",
+    "to silence the one witness against them",
+    "to find out why they keep dreaming of the same grave",
+    "to sell out their friends before they are sold out"
+  ]
+}

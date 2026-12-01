@@ -1,0 +1,26 @@
+{
+  "id": "npc.options.gender",
+  "type": "option_list",
+  "version": 1,
+  "label": "Gender",
+  "options": [
+    {
+      "id": "feminine",
+      "name": "Female",
+      "weight": 6,
+      "description": "Feminine given names."
+    },
+    {
+      "id": "masculine",
+      "name": "Male",
+      "weight": 6,
+      "description": "Masculine given names."
+    },
+    {
+      "id": "neutral",
+      "name": "Nonbinary",
+      "weight": 1,
+      "description": "Given names that fit anyone."
+    }
+  ]
+}

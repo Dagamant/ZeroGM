@@ -1,0 +1,18 @@
+{
+  "id": "names.sylvan.given.feminine",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Sylvan feminine given names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{Ae|Ara|Cae|Eli|Fae|Gala|Ila|Lia|Lyr|Mi|Nae|Rae|Sae|Syl|Tha|Vae|Yse|Ely}{lith|wen|riel|nya|thiel|lara|vain|sse|liel}",
+      "weight": 4
+    },
+    {
+      "text": "{Aerin|Calanthe|Elowen|Ilvara|Merewen|Saelis|Thessa|Vanya|Yllia|Iriel|Naeris|Sylwen|Tirel|Orisse}",
+      "weight": 3
+    }
+  ]
+}

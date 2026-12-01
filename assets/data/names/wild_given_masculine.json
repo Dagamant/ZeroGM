@@ -1,0 +1,16 @@
+{
+  "id": "names.wild.given.masculine",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Wild masculine given names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{Swift|Quiet|Grey|Red|Long|Rain|Thorn|Moon|Ember|Storm|Dust|Frost|Broad|Black}-{Tail|Paw|Ear|Mane|Hide|Horn|Whisker|Claw|Eye|Song|Step|Fang}",
+      "weight": 4
+    },
+    "He-Who-{Listens|Runs-Ahead|Waits|Hunts-at-Dusk|Breaks-Branches|Finds-Water|Counts-Stars}",
+    "{Rain|Ash|Dawn|Snow|Wind}-in-{Grass|Reeds|Pines|Stone|Fur}"
+  ]
+}

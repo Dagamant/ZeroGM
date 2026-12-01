@@ -1,0 +1,16 @@
+{
+  "id": "names.sunward",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Sunward names",
+  "category": "Names",
+  "description": "Warm, flowing southern names, e.g. Zeyra Kelarim, Kaveh Amadi",
+  "entries": [
+    {
+      "text": "{@names.sunward.given.$gender} {@names.sunward.family}",
+      "weight": 6
+    },
+    "{@names.sunward.given.$gender}",
+    "{@names.sunward.given.$gender} {Far-Walker|the Patient|Who-Was-Promised|of Two Rivers|Sun-Touched|Many-Keys}"
+  ]
+}

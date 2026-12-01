@@ -1,0 +1,20 @@
+{
+  "id": "npc.attitude.friendly",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Attitude: friendly",
+  "category": "NPCs",
+  "hidden": true,
+  "entries": [
+    "Friendly: greets strangers like old friends",
+    "Friendly: offers a drink before a question",
+    "Friendly: laughs easily, asks about the party's travels",
+    "Friendly: remembers names and uses them",
+    "Friendly: happy to chat, slow to get to the point",
+    "Friendly: warm, if a little nosy",
+    "Friendly: delighted by anything new",
+    "Friendly: keeps offering food",
+    "Friendly: treats the party as honoured guests",
+    "Friendly: chatty and glad of the company"
+  ]
+}

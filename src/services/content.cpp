@@ -272,6 +272,22 @@ void register_core_schemas(ContentLibrary& library) {
             else if (option.is_object()) {
                 v.require(option, path, "name", JsonKind::NonEmptyString);
                 v.optional(option, path, "description", JsonKind::String);
+                // Used by generators (M5): a short id, how often "Any" picks it,
+                // and hints for other options left on "Any".
+                v.optional(option, path, "id", JsonKind::NonEmptyString);
+                v.optional(option, path, "weight", JsonKind::PositiveInteger);
+                if (const auto* sets = v.optional(option, path, "sets", JsonKind::Object)) {
+                    for (const auto& [key, value] : sets->items()) {
+                        const auto set_path = Validator::join(Validator::join(path, "sets"), key);
+                        if (value.is_array()) {
+                            for (std::size_t j = 0; j < value.size(); ++j) {
+                                v.expect(value[j], Validator::join(set_path, j), JsonKind::NonEmptyString);
+                            }
+                        } else {
+                            v.expect(value, set_path, JsonKind::NonEmptyString);
+                        }
+                    }
+                }
             }
             else {
                 v.fail(path, "must be a string or an object with a name");

@@ -1,0 +1,18 @@
+{
+  "id": "names.deep.given.feminine",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Deep feminine given names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{Ag|Bel|Dag|Dis|Ed|Gun|Hel|Ing|Kat|Mar|Ot|Rag|Thy|Tor|Ul|Vis|Brun|Gerd}{ra|rid|hild|na|dis|a|run|ka}",
+      "weight": 3
+    },
+    {
+      "text": "{Bardra|Dagna|Durra|Ebba|Gerda|Helja|Kathra|Magda|Nyda|Orsa|Runa|Sigra|Tova|Ulla|Brena|Hilde}",
+      "weight": 4
+    }
+  ]
+}

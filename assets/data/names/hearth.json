@@ -1,0 +1,17 @@
+{
+  "id": "names.hearth",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Hearthland names",
+  "category": "Names",
+  "description": "Plain country names, e.g. Tobin Millcroft, Wren Ashby",
+  "entries": [
+    {
+      "text": "{@names.hearth.given.$gender} {@names.hearth.family}",
+      "weight": 6
+    },
+    "{@names.hearth.given.$gender}",
+    "{@names.hearth.given.$gender} of {Hollow End|Mill Lane|the Crossroads|Fen Farm|Upper Wold|the Old Bridge|Rookery Hill|Bramble Cross}",
+    "{@names.hearth.given.$gender} {the Younger|the Elder|Half-Penny|Redhand|Longshanks|Quickstep}"
+  ]
+}

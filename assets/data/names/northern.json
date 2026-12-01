@@ -1,0 +1,16 @@
+{
+  "id": "names.northern",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Northern names",
+  "category": "Names",
+  "description": "Hard, cold-country names, e.g. Sigrun Ravenhelm, Kolbjorn of Kaldvik",
+  "entries": [
+    {
+      "text": "{@names.northern.given.$gender} {@names.northern.family}",
+      "weight": 6
+    },
+    "{@names.northern.given.$gender}",
+    "{@names.northern.given.$gender} {the Unbowed|Half-Frozen|Twice-Drowned|Oathkeeper|the Tall|Whale-Rider|Ice-Walker}"
+  ]
+}

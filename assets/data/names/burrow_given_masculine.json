@@ -1,0 +1,15 @@
+{
+  "id": "names.burrow.given.masculine",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Burrow masculine given names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{Alby|Bartle|Cob|Dodd|Griff|Hamlin|Jem|Merrin|Ned|Perrin|Podge|Rory|Tobble|Wendel|Willum|Bramwell|Hobson|Ferdie|Tumwell|Pim}",
+      "weight": 4
+    },
+    "{Bar|Cob|Dod|Ham|Mer|Pod|Tob|Wil}{ble|bin|kin|ry|wick|do}"
+  ]
+}

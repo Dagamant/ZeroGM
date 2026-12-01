@@ -1,0 +1,33 @@
+{
+  "id": "npc.options.tone",
+  "type": "option_list",
+  "version": 1,
+  "label": "Tone",
+  "options": [
+    {
+      "id": "mixed",
+      "name": "Mixed",
+      "description": "A bit of everything."
+    },
+    {
+      "id": "everyday",
+      "name": "Everyday",
+      "description": "Grounded, human-sized wants and secrets."
+    },
+    {
+      "id": "grim",
+      "name": "Grim",
+      "description": "Dark pasts, desperate needs, ugly secrets."
+    },
+    {
+      "id": "light",
+      "name": "Light-hearted",
+      "description": "Comic troubles and harmless secrets."
+    },
+    {
+      "id": "strange",
+      "name": "Strange",
+      "description": "Uncanny, magical and otherworldly."
+    }
+  ]
+}

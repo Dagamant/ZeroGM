@@ -1,0 +1,18 @@
+{
+  "id": "names.deep.family",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Deep family names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{Iron|Stone|Copper|Coal|Granite|Anvil|Deep|Gold|Flint|Black|Bronze|Ember|Silver|Rune}{fist|beard|vein|hammer|delve|forge|shield|brow|mantle|hold|braid|heart}",
+      "weight": 5
+    },
+    {
+      "text": "of Clan {Duraak|Hornvald|Kazdrum|Orrimar|Bolgrund|Thraggal|Embrak|Valdurn}",
+      "weight": 2
+    }
+  ]
+}

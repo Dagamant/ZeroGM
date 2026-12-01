@@ -1,0 +1,11 @@
+{
+  "id": "npc.quick",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Quick NPC",
+  "category": "NPCs",
+  "description": "A whole NPC in one line. The NPC generator (5) does more.",
+  "entries": [
+    "{@names.any} ({@npc.role.any}): {@npc.trait}; wants {@npc.wants.any}."
+  ]
+}

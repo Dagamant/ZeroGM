@@ -1,0 +1,26 @@
+{
+  "id": "npc.carries.faith",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Carries: faith",
+  "category": "NPCs",
+  "hidden": true,
+  "entries": [
+    "a holy symbol worn smooth",
+    "prayer beads with one bead missing",
+    "a small vial of holy water",
+    "a book of hymns with notes in the margins",
+    "a relic of doubtful origin",
+    "alms for the poor, mostly",
+    "a candle stub and flint",
+    "a list of sins to confess, not theirs",
+    "a bell",
+    "a pilgrim's badge",
+    "a sealed letter for a distant temple",
+    "incense that smells of home",
+    {
+      "roll_again": 2,
+      "weight": 4
+    }
+  ]
+}

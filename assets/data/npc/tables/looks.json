@@ -1,0 +1,26 @@
+{
+  "id": "npc.looks",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Looks",
+  "category": "NPCs",
+  "description": "What stands out at a glance",
+  "entries": [
+    {
+      "text": "{@npc.looks.build}, {@npc.looks.age.$age}. {@npc.looks.feature}.",
+      "weight": 3
+    },
+    {
+      "text": "{@npc.looks.build}, {@npc.looks.age.$age}. {@npc.looks.people.$people}.",
+      "weight": 3
+    },
+    {
+      "text": "{@npc.looks.people.$people}. {@npc.looks.dress}.",
+      "weight": 2
+    },
+    {
+      "text": "{@npc.looks.build}. {@npc.looks.feature}. {@npc.looks.dress}.",
+      "weight": 2
+    }
+  ]
+}

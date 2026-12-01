@@ -1,0 +1,32 @@
+{
+  "id": "npc.tie.who",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Who",
+  "category": "NPCs",
+  "hidden": true,
+  "entries": [
+    "a local {@tables.helper.trade}",
+    "the town's richest family",
+    "a retired adventurer",
+    "the head of the watch",
+    "a priest at the old temple",
+    "a smuggler on the river",
+    "a widow with powerful friends",
+    "a travelling minstrel",
+    "a noble who visits every summer",
+    "a gang of thieves",
+    "a hermit in the hills",
+    "the innkeeper",
+    "a rival of the party",
+    "a witch on the edge of town",
+    "an orphan who follows them around",
+    "a merchant guild",
+    "a wanted outlaw",
+    "a dead hero's ghost",
+    "the local lord's steward",
+    "a group of pilgrims",
+    "a mercenary company",
+    "someone the party has already met"
+  ]
+}
