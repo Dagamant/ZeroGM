@@ -41,6 +41,9 @@ void ListView::build() {
 
     empty_label_ = lv_label_create(core_obj_);
     lv_obj_add_flag(empty_label_, LV_OBJ_FLAG_IGNORE_LAYOUT);
+    lv_obj_set_width(empty_label_, LV_PCT(92));
+    lv_label_set_long_mode(empty_label_, LV_LABEL_LONG_WRAP);
+    lv_obj_set_style_text_align(empty_label_, LV_TEXT_ALIGN_CENTER, 0);
     lv_obj_center(empty_label_);
     lv_obj_set_style_text_font(empty_label_,
                                or_default(assets_.load_standard_font(12, app::StandardFontWeight::Regular),

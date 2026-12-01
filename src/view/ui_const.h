@@ -46,6 +46,23 @@ constexpr const char* ICON_CARET_LEFT         = "\uE138";
 constexpr const char* ICON_CARET_RIGHT        = "\uE13A";
 constexpr const char* ICON_NOTE_PENCIL        = "\uE34C";
 constexpr const char* ICON_WARNING            = "\uE4E0";
+constexpr const char* ICON_USER_CIRCLE        = "\uE4C4";
+constexpr const char* ICON_MASK               = "\uE9F4";
+constexpr const char* ICON_MAP_PIN            = "\uE316";
+constexpr const char* ICON_FLAG_BANNER        = "\uE622";
+constexpr const char* ICON_SKULL              = "\uE916";
+constexpr const char* ICON_CALENDAR           = "\uE10A";
+constexpr const char* ICON_SEARCH             = "\uE30C";
+constexpr const char* ICON_LINK               = "\uE2E2";
+constexpr const char* ICON_TAG                = "\uE478";
+constexpr const char* ICON_EXPORT             = "\uEAF0";
+constexpr const char* ICON_NOTEBOOK           = "\uE34E";
+constexpr const char* ICON_CHAT_TEXT          = "\uE17A";
+constexpr const char* ICON_FILE_TEXT          = "\uE23A";
+constexpr const char* ICON_ARROW_LEFT         = "\uE058";
+constexpr const char* ICON_ARROW_RIGHT        = "\uE06C";
+constexpr const char* ICON_PENCIL             = "\uE3B4";
+constexpr const char* ICON_TRASH              = "\uE4A6";
 
 namespace color {
 

@@ -46,6 +46,7 @@ private:
     void show_result(std::size_t history_index, bool animate);
 
     void roll(const std::string& table_id);
+    void save_to_campaign(std::size_t history_index);
     void reload();
     void load_state();
     void save_state();
