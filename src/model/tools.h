@@ -19,7 +19,7 @@ enum class AppPage {
     Npcs,
     Dungeons,
     Timers,
-    Gallery,  // widget test bench, debug builds only
+    Gallery,  // widget test bench, only when ZEROGM_DEV_TOOLS is on
 };
 
 struct ToolInfo {

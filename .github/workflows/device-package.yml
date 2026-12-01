@@ -1,0 +1,64 @@
+name: Device package
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deb:
+    name: Build arm64 .deb
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install cross toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ninja-build g++-aarch64-linux-gnu
+          pipx install "cmake>=3.31"
+          cmake --version
+
+      # The CardputerZero sysroot is about 400 MB; keep it between runs.
+      - name: Cache CardputerZero sysroot
+        uses: actions/cache@v4
+        with:
+          path: .cache/sdk_bsp-src
+          key: cp0-bsp-${{ hashFiles('cmake/toolchains/cp0-aarch64-linux-gnu.cmake') }}
+
+      - name: Cache fetched dependencies
+        uses: actions/cache@v4
+        with:
+          path: .cache/cp0-deps
+          key: cp0-deps-${{ hashFiles('CMakeLists.txt') }}
+
+      - name: Configure, build and package
+        run: cmake --workflow --preset cp0-cross-package
+
+      - name: Check package
+        run: |
+          deb=$(ls dist/*.deb)
+          dpkg-deb -I "$deb"
+          dpkg-deb -c "$deb"
+          echo "DEB=$deb" >> "$GITHUB_ENV"
+
+      - name: Upload .deb artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: zerogm-deb
+          path: dist/*.deb
+          if-no-files-found: error
+
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 \
+            || gh release create "$GITHUB_REF_NAME" --title "ZeroGM $GITHUB_REF_NAME" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" "$DEB" --clobber
