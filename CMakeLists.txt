@@ -6,7 +6,7 @@
 
 cmake_minimum_required(VERSION 3.31)
 
-project(zerogm VERSION 0.1.1 LANGUAGES C CXX)
+project(zerogm VERSION 0.2.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -617,6 +617,30 @@ target_link_libraries(logger
 add_library(${PROJECT_NAME}_core STATIC
     ${APP_SOURCES}
 )
+
+# miniaudio: single-header audio playback for UI sounds. It loads the system
+# audio library (ALSA, PulseAudio...) at runtime, so no audio headers are
+# needed in the device sysroot.
+FetchContent_Declare(
+    miniaudio
+    GIT_REPOSITORY https://github.com/mackron/miniaudio.git
+    GIT_TAG        0.11.21
+    GIT_SHALLOW    TRUE
+)
+FetchContent_GetProperties(miniaudio)
+if(NOT miniaudio_POPULATED)
+    if(POLICY CMP0169)
+        cmake_policy(PUSH)
+        cmake_policy(SET CMP0169 OLD)
+    endif()
+    # Only the header is used; skip miniaudio's own CMake project.
+    FetchContent_Populate(miniaudio)
+    if(POLICY CMP0169)
+        cmake_policy(POP)
+    endif()
+endif()
+target_include_directories(${PROJECT_NAME}_core SYSTEM PRIVATE "${miniaudio_SOURCE_DIR}")
+target_link_libraries(${PROJECT_NAME}_core PRIVATE ${CMAKE_DL_LIBS})
 
 target_include_directories(${PROJECT_NAME}_core
     PUBLIC

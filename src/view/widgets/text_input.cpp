@@ -58,7 +58,7 @@ void TextInput::build() {
     lv_obj_set_style_pad_left(textarea_, 0, LV_PART_CURSOR);
     lv_obj_set_size(textarea_, LV_PCT(100), LV_PCT(100));
     lv_obj_align(textarea_, LV_ALIGN_RIGHT_MID, 0, 0);
-    lv_obj_set_scrollbar_mode(textarea_, LV_SCROLLBAR_MODE_AUTO);
+    lv_obj_set_scrollbar_mode(textarea_, multi_line_ ? LV_SCROLLBAR_MODE_AUTO : LV_SCROLLBAR_MODE_OFF);
 
     reactive::observe_obj(core_obj_, view_model_.dark_mode_subject(), theme_cb, this);
     apply_theme();

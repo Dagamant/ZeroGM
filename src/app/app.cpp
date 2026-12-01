@@ -15,6 +15,7 @@
 #include "screenshot_service.h"
 #include "screen_manager.h"
 #include "services.h"
+#include "sound_player.h"
 #include "base_viewmodel.h"
 #include "theme.h"
 #include "toast.h"
@@ -348,6 +349,7 @@ int Application::run() {
     services::Services app_services;
     LOG_INFO("data dir: {}", app_services.store.root().string());
     load_content(app_services.content, assets, app_services.store);
+    app_services.sound.set_player(make_sound_player());
 
     ScreenManager screen_manager(view_model, assets, app_services);
     screen_manager.start();

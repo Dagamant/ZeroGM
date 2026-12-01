@@ -104,6 +104,9 @@ struct Die {
 
     bool is_max() const { return value == (fudge ? 1 : sides); }
     bool is_min() const { return value == (fudge ? -1 : 1); }
+    // Worth highlighting as a natural max / min: kept, and not a d1 or d2,
+    // which would light up on almost every roll.
+    bool notable() const { return kept && (fudge || sides > 2); }
     std::string face() const;        // "17", "+", "-", " " (blank fudge)
 };
 

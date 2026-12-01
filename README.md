@@ -34,9 +34,9 @@ the [CardputerZero app template](https://github.com/CardputerZero/Template).
 
 ## Status
 
-**M0, foundation**: the app shell and shared pieces are in place. The home launcher
-lists every tool; tools not built yet open a page describing what is coming and in
-which milestone. Until 1.0 the launcher also lists a widget gallery (key 0) for
+**M1, dice roller**: done. **M0, foundation**: the app shell and shared pieces are in
+place. The home launcher lists every tool; tools not built yet open a page describing
+what is coming and in which milestone. Until 1.0 the launcher also lists a widget gallery (key 0) for
 testing the shared widgets; turn it off with `-DZEROGM_DEV_TOOLS=OFF`.
 
 ## Device test builds
@@ -46,7 +46,7 @@ Open the run under the **Actions** tab (or the PR's checks), download the
 `zerogm-deb` artifact, unzip it, copy the `.deb` to the Cardputer and install it:
 
 ```sh
-sudo apt install --no-install-recommends ./ZeroGM_0.1.1_rev1_arm64.deb
+sudo apt install --no-install-recommends ./ZeroGM_0.2.0_rev1_arm64.deb
 ```
 
 Pushing a tag such as `v0.1.0` also attaches the `.deb` to a GitHub release. To build
@@ -67,6 +67,44 @@ one locally: `cmake --workflow --preset cp0-cross-package` (needs
 | Hold Esc | home | Quit |
 | Help (Fn+H) | anywhere | Keys for the current screen |
 | PrtSc (Fn+J) | anywhere | Save a screenshot |
+
+## Dice roller
+
+<p>
+  <img src="./screenshot/zerogm-dice-light.png" alt="Dice roller showing 4d6kh3+2" width="320" />
+  <img src="./screenshot/zerogm-dice-dark.png" alt="Dice roller in dark mode" width="320" />
+</p>
+
+Type any formula, or use the quick keys. Dice tumble and settle, natural max results
+turn green and natural 1s turn red, dropped dice are greyed out, and the line under the
+dice shows every die.
+
+| Notation | Meaning | Example |
+| --- | --- | --- |
+| `NdX` | N dice with X sides, plus or minus more groups and numbers | `2d6+1d4+3` |
+| `d%`, `dF` | Percentile die, Fudge die (-1, 0, +1) | `d%`, `4dF` |
+| `khN` `klN` | Keep the N highest / lowest | `4d6kh3`, `2d20kl1` |
+| `dhN` `dlN` | Drop the N highest / lowest | `4d6dl1` |
+| `!` `!>=N` | Exploding: a max (or N or more) adds another die | `3d6!`, `d10!>=9` |
+| `rN` `r<N` | Reroll once when the die matches | `2d6r1`, `d20r<3` |
+| `>=N` `<=N` ... | Count successes instead of adding | `6d10>=8` |
+
+| Key | Action |
+| --- | --- |
+| 1 to 8 | Roll d4, d6, d8, d10, d12, d20, d100 or dF |
+| Z / C or - / = | Change how many dice the quick keys roll (0 resets to 1) |
+| A / D | Roll with advantage / disadvantage (2d20 keep highest / lowest, modifiers kept) |
+| Enter or Space | Roll the formula again |
+| E (or Tab) | Type a formula; Enter rolls it, Esc cancels |
+| H | History: Enter rolls an entry again, Backspace twice clears it |
+| P | Presets: Enter rolls, N new, E edit formula, R rename, `,` / `.` reorder, Backspace twice deletes |
+| S | Save the current formula as a preset |
+| M | Sound on / off |
+| K | Shake to roll on / off |
+
+**Shake to roll** works when the device exposes its accelerometer through Linux IIO
+(`/sys/bus/iio/devices`, e.g. the BMI270). Roll sounds play through miniaudio. History,
+presets and settings are saved in `dice.json` in the data folder.
 
 ## Data and content
 
@@ -457,7 +495,7 @@ By default, the debian package is copied to '$HOME' folder, normally it's under 
 On your device, install the copied package with `apt` and replace the package file name with the one you copied:
 
 ```shell
-sudo apt install --no-install-recommends ./ZeroGM_0.1.1_rev1_arm64.deb
+sudo apt install --no-install-recommends ./ZeroGM_0.2.0_rev1_arm64.deb
 ```
 
 
@@ -514,7 +552,7 @@ Debian packages are produced with CPack and written to `dist/`. The package file
 Default example:
 
 ```text
-dist/ZeroGM_0.1.1_rev1_arm64.deb
+dist/ZeroGM_0.2.0_rev1_arm64.deb
 ```
 
 Package layout:

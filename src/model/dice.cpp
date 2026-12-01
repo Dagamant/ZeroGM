@@ -479,15 +479,6 @@ std::optional<RollResult> roll(const std::string& text, services::Random& random
     return roll(*parsed.formula, random);
 }
 
-namespace {
-
-bool highlightable(const Die& die) {
-    // A d1 or d2 would light up on almost every roll; skip them.
-    return die.kept && (die.fudge || die.sides > 2);
-}
-
-} // namespace
-
 bool RollResult::has_dice() const {
     return std::any_of(terms.begin(), terms.end(), [](const TermResult& t) { return t.is_dice; });
 }
@@ -495,7 +486,7 @@ bool RollResult::has_dice() const {
 bool RollResult::any_natural_max() const {
     for (const auto& term : terms) {
         for (const auto& die : term.dice) {
-            if (highlightable(die) && die.is_max()) {
+            if (die.notable() && die.is_max()) {
                 return true;
             }
         }
@@ -506,7 +497,7 @@ bool RollResult::any_natural_max() const {
 bool RollResult::any_natural_min() const {
     for (const auto& term : terms) {
         for (const auto& die : term.dice) {
-            if (highlightable(die) && die.is_min()) {
+            if (die.notable() && die.is_min()) {
                 return true;
             }
         }
