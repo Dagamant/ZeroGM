@@ -75,7 +75,7 @@ bool PlaceholderScreen::handle_key(uint32_t key, bool long_pressed) {
 }
 
 view::KeyHints PlaceholderScreen::hints() const {
-    return {{"UP/DN", "Scroll"}, {"ESC", "Home"}};
+    return {{"F/X", "Scroll"}, {"ESC", "Home"}};
 }
 
 } // namespace screen

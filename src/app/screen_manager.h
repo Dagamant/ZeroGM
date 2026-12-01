@@ -30,6 +30,8 @@ public:
     lv_obj_t* current_screen() const;
     screen::BaseScreen* active_screen() const { return current_screen_.get(); }
 
+    bool text_entry_active() const { return current_screen_ && current_screen_->text_entry_active(); }
+
     // Forwards a key to the active screen. Returns true when it was used.
     bool handle_key(uint32_t key, bool long_pressed);
 

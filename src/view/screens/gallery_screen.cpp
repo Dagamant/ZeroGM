@@ -180,6 +180,10 @@ void GalleryScreen::activate(std::size_t row) {
     }
 }
 
+bool GalleryScreen::text_entry_active() const {
+    return focus_ == Name || (prompt_ && prompt_->is_open());
+}
+
 bool GalleryScreen::handle_key(uint32_t key, bool long_pressed) {
     if (long_pressed) {
         return false;
@@ -275,15 +279,15 @@ void GalleryScreen::theme_cb(lv_observer_t* observer, lv_subject_t*) {
 }
 
 view::KeyHints GalleryScreen::hints() const {
-    return {{"L/R", "Change"}, {"ENT", "Edit / Roll"}, {"ESC", "Home"}};
+    return {{"Z/C", "Change"}, {"ENT", "Edit / Roll"}, {"ESC", "Home"}};
 }
 
 view::KeyHints GalleryScreen::help() const {
     return {
-        {"UP / DOWN", "Move between rows"},
-        {"LEFT / RIGHT", "Change option / move cursor"},
+        {"F / X  UP / DN", "Move between rows"},
+        {"Z / C  L / R", "Change option"},
         {"ENTER", "Edit notes, roll, next field"},
-        {"TAB", "Save notes in the editor"},
+        {"FN + arrows", "Move while typing"},
         {"ESC", "Cancel editor / back home"},
     };
 }
