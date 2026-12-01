@@ -34,7 +34,7 @@ the [CardputerZero app template](https://github.com/CardputerZero/Template).
 
 ## Status
 
-**M1, dice roller**: done. **M0, foundation**: the app shell and shared pieces are in
+**M2, timers and counters**: done. **M1, dice roller**: done. **M0, foundation**: the app shell and shared pieces are in
 place. The home launcher lists every tool; tools not built yet open a page describing
 what is coming and in which milestone. Until 1.0 the launcher also lists a widget gallery (key 0) for
 testing the shared widgets; turn it off with `-DZEROGM_DEV_TOOLS=OFF`.
@@ -46,7 +46,7 @@ Open the run under the **Actions** tab (or the PR's checks), download the
 `zerogm-deb` artifact, unzip it, copy the `.deb` to the Cardputer and install it:
 
 ```sh
-sudo apt install --no-install-recommends ./ZeroGM_0.2.2_rev1_arm64.deb
+sudo apt install --no-install-recommends ./ZeroGM_0.3.0_rev1_arm64.deb
 ```
 
 Pushing a tag such as `v0.1.0` also attaches the `.deb` to a GitHub release. To build
@@ -108,6 +108,45 @@ press H for the history with every die, or ? for a notation guide.
 **Shake to roll** works when the device exposes its accelerometer through Linux IIO
 (`/sys/bus/iio/devices`, e.g. the BMI270). Roll sounds play through miniaudio. History,
 presets and settings are saved in `dice.json` in the data folder.
+
+## Timers and counters
+
+<p>
+  <img src="./screenshot/zerogm-timers-light.png" alt="Timers tab with a running torch" width="320" />
+  <img src="./screenshot/zerogm-rounds-dark.png" alt="Rounds tab in dark mode" width="320" />
+</p>
+
+Three tabs (1, 2, 3 or Tab to switch). The list on the left is short; the selected
+item is shown large on the right. H opens a full guide for the tab.
+
+**Timers.** Several named countdowns and stopwatches at once. They run on the wall
+clock, so they keep going when you leave the screen or close ZeroGM. When a countdown
+reaches 0:00 an alarm plays and a message shows on any screen; the timer blinks
+TIME'S UP until you press Enter. N adds one from a template (countdown, stopwatch,
+torch 1 h, lantern 4 h, short rest 10 min, effect 1 min, turn limit 30 s, break 15 min).
+Lengths can be typed as `10` (minutes), `90s`, `10m`, `1h30m`, `1:30` or `1:00:00`.
+
+**Counters.** Hit points, torches, ammo, rations, gold, uses per day or anything else,
+each with a step, an optional lowest and highest value, and a start value to reset to.
+Enter takes `7` (set), `+3` / `-5` (change) or dice: `-2d6` rolls the damage.
+
+**Rounds.** A round counter and an initiative order, highest first. Add combatants
+with a number or a dice roll for initiative (`d20+2`, empty rolls d20); Enter moves
+to the next turn and starts a new round after the last one.
+
+| Key | Timers | Counters | Rounds |
+| --- | --- | --- | --- |
+| F / X | Choose | Choose | Choose |
+| Enter or Space | Start / pause (reset when done) | Type a value | Next turn |
+| Z / C or - / = | One minute less / more | Down / up by the step | Back / next turn |
+| N | New timer | New counter | Add a combatant |
+| E | Rename, length | Name, value, start, step, limits | Name, initiative |
+| R | Reset | Reset to start | Twice: back to round 1 |
+| D | Duplicate | Duplicate | Duplicate (Goblin 2...) |
+| Backspace twice | Delete | Delete | Remove |
+| Other | M alarm sound on / off | | I initiative, B back, W twice clears |
+
+Everything is saved in `timers.json` in the data folder.
 
 ## Data and content
 
@@ -498,7 +537,7 @@ By default, the debian package is copied to '$HOME' folder, normally it's under 
 On your device, install the copied package with `apt` and replace the package file name with the one you copied:
 
 ```shell
-sudo apt install --no-install-recommends ./ZeroGM_0.2.2_rev1_arm64.deb
+sudo apt install --no-install-recommends ./ZeroGM_0.3.0_rev1_arm64.deb
 ```
 
 
@@ -555,7 +594,7 @@ Debian packages are produced with CPack and written to `dist/`. The package file
 Default example:
 
 ```text
-dist/ZeroGM_0.2.2_rev1_arm64.deb
+dist/ZeroGM_0.3.0_rev1_arm64.deb
 ```
 
 Package layout:

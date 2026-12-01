@@ -59,7 +59,7 @@ A full-featured, animated dice roller.
 - Click / roll sound using the template's audio asset.
 - Stretch: shake-to-roll using the IMU (needs the `imu` permission).
 
-## M2: Timers and counters
+## M2: Timers and counters (done)
 
 Fast, small tools that are useful at the table right away.
 

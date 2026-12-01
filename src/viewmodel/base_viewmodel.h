@@ -8,6 +8,7 @@
 
 #include "subjects.h"
 #include "base_model.h"
+#include "table_tools.h"
 
 #include "lvgl.h"
 
@@ -37,10 +38,15 @@ public:
     void go_home();
     void request_quit();
 
+    // Timers, counters and the round tracker. Shared by the timers screen
+    // and the alert watcher, so timers keep running on every screen.
+    model::table::TableTools& table_tools() { return table_tools_; }
+
 private:
     void publish_all();
 
     model::BaseModel model_;
+    model::table::TableTools table_tools_;
     reactive::StringSubject<48> title_subject_;
     reactive::BoolSubject dark_mode_subject_;
     reactive::IntSubject current_page_subject_;
