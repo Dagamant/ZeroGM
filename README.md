@@ -36,8 +36,22 @@ the [CardputerZero app template](https://github.com/CardputerZero/Template).
 
 **M0, foundation**: the app shell and shared pieces are in place. The home launcher
 lists every tool; tools not built yet open a page describing what is coming and in
-which milestone. Debug builds also list a widget gallery for testing the shared
-widgets.
+which milestone. Until 1.0 the launcher also lists a widget gallery (key 0) for
+testing the shared widgets; turn it off with `-DZEROGM_DEV_TOOLS=OFF`.
+
+## Device test builds
+
+Every pull request and every push to `main` builds an arm64 `.deb` in GitHub Actions.
+Open the run under the **Actions** tab (or the PR's checks), download the
+`zerogm-deb` artifact, unzip it, copy the `.deb` to the Cardputer and install it:
+
+```sh
+sudo apt install --no-install-recommends ./ZeroGM_0.1.0_rev1_arm64.deb
+```
+
+Pushing a tag such as `v0.1.0` also attaches the `.deb` to a GitHub release. To build
+one locally: `cmake --workflow --preset cp0-cross-package` (needs
+`g++-aarch64-linux-gnu`; the CardputerZero sysroot is downloaded on first run).
 
 ## Using ZeroGM
 

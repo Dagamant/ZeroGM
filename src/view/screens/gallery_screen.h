@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: MIT
  *
- * Developer test bench for the shared widgets and services (debug builds).
+ * Developer test bench for the shared widgets and services (listed when ZEROGM_DEV_TOOLS is on).
  * Option pickers fed by content files, inline and modal text entry, a seeded
  * dice roll, and persistence of the form to gallery.json.
  */

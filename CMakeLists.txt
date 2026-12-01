@@ -534,6 +534,14 @@ target_include_directories(${PROJECT_NAME}_view
         ${CMAKE_CURRENT_SOURCE_DIR}/src/platform
 )
 
+# Developer screens (widget gallery) on the home launcher. On until 1.0 so
+# device test builds can exercise the shared widgets on real hardware.
+set(ZEROGM_DEV_TOOLS ON CACHE BOOL "List developer test screens such as the widget gallery")
+target_compile_definitions(${PROJECT_NAME}_view
+    PUBLIC
+        ZEROGM_DEV_TOOLS=$<BOOL:${ZEROGM_DEV_TOOLS}>
+)
+
 target_link_libraries(${PROJECT_NAME}_view
     PUBLIC
         lvgl
