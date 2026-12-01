@@ -1,0 +1,43 @@
+{
+  "id": "tables.encounters.forest",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Forest",
+  "category": "Encounters",
+  "description": "Deep woods, old trees and paths that wander.",
+  "entries": [
+    {
+      "text": "Woodcutters are arguing about a tree that bleeds red sap when cut.",
+      "weight": 2
+    },
+    "A charcoal burner's camp. The burner offers tea and warns against the eastern paths.",
+    "The path forks around a huge oak with a door carved into it, too small for a person.",
+    "A hunting party of a local lord looks for a white stag. Poaching is punished by death.",
+    "A family of mushrooms in a perfect ring. Anyone who steps inside hears music.",
+    "A hanged poacher's body swings in the wind, and a note pinned to it reads 'warning'.",
+    "An old woman gathers herbs and offers to read a party member's palm.",
+    "Birdsong stops all at once. After a long minute it starts again.",
+    "A trapped {@tables.helper.animal} in a snare. The trapper is watching from the bushes.",
+    "Moss-covered statues of forgotten figures stand in a clearing.",
+    "A beehive hangs low with honey dripping from it.",
+    "An outlaw band invites the party to dinner and then asks for a favour.",
+    "The trees here have faces carved into them. Some are fresh.",
+    "A stream with water so clear and cold it hurts to drink.",
+    "A lost child insists they live 'just past the big tree', but there are a thousand big trees.",
+    "A rope bridge across a gorge. One of the ropes is fraying.",
+    "A forester demands to know the party's business in the king's wood.",
+    "Deer watch the party without fear, then all turn their heads at once toward something unseen.",
+    "A clearing full of {@tables.helper.colour} flowers that smell like bread.",
+    "An abandoned cottage, neat and tidy, with a meal on the table that is still warm.",
+    "Fog rolls in so thick that the party cannot see their own feet.",
+    "A wooden shrine to a forest spirit, with fresh offerings of milk and bread.",
+    "A swarm of fireflies forms an arrow pointing deeper into the woods.",
+    "A fallen tree reveals the entrance to a buried stone stairway.",
+    "Hunters return with a strange creature on a pole and want to know what it is.",
+    {
+      "text": "The forest is restless:",
+      "roll_again": 2,
+      "weight": 1
+    }
+  ]
+}

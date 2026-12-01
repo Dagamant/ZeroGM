@@ -1,0 +1,31 @@
+{
+  "id": "tables.helper.mood",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Mood",
+  "category": "Helpers",
+  "description": "How someone seems right now.",
+  "hidden": true,
+  "entries": [
+    "cheerful",
+    "nervous",
+    "grieving",
+    "furious",
+    "bored",
+    "suspicious",
+    "drunk",
+    "exhausted",
+    "smug",
+    "frightened",
+    "lovesick",
+    "distracted",
+    "overly friendly",
+    "in a terrible hurry",
+    "quietly desperate",
+    "giddy with good news",
+    "sullen",
+    "curious",
+    "proud",
+    "embarrassed"
+  ]
+}

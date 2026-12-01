@@ -1,0 +1,39 @@
+{
+  "id": "tables.encounters.swamp",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Swamp",
+  "category": "Encounters",
+  "description": "Bogs, fens, reeds and black water.",
+  "entries": [
+    {
+      "text": "The ground gives way and someone sinks to the waist in mud.",
+      "weight": 2
+    },
+    "Will-o'-the-wisp lights dance ahead, always just out of reach.",
+    "A stilt-house village where the locals trade dried fish and leeches.",
+    "A sunken boat with a lantern still lit inside it, under the water.",
+    "A massive frog chorus suddenly stops, all at once.",
+    "A swamp witch's hut on chicken-bone stilts. She is very polite.",
+    "Gas bubbles up from the bog and smells like rotten eggs. A spark would be a bad idea.",
+    "A raft drifts by with a sleeping fisherman on it.",
+    "A causeway of old stones leads into the reeds, built by someone long ago.",
+    "Leeches. Everywhere.",
+    "A body preserved in the peat, hundreds of years old, wearing a gold torc.",
+    "A ferryman poles a flat boat through the reeds and charges in stories, not coins.",
+    "Swarms of biting flies drive the party toward higher ground.",
+    "A tree full of hanging charms made of bone, feather and twine.",
+    "Something large moves under the water, slowly, alongside the party.",
+    "A {@tables.helper.mood} hunter of eels offers to guide the party for a price.",
+    "A drowned shrine, only its roof above water, with a bell that rings by itself.",
+    "Mist forms shapes of people, then fades.",
+    "A herb grows here that only flowers in the dark and is worth a lot to alchemists.",
+    "A smugglers' cache hidden in a hollow log.",
+    "An old boardwalk, half rotten, with fresh nails in a few planks.",
+    {
+      "text": "The swamp shifts around you:",
+      "roll_again": 2,
+      "weight": 1
+    }
+  ]
+}

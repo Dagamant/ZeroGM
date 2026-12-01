@@ -1,0 +1,23 @@
+{
+  "id": "tables.helper.valuable",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Small valuable",
+  "category": "Helpers",
+  "description": "Something worth pocketing.",
+  "hidden": true,
+  "entries": [
+    "a silver ring",
+    "a pouch of {2d6} coins",
+    "a gold tooth",
+    "a pearl button",
+    "a jade bead",
+    "an ivory comb",
+    "a carved amber pendant",
+    "a small garnet",
+    "a locket with a portrait inside",
+    "a bent but real gold coin",
+    "a silver hip flask",
+    "a string of glass beads that might be gems"
+  ]
+}

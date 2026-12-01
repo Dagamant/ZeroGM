@@ -235,3 +235,41 @@ TEST_CASE("history keeps the newest results and round-trips through JSON") {
     CHECK(copy.at(5).time == 114);
     CHECK(History::from_json(Json::parse("[1,2]")).empty());
 }
+
+TEST_CASE("built-in tables link up and roll cleanly") {
+    auto content = table_library();
+    content.add_source(ZEROGM_SOURCE_DATA_DIR);
+    content.load();
+    for (const auto& issue : content.issues()) {
+        FAIL_CHECK(issue.to_string());
+    }
+    Library library;
+    library.load(content);
+    for (const auto& issue : library.issues()) {
+        FAIL_CHECK(issue.to_string());
+    }
+    CHECK(library.categories() ==
+          std::vector<std::string>{"Encounters", "Events", "Travel", "Towns", "Rumours", "Loot"});
+    CHECK(library.in_category("Encounters").size() == 10);
+
+    services::Random random(99);
+    std::size_t tables = 0;
+    for (const auto& category : library.categories()) {
+        for (const auto* table : library.in_category(category)) {
+            ++tables;
+            CHECK(table->entries.size() >= 5);
+            for (int i = 0; i < 200; ++i) {
+                const auto result = library.roll(table->id, random);
+                REQUIRE(result.has_value());
+                INFO(table->id << ": " << result->text);
+                CHECK_FALSE(result->text.empty());
+                CHECK(result->text.find('{') == std::string::npos);
+                CHECK(result->text.find("(no table") == std::string::npos);
+                for (const char ch : result->text) {
+                    CHECK(static_cast<unsigned char>(ch) < 128);
+                }
+            }
+        }
+    }
+    CHECK(tables >= 25);
+}

@@ -1,0 +1,24 @@
+{
+  "id": "tables.towns.tavern_names",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Tavern names",
+  "category": "Towns",
+  "description": "Name an inn or tavern on the spot.",
+  "entries": [
+    {
+      "text": "The {Gilded|Drowned|Laughing|Rusty|Sleeping|Silver|Crooked|Black|Wandering|Jolly|Broken|Lucky|Weeping|Golden|Merry|Howling} {Goose|Anchor|Lantern|Stag|Kettle|Barrel|Crown|Dragon|Boar|Swan|Hound|Tankard|Fiddle|Rose|Owl|Wheel}",
+      "weight": 5
+    },
+    {
+      "text": "The {Fox|Goat|Crow|Badger|Hare|Ferret|Magpie|Owl} and {Crown|Barrel|Lantern|Kettle|Plough|Sword|Bell|Moon}",
+      "weight": 3
+    },
+    {
+      "text": "The {Third|Last|First|Seventh|Hundredth} {Step|Stop|Mile|Cup|Chance|Bell}",
+      "weight": 2
+    },
+    "{Old|Mother|Uncle|Widow|Captain} {Marrow|Bracken|Pike|Thistle|Hobb|Grimsby}'s {Rest|Kitchen|Cellar|Hearth|Place}",
+    "The {Hanged|Headless|Honest|Thirsty|Fat} {Man|Monk|Knight|Merchant|Wizard|Farmer}"
+  ]
+}

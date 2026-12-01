@@ -1,0 +1,40 @@
+{
+  "id": "tables.encounters.mountains",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Mountains",
+  "category": "Encounters",
+  "description": "Passes, peaks, scree slopes and cold heights.",
+  "entries": [
+    {
+      "text": "A rockslide blocks the pass. Clearing it will take hours, or a dangerous climb.",
+      "weight": 2
+    },
+    "Goatherds with huge dogs offer cheese and gossip about the weather.",
+    "A monastery clings to the cliffs. The monks have taken a vow of silence and communicate by bells.",
+    "An avalanche thunders down a distant slope. The echoes go on and on.",
+    "A frozen body in old armour, perfectly preserved, holding a rolled map.",
+    "Mountain mist hides a sheer drop just off the trail.",
+    "A cave mouth breathes warm air in a cold wind.",
+    "A prospector has struck something and wants partners to haul it down.",
+    "A rope bridge across a chasm, and a toll collector who is very old and very stubborn.",
+    "An eagle circles overhead and drops something shiny near the party.",
+    "A mountain hut with a fire, firewood and a sign: 'take one, leave one'.",
+    "Strange runes are carved into the cliff face, and they glow faintly at sunset.",
+    "A pilgrim party heads up to a peak to see a once-a-year sunrise.",
+    "Thin air makes everyone dizzy. Someone sees something that is not there.",
+    "The trail passes an old border fort, still manned by a single, very old soldier.",
+    "A herd of mountain goats on an impossible ledge watches the party pass.",
+    "A sudden snowstorm in summer.",
+    "A natural hot spring steams in the snow. Someone else is already bathing.",
+    "Smugglers use the pass at night and do not want witnesses.",
+    "A hermit claims to be the last of a mountain people and asks to be remembered.",
+    "Cliff carvings show an ancient battle, and one of the figures looks like a party member.",
+    "An abandoned mine entrance with fresh boot prints leading in.",
+    {
+      "text": "Up in the heights:",
+      "roll_again": 2,
+      "weight": 1
+    }
+  ]
+}

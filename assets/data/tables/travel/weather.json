@@ -1,0 +1,55 @@
+{
+  "id": "tables.travel.weather",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Weather",
+  "category": "Travel",
+  "description": "Today's weather in a temperate land. Roll 2d6: middling weather is most common.",
+  "dice": "2d6",
+  "entries": [
+    {
+      "range": "2",
+      "text": "A violent storm: thunder, hail and wind strong enough to knock people down. Travel is dangerous. Lasts {1d6+2} hours."
+    },
+    {
+      "range": "3",
+      "text": "Heavy rain all day. Roads turn to mud and rivers rise."
+    },
+    {
+      "range": "4",
+      "text": "Thick fog until noon, then a cold drizzle."
+    },
+    {
+      "range": "5",
+      "text": "Overcast and windy. Gusts {@tables.helper.direction} carry dust and leaves."
+    },
+    {
+      "range": "6",
+      "text": "Grey skies with light showers on and off."
+    },
+    {
+      "range": "7",
+      "text": "Mild and cloudy. A fine day for travel."
+    },
+    {
+      "range": "8",
+      "text": "Clear and fresh, with a light breeze."
+    },
+    {
+      "range": "9",
+      "text": "Sunny and warm. Water runs low faster than usual."
+    },
+    {
+      "range": "10",
+      "text": "Hot and still. Insects swarm near water and tempers run short."
+    },
+    {
+      "range": "11",
+      "text": "A beautiful morning that turns into a sudden afternoon thunderstorm."
+    },
+    {
+      "range": "12",
+      "text": "Strange weather: {a sky tinted green at dawn|warm wind in a cold season|hail from a clear sky|a ring around the sun all day|red rain that stains cloth}."
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "tables.encounters.town",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Town",
+  "category": "Encounters",
+  "description": "Market towns, small walls and a busy square on market day.",
+  "entries": [
+    {
+      "text": "It is market day: stalls everywhere, prices high and pickpockets busy.",
+      "weight": 2
+    },
+    "The town's only blacksmith is sick, and everyone with a lame horse or broken blade is stuck.",
+    "A dispute over a stolen pig has divided the town into two loud camps.",
+    "The mayor wants outsiders to judge the yearly pie contest. Every baker is trying to bribe the judges.",
+    "A traveling surgeon pulls teeth in the square for a coin. Their tools look rusty.",
+    "The town crier reads a list of missing persons. It is longer than last month's.",
+    {
+      "text": "A {@tables.helper.mood} {@tables.helper.trade} asks the party to carry a parcel to the next town.",
+      "weight": 2
+    },
+    "The town guard is three people strong and very glad to see armed visitors.",
+    "A wedding feast spills into the street, and everyone is invited, including the party.",
+    "Someone has painted a warning on the town hall overnight: 'They come at the new moon.'",
+    "A traveling menagerie has lost its {@tables.helper.animal}, which is famous for some reason.",
+    "The local lord's steward arrives to collect an unexpected new tax. The townsfolk look to the party.",
+    "A well has gone sour and the water smells of copper.",
+    "A peddler sells charms against a sickness nobody in town has heard of yet.",
+    "The inn is full because a minor noble rented every room for a hunting trip.",
+    "A young person begs to join the party as a squire, cook, porter or anything at all.",
+    "Two families feud openly. Their teenagers are secretly in love and ask for help to run away.",
+    "A street preacher claims the end of the world is due on a specific day next week.",
+    "A tavern is giving a free drink to anyone who can lift the stone in its yard. Nobody has managed it in years.",
+    "A funeral passes. The mourners are hired and the dead person has no family anyone knows of.",
+    "The town is preparing a festival for a saint nobody outside the town has heard of.",
+    "A merchant caravan is stuck in town because its guards quit after something happened on the road.",
+    "A hedge wizard offers to identify trinkets for a fee. About half of what they say is true.",
+    "The bridge into town has a new toll that the locals say is not legal.",
+    "A rumour spreads that a {@tables.helper.trade} has found treasure under their floor.",
+    "Notices on the board: a missing {@tables.helper.animal}, a lost ring and a job clearing rats from a cellar.",
+    "A bell founder is casting a new bell and needs strong backs, today.",
+    {
+      "text": "Market day chaos:",
+      "roll_again": 2,
+      "weight": 1
+    }
+  ]
+}

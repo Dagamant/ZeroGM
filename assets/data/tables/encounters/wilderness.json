@@ -1,0 +1,42 @@
+{
+  "id": "tables.encounters.wilderness",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Wilderness",
+  "category": "Encounters",
+  "description": "Open country: plains, moors and hills far from any road.",
+  "entries": [
+    {
+      "text": "Animal tracks cross the party's path, fresh and large.",
+      "weight": 2
+    },
+    "An abandoned campsite with a fire still warm, and food left in the pot.",
+    "A lone hermit offers shelter in exchange for help with chores and listening to their theories.",
+    "A sudden storm sends the party looking for shelter. The only one is a cave that is already occupied by something sleeping.",
+    "A standing stone hums softly when touched.",
+    "A wounded {@tables.helper.animal} lies in the grass. Something hunted it but did not finish.",
+    "A herd of wild horses thunders past.",
+    "A ruined watchtower with a working signal fire on top.",
+    "A dead traveller with a map marked with a red X.",
+    "A circle of flattened grass, perfectly round, with nothing in the middle.",
+    "A shepherd's hut where the shepherd is missing but the sheep are fine.",
+    "Vultures circle over something in the long grass.",
+    "A trail of dropped coins leads up a hill, {2d6} coins in total.",
+    "A ruined chapel with a single lit candle.",
+    "A lone ranger offers to guide the party for a while. They know a shortcut.",
+    "A stream that runs uphill for a few dozen paces.",
+    "Wildflowers in a perfect ring around a stone. Bees are everywhere.",
+    "A huge old tree, hollow inside, used as a hiding place by someone.",
+    "Strange cairns of stacked stones mark a path toward the hills.",
+    "A burned-out wagon with the horses long gone, and a locked strongbox still in it.",
+    "A swarm of insects forces the party to take a long detour.",
+    "A band of nomads offers to trade, food for news.",
+    "A lightning-struck tree still smouldering, with a metal object fused into its trunk.",
+    "A field of bones, old and bleached. Something big died here a long time ago.",
+    {
+      "text": "Out here, the land is full of surprises:",
+      "roll_again": 2,
+      "weight": 1
+    }
+  ]
+}

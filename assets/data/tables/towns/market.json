@@ -1,0 +1,30 @@
+{
+  "id": "tables.towns.market",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Market stalls",
+  "category": "Towns",
+  "description": "Unusual stalls and sellers at a market.",
+  "entries": [
+    "A stall selling only keys. None of them have locks.",
+    "A potter whose bowls ring like bells.",
+    "An old soldier selling 'battlefield souvenirs'.",
+    "A fishmonger with one very strange fish in pride of place.",
+    "A spice seller from far away, burning incense that makes people homesick.",
+    "A bookseller with a single locked book behind the counter.",
+    "A tinker who can fix anything, slowly, while talking the whole time.",
+    "A seller of caged songbirds, one of which sings words.",
+    "A mapmaker with maps of places that do not exist yet.",
+    "A cheese stall whose smell can be found from across the square.",
+    "A puppet show with sharp political jokes.",
+    "A cloth merchant with a bolt of fabric in {@tables.helper.colour} that seems to shimmer.",
+    "A child selling lucky stones, each with a hole through it.",
+    "A weaponsmith's apprentice selling 'slightly flawed' blades cheap.",
+    "A healer selling remedies, some useful, some just coloured water.",
+    "A relic seller with three different 'skulls of the same saint'.",
+    "A candle maker whose candles burn in different colours.",
+    "A {@tables.helper.trade} looking to trade services for supplies.",
+    "A seller of second-hand adventuring gear, with interesting stains.",
+    "A stall of pickled things in jars. Some of the jars move."
+  ]
+}

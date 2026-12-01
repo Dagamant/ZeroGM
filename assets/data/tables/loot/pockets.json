@@ -1,0 +1,41 @@
+{
+  "id": "tables.loot.pockets",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Pocket contents",
+  "category": "Loot",
+  "description": "What someone is carrying in their pockets or pouch.",
+  "entries": [
+    {
+      "text": "{2d6} copper coins and lint.",
+      "weight": 3
+    },
+    {
+      "text": "{1d6} silver coins wrapped in a handkerchief.",
+      "weight": 2
+    },
+    "A half-eaten apple and a rusty knife.",
+    "A love letter, unsigned.",
+    "A pair of loaded dice.",
+    "A key with a tag: '{@tables.helper.place}'.",
+    "A list of names, some crossed out.",
+    "A small vial of {@tables.helper.colour} liquid.",
+    "A pipe, tobacco and flint.",
+    "A crude map of a sewer.",
+    "Wrapped in a rag: {@tables.helper.valuable}.",
+    "A pawn ticket for a sword.",
+    "A wooden holy symbol, worn smooth.",
+    "A bundle of dried herbs and a bit of string.",
+    "A lucky rabbit's foot. Not that lucky.",
+    "A wax tablet with a shopping list.",
+    "Nothing but a hole in the pocket.",
+    "A small sketchbook of {@tables.helper.animal}s.",
+    "A sealed letter addressed to someone in the next town.",
+    "A coin from a foreign land.",
+    "A set of lockpicks, one broken.",
+    "Hard bread and a lump of cheese.",
+    "A tooth, possibly human.",
+    "An IOU for {3d10} coins, signed by a noble.",
+    "A tiny knitted doll."
+  ]
+}

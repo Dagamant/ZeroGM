@@ -1,0 +1,31 @@
+{
+  "id": "tables.helper.animal",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Small creature",
+  "category": "Helpers",
+  "description": "A small, ordinary animal.",
+  "hidden": true,
+  "entries": [
+    "goat",
+    "crow",
+    "stray dog",
+    "one-eyed cat",
+    "goose",
+    "fox",
+    "hare",
+    "pig",
+    "mule",
+    "ferret",
+    "magpie",
+    "tortoise",
+    "owl",
+    "rooster",
+    "badger",
+    "lamb",
+    "raven",
+    "hedgehog",
+    "donkey",
+    "weasel"
+  ]
+}

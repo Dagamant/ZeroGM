@@ -1,0 +1,19 @@
+{
+  "id": "tables.helper.direction",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Direction",
+  "category": "Helpers",
+  "description": "Where something comes from.",
+  "hidden": true,
+  "entries": [
+    "from the north",
+    "from the south",
+    "from the east",
+    "from the west",
+    "from somewhere above",
+    "from underground",
+    "from the water",
+    "from the direction you just came"
+  ]
+}

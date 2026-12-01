@@ -1,0 +1,48 @@
+{
+  "id": "tables.towns.tavern",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Tavern happenings",
+  "category": "Towns",
+  "description": "What is going on in the tavern tonight.",
+  "entries": [
+    {
+      "text": "A bard sings badly, and loudly, and will not stop until paid.",
+      "weight": 2
+    },
+    {
+      "text": "An arm-wrestling contest with a pot of {3d10} coins.",
+      "weight": 2
+    },
+    "A brawl starts over a spilled drink and spreads to the whole room.",
+    "A stranger buys a round for everyone and asks one question.",
+    "The innkeeper is hiding someone in the cellar.",
+    "A card game where one player is clearly cheating and winning big.",
+    "A drunk {@tables.helper.trade} claims to know where treasure is buried near {@tables.helper.place}.",
+    "A traveling storyteller tells a tale that matches the party's last adventure, with a different ending.",
+    "Two old soldiers argue about a battle and want the party to settle it.",
+    "A beautiful stranger keeps catching someone's eye.",
+    "A noble in disguise, badly disguised.",
+    "The stew is excellent and the cook wants to know what the party thinks.",
+    "Someone has been poisoned, mildly, and everyone is looking at the newcomers.",
+    "A drinking contest against a local legend.",
+    "A dog steals food from every table.",
+    "A wedding party takes over the tavern and everyone must dance.",
+    "A wanted poster on the wall looks a lot like a party member.",
+    "A group of {@tables.helper.mood} merchants complain about bandits on the road.",
+    "The tavern's ghost is said to appear at midnight. Bets are being placed.",
+    "The innkeeper runs out of ale and offers something stronger from the back.",
+    "A fortune teller reads cards at a corner table, for free.",
+    "Someone recognises a party member and wants to settle an old score.",
+    "A messenger comes in looking for 'brave folk for hire'.",
+    "A cat sleeps on the bar and nobody dares move it.",
+    "The fire goes out suddenly and will not relight.",
+    "A rich traveller loses a ring and offers a reward to whoever finds it.",
+    "A singing contest. The winner drinks free all night.",
+    {
+      "text": "A lively night at the tavern:",
+      "roll_again": 2,
+      "weight": 1
+    }
+  ]
+}
