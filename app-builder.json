@@ -1,7 +1,7 @@
 {
   "app_name": "ZeroGM",
   "package_name": "zerogm",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "System-agnostic game master toolkit for tabletop RPGs",
   "store": {
     "summary": "Dice, roll tables, generators, timers and campaign notes for tabletop RPG game masters.",

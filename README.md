@@ -46,7 +46,7 @@ Open the run under the **Actions** tab (or the PR's checks), download the
 `zerogm-deb` artifact, unzip it, copy the `.deb` to the Cardputer and install it:
 
 ```sh
-sudo apt install --no-install-recommends ./ZeroGM_0.2.1_rev1_arm64.deb
+sudo apt install --no-install-recommends ./ZeroGM_0.2.2_rev1_arm64.deb
 ```
 
 Pushing a tag such as `v0.1.0` also attaches the `.deb` to a GitHub release. To build
@@ -97,11 +97,11 @@ press H for the history with every die, or ? for a notation guide.
 | Z / C or - / = | Change how many dice the quick keys roll (0 resets to 1) |
 | A / D | Roll with advantage / disadvantage (2d20 keep highest / lowest, modifiers kept) |
 | Enter or Space | Roll the formula again |
-| E (or Tab) | Type a formula; Enter rolls it, Esc cancels |
+| E | Type a formula; Enter rolls it, Esc cancels |
 | H | History: Enter rolls an entry again, Backspace twice clears it |
 | P | Presets: Enter rolls, N new, E edit formula, R rename, `,` / `.` reorder, Backspace twice deletes |
 | S | Save the current formula as a preset |
-| ? | Dice notation guide (Tab while typing a formula) |
+| ? or N | Dice notation guide (Tab while typing a formula) |
 | M | Sound on / off |
 | K | Shake to roll on / off |
 
@@ -498,7 +498,7 @@ By default, the debian package is copied to '$HOME' folder, normally it's under 
 On your device, install the copied package with `apt` and replace the package file name with the one you copied:
 
 ```shell
-sudo apt install --no-install-recommends ./ZeroGM_0.2.1_rev1_arm64.deb
+sudo apt install --no-install-recommends ./ZeroGM_0.2.2_rev1_arm64.deb
 ```
 
 
@@ -555,7 +555,7 @@ Debian packages are produced with CPack and written to `dist/`. The package file
 Default example:
 
 ```text
-dist/ZeroGM_0.2.1_rev1_arm64.deb
+dist/ZeroGM_0.2.2_rev1_arm64.deb
 ```
 
 Package layout:

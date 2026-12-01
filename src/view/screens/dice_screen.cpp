@@ -913,6 +913,7 @@ bool DiceScreen::handle_key(uint32_t key, bool long_pressed) {
     switch (c) {
         case '?':
         case '/':
+        case 'n':
             open_notation();
             return true;
         case 'a':
@@ -953,10 +954,6 @@ bool DiceScreen::handle_key(uint32_t key, bool long_pressed) {
         default:
             break;
     }
-    if (key == LV_KEY_NEXT) {  // Tab
-        begin_edit();
-        return true;
-    }
     return false;
 }
 
@@ -973,7 +970,7 @@ view::KeyHints DiceScreen::hints() const {
         case Mode::Roller:
             break;
     }
-    return {{"1-8", "Quick"}, {"E", "Edit"}, {"H/P", "Hist/Saved"}, {"?", "Notation"}};
+    return {{"1-8", "Quick"}, {"E", "Edit"}, {"H/P", "Hist/Saved"}, {"?/N", "Notation"}};
 }
 
 view::KeyHints DiceScreen::help() const {
@@ -1012,9 +1009,9 @@ view::KeyHints DiceScreen::help() const {
     return {
         {"1 - 8", "d4 d6 d8 d10 d12 d20 d100 dF"},
         {"Z / C  - / =", "Dice count for 1-8 (0 resets)"},
-        {"A / D", "Advantage / disadvantage"},
-        {"E  ENTER", "Type a formula / roll again"},
-        {"H P S M ?", "History, presets, save, sound, notation"},
+        {"A / D  ENTER", "Adv. / disadv. / roll again"},
+        {"E   ? or N", "Type a formula / notation guide"},
+        {"H P S M", "History, presets, save, sound"},
     };
 }
 
@@ -1044,7 +1041,7 @@ void DiceScreen::update_status() {
     }
     lv_label_set_text(count_, count.c_str());
     if (mode_ == Mode::Roller && tile_count_ == 0 && !result_) {
-        set_status("Press 1-8 to roll a die\nE types a formula, ? explains them");
+        set_status("Press 1-8 to roll a die\nE types a formula, ? or N explains them");
     } else if (mode_ == Mode::Roller && tile_count_ > 0) {
         lv_obj_add_flag(hint_, LV_OBJ_FLAG_HIDDEN);
     }
