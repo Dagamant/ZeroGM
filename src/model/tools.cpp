@@ -11,7 +11,7 @@ const std::vector<ToolInfo>& all_tools() {
     static const std::vector<ToolInfo> tools = {
         {AppPage::Dice, "Dice roller", "Roll any dice formula", "M1", true, '1'},
         {AppPage::Timers, "Timers & counters", "Countdowns, trackers, initiative", "M2", true, '2'},
-        {AppPage::Tables, "Roll tables", "Encounters, events, omens", "M3", false, '3'},
+        {AppPage::Tables, "Roll tables", "Encounters, events, rumours, loot", "M3", true, '3'},
         {AppPage::Campaign, "Campaign hub", "Notes for your campaign", "M4", false, '4'},
         {AppPage::Npcs, "NPC generator", "Names, looks, motives, secrets", "M5", false, '5'},
         {AppPage::Dungeons, "Dungeon generator", "Rooms, threats and treasure", "M6", false, '6'},

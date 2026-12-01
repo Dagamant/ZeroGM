@@ -4,7 +4,7 @@
   "version": 1,
   "name": "Mood",
   "category": "Helpers",
-  "description": "How someone seems right now.",
+  "description": "How someone seems right now. Every entry reads well after 'a'.",
   "hidden": true,
   "entries": [
     "cheerful",
@@ -14,18 +14,18 @@
     "bored",
     "suspicious",
     "drunk",
-    "exhausted",
+    "tired",
     "smug",
     "frightened",
     "lovesick",
     "distracted",
-    "overly friendly",
-    "in a terrible hurry",
-    "quietly desperate",
-    "giddy with good news",
+    "flustered",
     "sullen",
     "curious",
     "proud",
-    "embarrassed"
+    "weary",
+    "jittery",
+    "haughty",
+    "tearful"
   ]
 }

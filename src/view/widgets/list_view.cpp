@@ -124,6 +124,8 @@ void ListView::rebuild_rows() {
         lv_label_set_long_mode(row.title, LV_LABEL_LONG_DOT);
         lv_obj_set_width(row.title, view::kScreenWidth - 24 - text_x - badge_width);
         lv_obj_set_style_text_font(row.title, title_font, 0);
+        // One line only: a fixed height makes LONG_DOT cut instead of wrap.
+        lv_obj_set_height(row.title, lv_font_get_line_height(title_font));
 
         if (two_line) {
             lv_obj_align(row.title, LV_ALIGN_TOP_LEFT, text_x, 2);
@@ -132,6 +134,7 @@ void ListView::rebuild_rows() {
             lv_label_set_long_mode(row.subtitle, LV_LABEL_LONG_DOT);
             lv_obj_set_width(row.subtitle, view::kScreenWidth - 24 - text_x - badge_width);
             lv_obj_set_style_text_font(row.subtitle, subtitle_font, 0);
+            lv_obj_set_height(row.subtitle, lv_font_get_line_height(subtitle_font));
             lv_obj_align(row.subtitle, LV_ALIGN_BOTTOM_LEFT, text_x, -3);
         }
         else {

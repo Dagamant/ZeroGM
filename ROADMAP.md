@@ -69,7 +69,7 @@ Fast, small tools that are useful at the table right away.
 - Round / turn tracker with a simple initiative order list.
 - State survives leaving the screen and restarting the app.
 
-## M3: Roll tables
+## M3: Roll tables (done)
 
 A table engine plus a starter library of system-agnostic tables.
 
