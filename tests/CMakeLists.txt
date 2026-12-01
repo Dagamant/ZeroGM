@@ -21,9 +21,16 @@ endif()
 
 file(GLOB TEST_SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
 
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    # Cardputer Zero keyboard map (pure code, Linux key codes).
+    list(APPEND TEST_SOURCES "${PROJECT_SOURCE_DIR}/src/platform/keymap/cp0_keymap.cpp")
+else()
+    list(FILTER TEST_SOURCES EXCLUDE REGEX "keymap_test\\.cpp$")
+endif()
+
 add_executable(zerogm_tests ${TEST_SOURCES})
 
-target_include_directories(zerogm_tests PRIVATE "${doctest_SOURCE_DIR}")
+target_include_directories(zerogm_tests PRIVATE "${doctest_SOURCE_DIR}" "${PROJECT_SOURCE_DIR}/src/platform/keymap")
 
 target_link_libraries(zerogm_tests
     PRIVATE

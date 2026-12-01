@@ -46,7 +46,7 @@ Open the run under the **Actions** tab (or the PR's checks), download the
 `zerogm-deb` artifact, unzip it, copy the `.deb` to the Cardputer and install it:
 
 ```sh
-sudo apt install --no-install-recommends ./ZeroGM_0.1.0_rev1_arm64.deb
+sudo apt install --no-install-recommends ./ZeroGM_0.1.1_rev1_arm64.deb
 ```
 
 Pushing a tag such as `v0.1.0` also attaches the `.deb` to a GitHub release. To build
@@ -57,8 +57,10 @@ one locally: `cmake --workflow --preset cp0-cross-package` (needs
 
 | Key | Where | Action |
 | --- | --- | --- |
-| Up / Down (Fn+F / Fn+X) | lists | Move the selection |
+| F / X (or Fn+F / Fn+X) | lists | Move up / down |
+| Z / C (or Fn+Z / Fn+C) | settings | Change an option |
 | Enter | lists | Open / activate |
+| Fn + F/X/Z/C | while typing | Arrow keys (plain F/X/Z/C type letters) |
 | 1 to 6 | home | Open a tool directly |
 | T | home | Switch light and dark theme |
 | Esc | any tool | Back to home |
@@ -455,7 +457,7 @@ By default, the debian package is copied to '$HOME' folder, normally it's under 
 On your device, install the copied package with `apt` and replace the package file name with the one you copied:
 
 ```shell
-sudo apt install --no-install-recommends ./ZeroGM_0.1.0_rev1_arm64.deb
+sudo apt install --no-install-recommends ./ZeroGM_0.1.1_rev1_arm64.deb
 ```
 
 
@@ -512,7 +514,7 @@ Debian packages are produced with CPack and written to `dist/`. The package file
 Default example:
 
 ```text
-dist/ZeroGM_0.1.0_rev1_arm64.deb
+dist/ZeroGM_0.1.1_rev1_arm64.deb
 ```
 
 Package layout:

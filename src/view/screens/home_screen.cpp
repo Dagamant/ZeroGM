@@ -91,12 +91,12 @@ bool HomeScreen::handle_key(uint32_t key, bool long_pressed) {
 }
 
 view::KeyHints HomeScreen::hints() const {
-    return {{"ENT", "Open"}, {"1-6", "Jump"}, {"HOLD ESC", "Quit"}};
+    return {{"F/X", "Move"}, {"ENT", "Open"}, {"1-6", "Jump"}, {"HOLD ESC", "Quit"}};
 }
 
 view::KeyHints HomeScreen::help() const {
     return {
-        {"UP / DOWN", "Choose a tool"},
+        {"F / X  or arrows", "Choose a tool"},
         {"ENTER", "Open the tool"},
         {"1 - 6", "Open a tool directly"},
         {"T", "Light / dark theme"},

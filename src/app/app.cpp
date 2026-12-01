@@ -9,6 +9,7 @@
 #include "application_config.h"
 #include "asset_manager.h"
 #include "help_popup.h"
+#include "keys.h"
 #include "logger.h"
 #include "linux_input.h"
 #include "screenshot_service.h"
@@ -180,6 +181,11 @@ private:
                 view_model_.request_quit();
             }
             return true;
+        }
+
+        // Outside text entry, F/X/Z/C double as arrow keys.
+        if (!screens_.text_entry_active()) {
+            key = view::keys::navigation_alias(key);
         }
 
         // The active screen gets every other key first (text entry, lists...).

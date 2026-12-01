@@ -37,6 +37,10 @@ public:
     // ESC that is not used here takes the user back to the home launcher.
     virtual bool handle_key(uint32_t key, bool long_pressed);
 
+    // True while the user is typing into a text field. Otherwise plain
+    // F/X/Z/C are turned into arrow keys before handle_key() sees them.
+    virtual bool text_entry_active() const { return false; }
+
     // Short hints for the bottom bar (up to four).
     virtual view::KeyHints hints() const;
     // Rows for the help popup (up to five). Defaults to hints().
