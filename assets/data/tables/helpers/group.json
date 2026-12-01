@@ -1,0 +1,23 @@
+{
+  "id": "tables.helper.group",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Group of travellers",
+  "category": "Helpers",
+  "description": "A few people on the move together.",
+  "hidden": true,
+  "entries": [
+    "a family of refugees",
+    "a pair of monks",
+    "a troupe of actors",
+    "a merchant with two guards",
+    "a band of pilgrims",
+    "a wedding party",
+    "a tax collector and escort",
+    "a gang of day labourers",
+    "a noble's hunting party",
+    "a funeral procession",
+    "a herd of goats and their herder",
+    "a recruiting sergeant and fresh recruits"
+  ]
+}

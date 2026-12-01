@@ -1,0 +1,53 @@
+{
+  "id": "tables.encounters.city",
+  "type": "roll_table",
+  "version": 1,
+  "name": "City",
+  "category": "Encounters",
+  "description": "Busy streets, markets, alleys and grand squares.",
+  "entries": [
+    {
+      "text": "A pickpocket bumps into someone in the party and mutters an apology. Check your purses.",
+      "weight": 2
+    },
+    {
+      "text": "A {@tables.helper.mood} {@tables.helper.trade} begs the party to settle an argument with a rival over a debt of {2d10} coins.",
+      "weight": 2
+    },
+    "A street crier announces a reward for information about a stolen relic from the cathedral.",
+    "A parade blocks the main street for an hour. Someone in the crowd is clearly waiting for the party to be stuck.",
+    "A wealthy merchant's carriage loses a wheel. The merchant offers a meal to anyone who helps.",
+    {
+      "text": "City watch officers stop the party and ask pointed questions about a crime committed last night by someone matching their description.",
+      "weight": 2
+    },
+    "A child sells hand-drawn maps of the city. One shows a street that does not exist.",
+    "A building is on fire. A bucket line forms and a desperate parent shouts that someone is still inside.",
+    "Two guild apprentices are brawling in the gutter. Their masters arrive, each furious, each blaming the other guild.",
+    "A cloaked figure presses a sealed letter into a party member's hand, says 'You know where', and vanishes into the crowd.",
+    "A fortune teller grabs someone's wrist and refuses to let go until they hear their fortune, which is disturbingly specific.",
+    "A tax collector is being chased by an angry mob. He offers a share of what he carries to anyone who hides him.",
+    "Gallows in the square: a hanging is about to take place, and the condemned shouts that they are innocent and can prove it.",
+    "A {@tables.helper.animal} wearing a tiny jewelled collar runs past, followed by three servants of a noble house.",
+    "A street performer swallows a sword, chokes, and needs help fast.",
+    "A recruiting officer for a mercenary company is buying drinks, promising {3d10} coins a month and glory.",
+    "The party walks through a neighbourhood where every door is marked with the same chalk symbol.",
+    "A poet recites a satirical verse about the city's ruler. Watch officers are closing in on the crowd.",
+    "A shopkeeper insists the party already paid for goods yesterday, and hands over a package nobody ordered.",
+    "Bells ring out of time across the city. Locals look worried, as if they know what this means.",
+    "A drunk noble challenges the toughest-looking party member to a contest of strength, wit or drink.",
+    "An alchemist's shop explodes in a cloud of {@tables.helper.colour} smoke. The neighbours start coughing up feathers.",
+    "A beggar recognises a party member by name and greets them as an old friend from a place they have never been.",
+    "A gang of children runs a shell game on the corner, and they are shockingly good at it.",
+    "A sewer grate rattles. Someone below is whispering for help, or pretending to.",
+    "A rich widow is hiring bodyguards for one night, no questions asked, double pay.",
+    "Rival street gangs mark their territory with paint. The party is standing exactly on the border.",
+    "A temple is giving out free bread. The line is long, and someone is cutting in with armed friends.",
+    "A lost foreign diplomat cannot speak the local tongue and is late for an audience at the palace.",
+    {
+      "text": "Two things happen on the same street:",
+      "roll_again": 2,
+      "weight": 1
+    }
+  ]
+}

@@ -34,7 +34,7 @@ the [CardputerZero app template](https://github.com/CardputerZero/Template).
 
 ## Status
 
-**M2, timers and counters**: done. **M1, dice roller**: done. **M0, foundation**: the app shell and shared pieces are in
+**M3, roll tables**: done. **M2, timers and counters**: done. **M1, dice roller**: done. **M0, foundation**: the app shell and shared pieces are in
 place. The home launcher lists every tool; tools not built yet open a page describing
 what is coming and in which milestone. Until 1.0 the launcher also lists a widget gallery (key 0) for
 testing the shared widgets; turn it off with `-DZEROGM_DEV_TOOLS=OFF`.
@@ -46,7 +46,7 @@ Open the run under the **Actions** tab (or the PR's checks), download the
 `zerogm-deb` artifact, unzip it, copy the `.deb` to the Cardputer and install it:
 
 ```sh
-sudo apt install --no-install-recommends ./ZeroGM_0.4.0_rev1_arm64.deb
+sudo apt install --no-install-recommends ./ZeroGM_0.5.0_rev1_arm64.deb
 ```
 
 Pushing a tag such as `v0.1.0` also attaches the `.deb` to a GitHub release. To build
@@ -160,12 +160,43 @@ to the next turn and starts a new round after the last one.
 
 Everything is saved in `timers.json` in the data folder.
 
+## Roll tables
+
+<p>
+  <img src="./screenshot/zerogm-tables-dark.png" alt="Roll table categories" width="320" />
+  <img src="./screenshot/zerogm-tables-result-dark.png" alt="A roll on the omens table" width="320" />
+</p>
+
+26 system-agnostic tables with about 750 original entries, in six categories:
+
+- **Encounters**: non-combat encounters for the city, a town, a village, on the road,
+  wilderness, forest, mountains, swamp, coast and sea, and underground.
+- **Events**: strange events, omens and portents (2d6), camp and long rest events (d20),
+  dreams in the night.
+- **Travel**: weather (2d6), harsh weather, sights on the way, travel complications.
+- **Towns**: tavern happenings, tavern names, market stalls.
+- **Rumours**: rumours, and "Is it true?" (d6) to decide how much of one is true.
+- **Loot**: trinkets, pocket contents, minor treasure (d20).
+
+Pick a category, then a table; Enter rolls and opens the result on its own screen.
+Enter (or R) rolls again on the same table, Z / C step to older / newer results, and
+L opens the log of earlier results (saved in `roll_history.json`; Backspace twice
+clears it). Dice tables show the roll, such as `d20: 14`, at the top right. Many
+entries roll inline dice (`{2d6} coins`), pick from choices or roll on other tables
+for details, and some roll twice and list both results. H opens the full guide, M
+turns the roll sound on or off.
+
+**Your own tables.** Put `roll_table` files in `<data dir>/content/` (see below) and
+press U on the tables screen to load them without restarting. A file with the id of
+a built-in table replaces it. Problems in your files are listed at the end of the H
+guide. The format is described in [`assets/data/README.md`](assets/data/README.md).
+
 ## Data and content
 
 - **Your data** is saved as JSON under `$XDG_DATA_HOME/zerogm/`, or
   `~/.local/share/zerogm/` when that is not set. Set `ZEROGM_DATA_DIR` to use another
   folder (handy for the simulator and tests).
-- **Content** (option lists today; roll tables, name lists and themes later) lives in
+- **Content** (roll tables and option lists today; name lists and themes later) lives in
   [`assets/data/`](assets/data/README.md). Put your own files, or replacements for
   built-in ones, in `<data dir>/content/`. Files with mistakes are skipped, and the log
   names the file, the field and the problem.
@@ -549,7 +580,7 @@ By default, the debian package is copied to '$HOME' folder, normally it's under 
 On your device, install the copied package with `apt` and replace the package file name with the one you copied:
 
 ```shell
-sudo apt install --no-install-recommends ./ZeroGM_0.4.0_rev1_arm64.deb
+sudo apt install --no-install-recommends ./ZeroGM_0.5.0_rev1_arm64.deb
 ```
 
 
@@ -606,7 +637,7 @@ Debian packages are produced with CPack and written to `dist/`. The package file
 Default example:
 
 ```text
-dist/ZeroGM_0.4.0_rev1_arm64.deb
+dist/ZeroGM_0.5.0_rev1_arm64.deb
 ```
 
 Package layout:

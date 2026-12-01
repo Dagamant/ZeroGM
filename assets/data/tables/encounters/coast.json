@@ -1,0 +1,40 @@
+{
+  "id": "tables.encounters.coast",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Coast and sea",
+  "category": "Encounters",
+  "description": "Beaches, harbours, cliffs and open water.",
+  "entries": [
+    {
+      "text": "Wreckage washes ashore: barrels, planks and a sea chest.",
+      "weight": 2
+    },
+    "Fishermen haul in a net with something strange tangled in it.",
+    "A lighthouse keeper begs for help: the lamp went out and a ship is due tonight.",
+    "Smugglers unload crates in a cove under the cliffs.",
+    "Seals watch from the rocks, and one seems to be counting the party.",
+    "A message in a bottle, written in a language nobody in the party knows.",
+    "A ship's captain is short of crew and offers good pay for a short trip.",
+    "The tide goes out much farther than it should, revealing a sunken road.",
+    "Gulls mob a figure on the beach who is shouting at the sea.",
+    "A sea cave with carvings of ships, and the newest one is the party's own ship.",
+    "A storm on the horizon moves against the wind.",
+    "Pirates in the tavern are recruiting, and they are very charming about it.",
+    "A whale is beached. Locals argue about whether to save it or carve it up.",
+    "Salt merchants pay well for help guarding their wagons.",
+    "A fog bank rolls in with the sound of bells inside it.",
+    "A drowned sailor's ghost story is told by every fisherman, and every version is different.",
+    "A mermaid's comb is found on the rocks. It is warm to the touch.",
+    "A rowing boat drifts ashore with no one in it and a half-eaten meal on the bench.",
+    "Divers collect pearls from the reef and need someone to keep watch.",
+    "A harbour master is checking every ship for a stolen item.",
+    "A pod of dolphins escorts the ship for a whole day.",
+    "Sailors refuse to leave port because of an omen.",
+    {
+      "text": "The sea is busy today:",
+      "roll_again": 2,
+      "weight": 1
+    }
+  ]
+}

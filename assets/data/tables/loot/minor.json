@@ -1,0 +1,55 @@
+{
+  "id": "tables.loot.minor",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Minor treasure",
+  "category": "Loot",
+  "description": "A small find for a chest, a body or a hidden nook. Roll d20.",
+  "dice": "d20",
+  "entries": [
+    {
+      "range": "1-3",
+      "text": "Nothing of value. Only this: {@tables.loot.trinkets}"
+    },
+    {
+      "range": "4-6",
+      "text": "{3d6} copper coins in a moth-eaten purse."
+    },
+    {
+      "range": "7-9",
+      "text": "{2d6} silver coins. Also: {@tables.loot.trinkets}"
+    },
+    {
+      "range": "10-11",
+      "text": "A good tool or weapon, well made and well kept."
+    },
+    {
+      "range": "12-13",
+      "text": "{1d6+1} days of preserved food and a full water skin."
+    },
+    {
+      "range": "14-15",
+      "text": "Tucked away: {@tables.helper.valuable}, and {2d6} silver coins."
+    },
+    {
+      "range": "16",
+      "text": "A healing draught or remedy in a stoppered bottle."
+    },
+    {
+      "range": "17",
+      "text": "A fine cloak, boots or gloves, fit for a noble."
+    },
+    {
+      "range": "18",
+      "text": "{2d6} gold coins in a hidden false bottom."
+    },
+    {
+      "range": "19",
+      "text": "A map or document someone will pay well for."
+    },
+    {
+      "range": "20",
+      "text": "A small curious item of power. It does one minor, useful thing, once a day."
+    }
+  ]
+}

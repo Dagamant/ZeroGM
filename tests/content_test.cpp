@@ -1,4 +1,5 @@
 #include "content.h"
+#include "roll_tables.h"
 #include "temp_dir.h"
 
 #include <doctest/doctest.h>
@@ -33,6 +34,7 @@ ContentLibrary core_library() {
 
 TEST_CASE("built-in content files are all valid") {
     auto library = core_library();
+    model::rolltable::register_schema(library);
     library.add_source(ZEROGM_SOURCE_DATA_DIR);
     CHECK(library.load() >= 2);
     for (const auto& issue : library.issues()) {

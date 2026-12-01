@@ -1,0 +1,43 @@
+{
+  "id": "tables.encounters.village",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Village",
+  "category": "Encounters",
+  "description": "Farms, a few houses, a shrine and everyone knows everyone.",
+  "entries": [
+    {
+      "text": "The villagers go quiet as the party arrives. Strangers have not been good news lately.",
+      "weight": 2
+    },
+    "A farmer needs help bringing in the harvest before the storm, and pays in food and a warm barn.",
+    "A cow has given birth to a two-headed calf. Half the village thinks it is a blessing, half a curse.",
+    "The village elder asks the party to settle a dispute over a boundary stone that moved overnight.",
+    "Children play a game that re-enacts something terrible that happened here long ago.",
+    "The village shrine's offering bowl has been stolen and the priest suspects the party.",
+    "A {@tables.helper.mood} herder says their flock was scattered by something they did not see clearly.",
+    "Everyone is getting ready for a harvest festival with masks, straw figures and a bonfire.",
+    "The miller is buying everyone's grain cheaply because of a debt nobody can explain.",
+    "A widow offers a bed and stew in return for news from the wider world.",
+    "The well rope snapped and the bucket fell in. Someone needs to go down.",
+    "A wise woman offers a remedy, a warning and a riddle, in that order.",
+    "A young villager wants to see the world and keeps following the party.",
+    "The village has hidden its valuables because tax collectors are expected any day.",
+    "Smoke rises from a burned barn. The owner blames a neighbour, the neighbour blames lightning.",
+    "A wandering tinker repairs pots in exchange for stories.",
+    "A child has been missing since dawn. The search parties are heading for the woods.",
+    "The village dog follows the party everywhere and refuses to leave.",
+    "A pilgrim shrine nearby draws {1d6+1} pilgrims who need an escort to the next town.",
+    "Strange lights were seen in the fields last night, and the crops there have grown overnight.",
+    "Two brothers both claim their late father's farm and each asks the party to back them.",
+    "The village is holding a trial of a woman accused of witchcraft. The evidence is thin.",
+    "The local alewife has brewed something special and wants the party to try it first.",
+    "Scarecrows in the fields have all been turned to face the road.",
+    "The bridge to the village washed out. The only crossing is a rope ferry run by a grumpy old man.",
+    {
+      "text": "A busy day in the village:",
+      "roll_again": 2,
+      "weight": 1
+    }
+  ]
+}

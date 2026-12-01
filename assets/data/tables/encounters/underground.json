@@ -1,0 +1,40 @@
+{
+  "id": "tables.encounters.underground",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Underground",
+  "category": "Encounters",
+  "description": "Caves, tunnels, mines and the dark below.",
+  "entries": [
+    {
+      "text": "Dripping water echoes, then the echoes stop matching the drips.",
+      "weight": 2
+    },
+    "A narrow squeeze that only the smallest party member can get through.",
+    "An underground lake, perfectly still and black, with a boat tied up on the near shore.",
+    "Glowing fungus lights the cave in {@tables.helper.colour}.",
+    "Old mine carts on rusted rails. One of them has fresh tracks behind it.",
+    "A cave-in seals the way back. There is a faint breeze from a crack ahead.",
+    "A lone miner, lost for days, mumbling about singing in the walls.",
+    "Bats. Thousands of them, all leaving at once.",
+    "Cave paintings of people fleeing something with many legs.",
+    "An underground market where strange folk trade in silence.",
+    "The temperature drops suddenly and breath turns to fog.",
+    "A shrine to a god of the deep, still tended by someone.",
+    "Rope and pitons hammered into the wall by an earlier expedition.",
+    "A dead explorer with a journal. The last page is torn out.",
+    "Crystals grow from the walls and chime when touched.",
+    "A hot spring fills the cave with steam.",
+    "Rats flee past in a wave, all heading in one direction.",
+    "A chasm with a narrow natural bridge.",
+    "Old dwarven runes warn of something, but the warning is in a dialect nobody uses any more.",
+    "A cave fish with no eyes but a gleaming coin in its belly.",
+    "Distant hammering that stops when the party stops.",
+    "A forgotten storeroom: dried food, lamp oil, and a locked iron box.",
+    {
+      "text": "Deep below, several things at once:",
+      "roll_again": 2,
+      "weight": 1
+    }
+  ]
+}

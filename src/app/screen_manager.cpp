@@ -10,6 +10,7 @@
 #include "gallery_screen.h"
 #include "home_screen.h"
 #include "placeholder_screen.h"
+#include "tables_screen.h"
 #include "timers_screen.h"
 
 namespace app {
@@ -88,11 +89,12 @@ std::unique_ptr<screen::BaseScreen> ScreenManager::create_screen(model::AppPage 
             return std::make_unique<screen::GalleryScreen>(view_model_, assets_, services_);
         case model::AppPage::Dice:
             return std::make_unique<screen::DiceScreen>(view_model_, assets_, services_);
-        case model::AppPage::Tables:
-        case model::AppPage::Campaign:
-        case model::AppPage::Npcs:
         case model::AppPage::Timers:
             return std::make_unique<screen::TimersScreen>(view_model_, assets_, services_);
+        case model::AppPage::Tables:
+            return std::make_unique<screen::TablesScreen>(view_model_, assets_, services_);
+        case model::AppPage::Campaign:
+        case model::AppPage::Npcs:
         case model::AppPage::Dungeons:
             return std::make_unique<screen::PlaceholderScreen>(page, view_model_, assets_, services_);
     }

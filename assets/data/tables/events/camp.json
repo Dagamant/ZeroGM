@@ -1,0 +1,91 @@
+{
+  "id": "tables.events.camp",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Camp and long rest events",
+  "category": "Events",
+  "description": "What happens while the party rests. Roll d20: low is trouble, high is luck.",
+  "dice": "d20",
+  "entries": [
+    {
+      "range": "1",
+      "text": "The fire spreads to someone's bedroll during the night. Some gear is scorched or lost."
+    },
+    {
+      "range": "2",
+      "text": "Rain soaks everything. Nobody sleeps well and the food is ruined."
+    },
+    {
+      "range": "3",
+      "text": "Something gets into the food stores. A day of rations is gone and there are tracks."
+    },
+    {
+      "range": "4",
+      "text": "A party member has a terrible nightmare and wakes the whole camp screaming."
+    },
+    {
+      "range": "5",
+      "text": "Insects bite all night. Everyone is itchy and short-tempered in the morning."
+    },
+    {
+      "range": "6",
+      "text": "The watch hears something circling the camp, but it never comes close."
+    },
+    {
+      "range": "7",
+      "text": "A cold night. The fire needs constant feeding and the watch is miserable."
+    },
+    {
+      "range": "8",
+      "text": "A {@tables.helper.animal} wanders into camp looking for scraps."
+    },
+    {
+      "range": "9",
+      "text": "Someone's gear has been moved during the night. Nothing is missing. Probably."
+    },
+    {
+      "range": "10",
+      "text": "A quiet night. Nothing happens except the wind."
+    },
+    {
+      "range": "11",
+      "text": "A quiet night. The stars are clear and bright."
+    },
+    {
+      "range": "12",
+      "text": "A lone traveller asks to share the fire and tells a story about {@tables.helper.place}."
+    },
+    {
+      "range": "13",
+      "text": "The watch spots distant campfires. Someone else is travelling the same way."
+    },
+    {
+      "range": "14",
+      "text": "A shared meal and old stories bring the party closer."
+    },
+    {
+      "range": "15",
+      "text": "Someone finds a stream with fresh fish. Breakfast is excellent."
+    },
+    {
+      "range": "16",
+      "text": "A party member dreams of {@tables.helper.place}, and wakes certain something waits there."
+    },
+    {
+      "range": "17",
+      "text": "The watch finds wild herbs that help soothe wounds and aches."
+    },
+    {
+      "range": "18",
+      "text": "A shooting star. Everyone makes a wish."
+    },
+    {
+      "range": "19",
+      "text": "Everyone sleeps deeply and wakes completely refreshed."
+    },
+    {
+      "range": "20",
+      "text": "The party finds a hidden cache nearby, left by earlier travellers: {@tables.helper.valuable} and some dry food."
+    }
+  ]
+}

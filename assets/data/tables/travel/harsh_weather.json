@@ -1,0 +1,31 @@
+{
+  "id": "tables.travel.harsh_weather",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Harsh weather",
+  "category": "Travel",
+  "description": "Weather for deserts, high mountains, the far north or stormy seas.",
+  "entries": [
+    {
+      "text": "Bitter cold. Exposed skin hurts and fires burn low.",
+      "weight": 2
+    },
+    {
+      "text": "Blinding snow. Visibility drops to a few paces for {1d4} hours.",
+      "weight": 2
+    },
+    {
+      "text": "Scorching heat. Metal burns to the touch and water goes fast.",
+      "weight": 2
+    },
+    "A sandstorm or blizzard rolls in. Shelter is needed within the hour.",
+    "Freezing fog covers everything in frost.",
+    "Howling wind makes talking impossible and tents useless.",
+    "Calm and clear, a rare and welcome break.",
+    "Ice storm: every surface is slick, branches snap under the weight.",
+    "Dust devils dance across the land, one of them carrying something shiny.",
+    "A whiteout. The party must rope together or risk losing someone.",
+    "Sudden thaw: melting snow causes slides and floods.",
+    "A night so cold that the stars seem to crackle."
+  ]
+}

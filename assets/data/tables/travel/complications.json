@@ -1,0 +1,37 @@
+{
+  "id": "tables.travel.complications",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Travel complications",
+  "category": "Travel",
+  "description": "Things that slow a journey down.",
+  "entries": [
+    {
+      "text": "A horse or pack animal goes lame.",
+      "weight": 2
+    },
+    {
+      "text": "The road ahead is washed out or blocked.",
+      "weight": 2
+    },
+    "A wheel breaks, or a strap snaps on an important pack.",
+    "The party takes a wrong turn and loses half a day.",
+    "Someone falls ill with a fever for {1d3} days.",
+    "Food spoils. Half of the rations are inedible.",
+    "A river crossing is far deeper than the map suggests.",
+    "The guide disappears in the night, along with some of the supplies.",
+    "A local festival closes the road for a day.",
+    "Soldiers have closed the border and want a fee, a pass or a bribe.",
+    "A bridge toll has gone up tenfold since last year.",
+    "A party member loses a boot in the mud.",
+    "Water skins leak and there is no water for miles.",
+    "The trail divides and both ways look equally used.",
+    "Insects or brambles force a long detour.",
+    "The map is wrong: the town on it is a ruin.",
+    {
+      "text": "A bad day on the road:",
+      "roll_again": 2,
+      "weight": 1
+    }
+  ]
+}
