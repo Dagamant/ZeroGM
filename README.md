@@ -46,7 +46,7 @@ Open the run under the **Actions** tab (or the PR's checks), download the
 `zerogm-deb` artifact, unzip it, copy the `.deb` to the Cardputer and install it:
 
 ```sh
-sudo apt install --no-install-recommends ./ZeroGM_0.2.0_rev1_arm64.deb
+sudo apt install --no-install-recommends ./ZeroGM_0.2.2_rev1_arm64.deb
 ```
 
 Pushing a tag such as `v0.1.0` also attaches the `.deb` to a GitHub release. To build
@@ -75,9 +75,11 @@ one locally: `cmake --workflow --preset cp0-cross-package` (needs
   <img src="./screenshot/zerogm-dice-dark.png" alt="Dice roller in dark mode" width="320" />
 </p>
 
-Type any formula, or use the quick keys. Dice tumble and settle, natural max results
-turn green and natural 1s turn red, dropped dice are greyed out, and the line under the
-dice shows every die.
+Type any formula, or use the quick keys. Each die is drawn as its own shape (d4
+triangle, d6 square, d8 diamond, d10 and d100 kite, d12 pentagon, d20 hexagon) and
+bounces around the table before lining up. Natural max results turn green, natural 1s
+turn red and dropped dice are greyed out. The main screen shows only the latest roll;
+press H for the history with every die, or ? for a notation guide.
 
 | Notation | Meaning | Example |
 | --- | --- | --- |
@@ -95,10 +97,11 @@ dice shows every die.
 | Z / C or - / = | Change how many dice the quick keys roll (0 resets to 1) |
 | A / D | Roll with advantage / disadvantage (2d20 keep highest / lowest, modifiers kept) |
 | Enter or Space | Roll the formula again |
-| E (or Tab) | Type a formula; Enter rolls it, Esc cancels |
+| E | Type a formula; Enter rolls it, Esc cancels |
 | H | History: Enter rolls an entry again, Backspace twice clears it |
 | P | Presets: Enter rolls, N new, E edit formula, R rename, `,` / `.` reorder, Backspace twice deletes |
 | S | Save the current formula as a preset |
+| ? or N | Dice notation guide (Tab while typing a formula) |
 | M | Sound on / off |
 | K | Shake to roll on / off |
 
@@ -495,7 +498,7 @@ By default, the debian package is copied to '$HOME' folder, normally it's under 
 On your device, install the copied package with `apt` and replace the package file name with the one you copied:
 
 ```shell
-sudo apt install --no-install-recommends ./ZeroGM_0.2.0_rev1_arm64.deb
+sudo apt install --no-install-recommends ./ZeroGM_0.2.2_rev1_arm64.deb
 ```
 
 
@@ -552,7 +555,7 @@ Debian packages are produced with CPack and written to `dist/`. The package file
 Default example:
 
 ```text
-dist/ZeroGM_0.2.0_rev1_arm64.deb
+dist/ZeroGM_0.2.2_rev1_arm64.deb
 ```
 
 Package layout:

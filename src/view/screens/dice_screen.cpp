@@ -29,18 +29,19 @@ constexpr const char* kRollSound = "audio/click.wav";
 // Layout of the 320 x 110 content area.
 constexpr int32_t kPad = 4;
 constexpr int32_t kFormulaHeight = 24;
-constexpr int32_t kTrayY = 30;
-constexpr int32_t kTrayWidth = 212;
-constexpr int32_t kTrayHeight = 56;
-constexpr int32_t kTileSize = 26;
-constexpr int32_t kTileGap = 3;
-constexpr int32_t kStatusY = 91;
+constexpr int32_t kArenaY = 30;
+constexpr int32_t kArenaWidth = 228;
+constexpr int32_t kArenaHeight = 78;
+constexpr int32_t kDieSize = 30;
+constexpr int32_t kDieGap = 2;
+constexpr std::size_t kColumns = 7;
 
 // Animation timing (ms).
 constexpr uint32_t kTickMs = 16;
-constexpr uint32_t kFirstSettle = 380;
-constexpr uint32_t kSettleStep = 35;
-constexpr uint32_t kLastSettle = 820;
+constexpr uint32_t kFirstLand = 560;
+constexpr uint32_t kLandStep = 40;
+constexpr uint32_t kLastLand = 1000;
+constexpr uint32_t kGlideMs = 230;
 
 // Quick-roll keys 1..8.
 constexpr std::array<int, 8> kQuickSides = {4, 6, 8, 10, 12, 20, 100, 0};  // 0 = Fudge
@@ -140,6 +141,29 @@ void DiceScreen::build_content(lv_obj_t* content) {
     list_->build();
     lv_obj_add_flag(list_->root(), LV_OBJ_FLAG_HIDDEN);
 
+    notation_ = std::make_unique<view::widgets::DetailView>(content, view_model(), assets());
+    notation_->build();
+    notation_->set_title("Dice notation");
+    notation_->set_body(
+        "2d6+3  -  two six-sided dice plus 3\n"
+        "d20  -  one die, the count defaults to 1\n"
+        "2d6+1d4-1  -  mix groups and numbers\n"
+        "d%  or  d100  -  percentile, 1 to 100\n"
+        "4dF  -  Fudge dice, each -1, 0 or +1\n"
+        "4d6kh3  -  keep the 3 highest (k3 also works)\n"
+        "2d20kl1  -  keep the lowest (disadvantage)\n"
+        "4d6dl1  -  drop the lowest; dh drops the highest\n"
+        "3d6!  -  exploding: a 6 adds another die\n"
+        "d10!>=9  -  explode on 9 or more\n"
+        "2d6r1  -  reroll 1s once; r<3 rerolls 1 and 2\n"
+        "6d10>=8  -  count hits: dice showing 8 or more\n"
+        "5d6<=2  -  count dice showing 2 or less\n"
+        "\n"
+        "On the dice: green is the highest face, red is a 1, grey was dropped, "
+        "an amber outline is an extra die from an explosion and a blue outline "
+        "was rerolled. History (H) shows every die of every roll.");
+    lv_obj_add_flag(notation_->root(), LV_OBJ_FLAG_HIDDEN);
+
     auto* screen_root = lv_obj_get_screen(content);
     prompt_ = std::make_unique<view::widgets::TextPrompt>(screen_root, view_model(), assets());
     prompt_->build();
@@ -166,75 +190,63 @@ void DiceScreen::build_roller(lv_obj_t* parent) {
     formula_->set_on_change([this](const std::string& text) {
         const auto parsed = model::dice::parse(text);
         if (parsed.ok()) {
-            set_status("ENTER rolls " + parsed.formula->to_string());
+            set_status("ENTER to roll\nTAB: notation help");
         } else {
             set_status(parsed.error, true);
         }
     });
 
-    tray_ = lv_obj_create(parent);
-    lv_obj_remove_style_all(tray_);
-    lv_obj_set_pos(tray_, kPad, kTrayY);
-    lv_obj_set_size(tray_, kTrayWidth, kTrayHeight);
-    lv_obj_clear_flag(tray_, LV_OBJ_FLAG_SCROLLABLE);
-    lv_obj_set_flex_flow(tray_, LV_FLEX_FLOW_ROW_WRAP);
-    lv_obj_set_flex_align(tray_, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_START);
-    lv_obj_set_style_pad_column(tray_, kTileGap, 0);
-    lv_obj_set_style_pad_row(tray_, kTileGap, 0);
-    lv_obj_set_style_pad_top(tray_, 1, 0);
-    // Tumbling tiles may rotate past the tray edge.
-    lv_obj_add_flag(tray_, LV_OBJ_FLAG_OVERFLOW_VISIBLE);
+    // The dice bounce around inside the arena, then line up.
+    arena_ = lv_obj_create(parent);
+    lv_obj_remove_style_all(arena_);
+    lv_obj_set_pos(arena_, kPad, kArenaY);
+    lv_obj_set_size(arena_, kArenaWidth, kArenaHeight);
+    lv_obj_clear_flag(arena_, LV_OBJ_FLAG_SCROLLABLE);
+
+    hint_ = lv_label_create(arena_);
+    lv_obj_set_width(hint_, kArenaWidth - 8);
+    lv_label_set_long_mode(hint_, LV_LABEL_LONG_WRAP);
+    lv_obj_set_style_text_align(hint_, LV_TEXT_ALIGN_CENTER, 0);
+    lv_obj_set_style_text_font(hint_, or_default(assets().load_standard_font(12, app::StandardFontWeight::Regular),
+                                                 &lv_font_montserrat_12), 0);
+    lv_obj_center(hint_);
 
     for (auto& tile : tiles_) {
-        tile.obj = lv_obj_create(tray_);
-        lv_obj_remove_style_all(tile.obj);
-        lv_obj_set_size(tile.obj, kTileSize, kTileSize);
-        lv_obj_clear_flag(tile.obj, LV_OBJ_FLAG_SCROLLABLE);
-        lv_obj_set_style_radius(tile.obj, 5, 0);
-        lv_obj_set_style_bg_opa(tile.obj, LV_OPA_COVER, 0);
-        lv_obj_set_style_border_width(tile.obj, 1, 0);
-        lv_obj_set_style_transform_pivot_x(tile.obj, kTileSize / 2, 0);
-        lv_obj_set_style_transform_pivot_y(tile.obj, kTileSize / 2, 0);
-        tile.label = lv_label_create(tile.obj);
-        lv_obj_center(tile.label);
-        lv_obj_add_flag(tile.obj, LV_OBJ_FLAG_HIDDEN);
+        tile.shape = std::make_unique<view::widgets::DieShape>(arena_, kDieSize);
+        tile.shape->build();
+        tile.shape->set_font(tile_font_);
+        lv_obj_add_flag(tile.shape->root(), LV_OBJ_FLAG_HIDDEN);
     }
 
     total_box_ = lv_obj_create(parent);
     lv_obj_remove_style_all(total_box_);
-    const int32_t box_x = kPad + kTrayWidth + 4;
-    lv_obj_set_pos(total_box_, box_x, kTrayY);
-    lv_obj_set_size(total_box_, view::kScreenWidth - box_x - kPad, kTrayHeight);
+    const int32_t box_x = kPad + kArenaWidth + 4;
+    lv_obj_set_pos(total_box_, box_x, kArenaY);
+    lv_obj_set_size(total_box_, view::kScreenWidth - box_x - kPad, kArenaHeight);
     lv_obj_clear_flag(total_box_, LV_OBJ_FLAG_SCROLLABLE);
     lv_obj_set_style_radius(total_box_, 6, 0);
     lv_obj_set_style_bg_opa(total_box_, LV_OPA_COVER, 0);
     lv_obj_set_style_border_width(total_box_, 1, 0);
 
+    const auto* small_font = or_default(assets().load_standard_font(11), &lv_font_montserrat_10);
     caption_ = lv_label_create(total_box_);
     lv_obj_set_width(caption_, LV_PCT(100));
     lv_label_set_long_mode(caption_, LV_LABEL_LONG_DOT);
     lv_obj_set_style_text_align(caption_, LV_TEXT_ALIGN_CENTER, 0);
-    lv_obj_set_style_text_font(caption_, or_default(assets().load_standard_font(11), &lv_font_montserrat_10), 0);
-    lv_obj_align(caption_, LV_ALIGN_TOP_MID, 0, 3);
+    lv_obj_set_style_text_font(caption_, small_font, 0);
+    lv_obj_align(caption_, LV_ALIGN_TOP_MID, 0, 4);
     lv_label_set_text(caption_, "READY");
 
     total_ = lv_label_create(total_box_);
     lv_obj_set_style_text_font(total_, or_default(assets().load_standard_font(32), &lv_font_montserrat_28), 0);
-    lv_obj_align(total_, LV_ALIGN_CENTER, 0, 6);
+    lv_obj_align(total_, LV_ALIGN_CENTER, 0, 0);
     lv_label_set_text(total_, "-");
 
-    status_ = lv_label_create(parent);
-    lv_obj_set_pos(status_, kPad, kStatusY);
-    lv_obj_set_size(status_, 252, 16);
-    lv_label_set_long_mode(status_, LV_LABEL_LONG_SCROLL_CIRCULAR);
-    lv_obj_set_style_text_font(status_, or_default(assets().load_standard_font(12, app::StandardFontWeight::Regular),
-                                                   &lv_font_montserrat_12), 0);
-
-    count_ = lv_label_create(parent);
-    lv_obj_set_size(count_, 56, 16);
-    lv_obj_set_pos(count_, view::kScreenWidth - kPad - 56, kStatusY);
-    lv_obj_set_style_text_align(count_, LV_TEXT_ALIGN_RIGHT, 0);
-    lv_obj_set_style_text_font(count_, or_default(assets().load_standard_font(12), &lv_font_montserrat_12), 0);
+    count_ = lv_label_create(total_box_);
+    lv_obj_set_width(count_, LV_PCT(100));
+    lv_obj_set_style_text_align(count_, LV_TEXT_ALIGN_CENTER, 0);
+    lv_obj_set_style_text_font(count_, small_font, 0);
+    lv_obj_align(count_, LV_ALIGN_BOTTOM_MID, 0, -4);
 }
 
 // ---------------------------------------------------------------------------
@@ -277,6 +289,27 @@ void DiceScreen::quick_roll(int sides) {
     roll(formula);
 }
 
+void DiceScreen::layout_slots() {
+    const std::size_t columns = std::min(tile_count_, kColumns);
+    const std::size_t rows = (tile_count_ + kColumns - 1) / kColumns;
+    if (columns == 0) {
+        return;
+    }
+    const float step = static_cast<float>(kDieSize + kDieGap);
+    const float width = static_cast<float>(columns) * step - kDieGap;
+    const float height = static_cast<float>(rows) * step - kDieGap;
+    const float left = (static_cast<float>(kArenaWidth) - width) / 2.0f;
+    const float top = (static_cast<float>(kArenaHeight) - height) / 2.0f;
+    for (std::size_t i = 0; i < tile_count_; ++i) {
+        // Fill the last row from the centre so a short row looks balanced.
+        const std::size_t row = i / kColumns;
+        const std::size_t in_row = std::min(kColumns, tile_count_ - row * kColumns);
+        const float row_left = left + (width - (static_cast<float>(in_row) * step - kDieGap)) / 2.0f;
+        tiles_[i].slot_x = row_left + static_cast<float>(i % kColumns) * step;
+        tiles_[i].slot_y = top + static_cast<float>(row) * step;
+    }
+}
+
 void DiceScreen::start_animation() {
     // Assign dice to tiles; the last tile becomes "+N" when they do not fit.
     std::vector<const Die*> dice;
@@ -287,49 +320,75 @@ void DiceScreen::start_animation() {
     }
     const bool overflow = dice.size() > kMaxTiles;
     tile_count_ = std::min(dice.size(), kMaxTiles);
-    const uint32_t settle_span = tile_count_ > 1 ? (kLastSettle - kFirstSettle) / static_cast<uint32_t>(tile_count_ - 1) : 0;
-    const uint32_t step = std::min(kSettleStep, settle_span);
+    layout_slots();
+
+    const uint32_t span = tile_count_ > 1 ? (kLastLand - kFirstLand) / static_cast<uint32_t>(tile_count_ - 1) : 0;
+    const uint32_t step = std::min(kLandStep, span);
+    auto& random = services().random;
+    const float max_x = static_cast<float>(kArenaWidth - kDieSize);
+    const float max_y = static_cast<float>(kArenaHeight - kDieSize);
 
     for (std::size_t i = 0; i < tiles_.size(); ++i) {
         auto& tile = tiles_[i];
-        lv_anim_delete(tile.obj, nullptr);
+        auto* obj = tile.shape->root();
+        lv_anim_delete(obj, nullptr);
         if (i >= tile_count_) {
             tile.die = nullptr;
-            lv_obj_add_flag(tile.obj, LV_OBJ_FLAG_HIDDEN);
+            lv_obj_add_flag(obj, LV_OBJ_FLAG_HIDDEN);
             continue;
         }
-        lv_obj_remove_flag(tile.obj, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_remove_flag(obj, LV_OBJ_FLAG_HIDDEN);
         const bool last_overflow = overflow && i == tile_count_ - 1;
         tile.die = last_overflow ? nullptr : dice[i];
         tile.overflow = last_overflow ? static_cast<int>(dice.size() - (kMaxTiles - 1)) : 0;
         tile.settled = false;
-        tile.settle_at = kFirstSettle + static_cast<uint32_t>(i) * step;
+        tile.landing = false;
+        tile.land_at = kFirstLand + static_cast<uint32_t>(i) * step;
         tile.next_face_at = 0;
-        lv_obj_set_style_transform_scale(tile.obj, LV_SCALE_NONE, 0);
+        tile.shape->set_kind(tile.die ? view::widgets::die_kind(tile.die->sides, tile.die->fudge)
+                                      : view::widgets::DieKind::Round);
+        lv_obj_set_style_transform_scale(obj, LV_SCALE_NONE, 0);
+
+        // Scattered across the table, each thrown in its own direction.
+        tile.x = static_cast<float>(random.range(0, static_cast<int>(max_x)));
+        tile.y = static_cast<float>(random.range(0, static_cast<int>(max_y)));
+        const float heading = static_cast<float>(random.unit()) * 6.2831853f;
+        const float speed = 0.22f + 0.25f * static_cast<float>(random.unit());
+        tile.vx = std::cos(heading) * speed;
+        tile.vy = std::sin(heading) * speed;
+        tile.spin = (random.chance(0.5) ? 1.0f : -1.0f) * (0.5f + 0.7f * static_cast<float>(random.unit()));
+        tile.shape->set_angle(static_cast<float>(random.range(0, 359)));
+        lv_obj_set_pos(obj, static_cast<int32_t>(tile.x), static_cast<int32_t>(tile.y));
     }
 
+    lv_obj_add_flag(hint_, LV_OBJ_FLAG_HIDDEN);
     lv_label_set_text(caption_, result_label_.empty() ? "ROLLING" : result_label_.c_str());
     lv_label_set_text(total_, "?");
     lv_anim_delete(total_, nullptr);
     lv_obj_set_style_transform_scale(total_, LV_SCALE_NONE, 0);
-    set_status(result_->formula);
 
     if (tile_count_ == 0) {
-        // Only constants, e.g. "5": nothing to tumble.
+        // Only constants, e.g. "5": nothing to throw.
         show_total(true);
         return;
     }
     anim_start_ = lv_tick_get();
+    last_tick_ = 0;
     if (!anim_timer_) {
         anim_timer_ = lv_timer_create(anim_timer_cb, kTickMs, this);
     }
-    apply_theme();  // after the timer exists, so the total shows as rolling
+    apply_theme();  // after the timer exists, so the dice and total show as rolling
     tick_animation();
 }
 
 void DiceScreen::tick_animation() {
     const uint32_t elapsed = lv_tick_elaps(anim_start_);
+    const float dt = static_cast<float>(std::min<uint32_t>(elapsed - last_tick_, 40));
+    last_tick_ = elapsed;
     auto& random = services().random;
+    const float max_x = static_cast<float>(kArenaWidth - kDieSize);
+    const float max_y = static_cast<float>(kArenaHeight - kDieSize);
+    const float friction = std::pow(0.9975f, dt);
     bool all_settled = true;
 
     for (std::size_t i = 0; i < tile_count_; ++i) {
@@ -337,26 +396,74 @@ void DiceScreen::tick_animation() {
         if (tile.settled) {
             continue;
         }
-        if (elapsed >= tile.settle_at) {
+        if (elapsed >= tile.land_at) {
             settle_tile(tile, true);
             continue;
         }
         all_settled = false;
-        // Ease out: faces change quickly at first, then slow down.
-        const float progress = static_cast<float>(elapsed) / static_cast<float>(tile.settle_at);
-        const float calm = 1.0f - progress;
-        if (elapsed >= tile.next_face_at) {
-            if (tile.die) {
-                lv_label_set_text(tile.label, face_text(*tile.die, random_face(*tile.die, random)).c_str());
-            } else {
-                lv_label_set_text(tile.label, "?");
+        auto* obj = tile.shape->root();
+
+        if (!tile.landing && elapsed + kGlideMs >= tile.land_at) {
+            // Show the result and glide into its place in the line-up.
+            tile.landing = true;
+            tile.from_x = tile.x;
+            tile.from_y = tile.y;
+            tile.from_angle = std::fmod(tile.shape->angle(), 360.0f);
+            if (tile.from_angle > 180.0f) {
+                tile.from_angle -= 360.0f;
+            } else if (tile.from_angle < -180.0f) {
+                tile.from_angle += 360.0f;
             }
-            tile.next_face_at = elapsed + 35 + static_cast<uint32_t>(200.0f * progress * progress);
-            const int32_t wobble = static_cast<int32_t>(7.0f * calm);
-            const int32_t spin = static_cast<int32_t>(300.0f * calm);
-            lv_obj_set_style_translate_y(tile.obj, wobble > 0 ? random.range(-wobble, wobble) : 0, 0);
-            lv_obj_set_style_transform_rotation(tile.obj, spin > 0 ? random.range(-spin, spin) : 0, 0);
+            if (tile.die) {
+                tile.shape->set_text(tile.die->face());
+            } else {
+                tile.shape->set_text("+" + std::to_string(tile.overflow));
+            }
         }
+
+        if (tile.landing) {
+            const float t = 1.0f - static_cast<float>(tile.land_at - elapsed) / static_cast<float>(kGlideMs);
+            const float ease = 1.0f - (1.0f - t) * (1.0f - t) * (1.0f - t);
+            tile.x = tile.from_x + (tile.slot_x - tile.from_x) * ease;
+            tile.y = tile.from_y + (tile.slot_y - tile.from_y) * ease;
+            tile.shape->set_angle(tile.from_angle * (1.0f - ease));
+        } else {
+            // Bounce off the arena walls, slowing down as the dice roll.
+            tile.x += tile.vx * dt;
+            tile.y += tile.vy * dt;
+            if (tile.x < 0.0f) {
+                tile.x = -tile.x;
+                tile.vx = -tile.vx * 0.75f;
+            } else if (tile.x > max_x) {
+                tile.x = 2.0f * max_x - tile.x;
+                tile.vx = -tile.vx * 0.75f;
+            }
+            if (tile.y < 0.0f) {
+                tile.y = -tile.y;
+                tile.vy = -tile.vy * 0.75f;
+            } else if (tile.y > max_y) {
+                tile.y = 2.0f * max_y - tile.y;
+                tile.vy = -tile.vy * 0.75f;
+            }
+            tile.x = std::clamp(tile.x, 0.0f, max_x);
+            tile.y = std::clamp(tile.y, 0.0f, max_y);
+            tile.vx *= friction;
+            tile.vy *= friction;
+            tile.spin *= friction;
+            tile.shape->set_angle(tile.shape->angle() + tile.spin * dt);
+
+            // Faces flicker fast at first, then slower.
+            if (elapsed >= tile.next_face_at) {
+                const float progress = static_cast<float>(elapsed) / static_cast<float>(tile.land_at);
+                if (tile.die) {
+                    tile.shape->set_text(face_text(*tile.die, random_face(*tile.die, random)));
+                } else {
+                    tile.shape->set_text("?");
+                }
+                tile.next_face_at = elapsed + 45 + static_cast<uint32_t>(160.0f * progress * progress);
+            }
+        }
+        lv_obj_set_pos(obj, static_cast<int32_t>(std::lround(tile.x)), static_cast<int32_t>(std::lround(tile.y)));
     }
 
     if (all_settled) {
@@ -370,16 +477,20 @@ void DiceScreen::tick_animation() {
 
 void DiceScreen::settle_tile(Tile& tile, bool animate) {
     tile.settled = true;
-    lv_obj_set_style_translate_y(tile.obj, 0, 0);
-    lv_obj_set_style_transform_rotation(tile.obj, 0, 0);
+    tile.landing = false;
+    tile.x = tile.slot_x;
+    tile.y = tile.slot_y;
+    auto* obj = tile.shape->root();
+    lv_obj_set_pos(obj, static_cast<int32_t>(std::lround(tile.x)), static_cast<int32_t>(std::lround(tile.y)));
+    tile.shape->set_angle(0.0f);
     if (tile.die) {
-        lv_label_set_text(tile.label, tile.die->face().c_str());
+        tile.shape->set_text(tile.die->face());
     } else {
-        lv_label_set_text_fmt(tile.label, "+%d", tile.overflow);
+        tile.shape->set_text("+" + std::to_string(tile.overflow));
     }
     style_tile(tile);
     if (animate) {
-        pop(tile.obj, 330, 160, lv_anim_path_ease_out);
+        pop(obj, 330, 160, lv_anim_path_ease_out);
     }
 }
 
@@ -425,7 +536,10 @@ void DiceScreen::show_total(bool animate) {
         }
     }
     lv_label_set_text(caption_, caption.c_str());
-    set_status(result_->breakdown());
+    if (tile_count_ == 0) {
+        lv_label_set_text(hint_, result_->formula.c_str());
+        lv_obj_remove_flag(hint_, LV_OBJ_FLAG_HIDDEN);
+    }
     apply_theme();
     if (animate) {
         pop(total_, 520, 320, lv_anim_path_overshoot);
@@ -439,8 +553,8 @@ void DiceScreen::show_total(bool animate) {
 void DiceScreen::set_mode(Mode mode) {
     mode_ = mode;
     const bool list_mode = mode == Mode::History || mode == Mode::Presets;
+    const bool roller_mode = mode == Mode::Roller || mode == Mode::Editing;
     if (list_mode) {
-        lv_obj_add_flag(roller_, LV_OBJ_FLAG_HIDDEN);
         lv_obj_remove_flag(list_->root(), LV_OBJ_FLAG_HIDDEN);
         if (mode == Mode::History) {
             refresh_history();
@@ -450,11 +564,37 @@ void DiceScreen::set_mode(Mode mode) {
         }
     } else {
         lv_obj_add_flag(list_->root(), LV_OBJ_FLAG_HIDDEN);
+    }
+    if (roller_mode) {
         lv_obj_remove_flag(roller_, LV_OBJ_FLAG_HIDDEN);
+    } else {
+        lv_obj_add_flag(roller_, LV_OBJ_FLAG_HIDDEN);
+    }
+    if (mode == Mode::Notation) {
+        lv_obj_remove_flag(notation_->root(), LV_OBJ_FLAG_HIDDEN);
+    } else {
+        lv_obj_add_flag(notation_->root(), LV_OBJ_FLAG_HIDDEN);
+    }
+
+    // While typing, the arena shows live feedback instead of the dice.
+    const bool show_dice = mode != Mode::Editing;
+    for (std::size_t i = 0; i < tile_count_; ++i) {
+        if (show_dice) {
+            lv_obj_remove_flag(tiles_[i].shape->root(), LV_OBJ_FLAG_HIDDEN);
+        } else {
+            lv_obj_add_flag(tiles_[i].shape->root(), LV_OBJ_FLAG_HIDDEN);
+        }
     }
     formula_->set_focused(mode == Mode::Editing);
     pending_confirm_.clear();
+    update_status();
     refresh_hints();
+}
+
+void DiceScreen::open_notation() {
+    finish_animation();
+    notation_return_ = mode_ == Mode::Editing ? Mode::Editing : Mode::Roller;
+    set_mode(Mode::Notation);
 }
 
 void DiceScreen::begin_edit() {
@@ -462,7 +602,7 @@ void DiceScreen::begin_edit() {
     edit_backup_ = current_formula();
     set_mode(Mode::Editing);
     formula_->set_text(edit_backup_);
-    set_status("Type a formula: 2d6+3, 4d6kh3, d6!, 4dF, d%");
+    set_status("Type a formula, e.g. 2d6+3 or 4d6kh3\nTAB: notation help");
 }
 
 void DiceScreen::end_edit(bool roll_it) {
@@ -479,7 +619,6 @@ void DiceScreen::end_edit(bool roll_it) {
     }
     formula_->set_text(edit_backup_);
     set_mode(Mode::Roller);
-    update_status();
 }
 
 void DiceScreen::refresh_history() {
@@ -643,7 +782,23 @@ bool DiceScreen::handle_key(uint32_t key, bool long_pressed) {
         return prompt_->handle_key(key);
     }
 
+    if (mode_ == Mode::Notation) {
+        if (key == LV_KEY_ESC) {
+            set_mode(notation_return_);
+            if (notation_return_ == Mode::Editing) {
+                set_status("Type a formula, e.g. 2d6+3 or 4d6kh3\nTAB: notation help");
+            }
+        } else {
+            notation_->handle_key(key);
+        }
+        return true;
+    }
+
     if (mode_ == Mode::Editing) {
+        if (key == LV_KEY_NEXT) {  // Tab
+            open_notation();
+            return true;
+        }
         formula_->handle_key(key);
         return true;  // the editor owns every key, ESC cancels it
     }
@@ -756,6 +911,11 @@ bool DiceScreen::handle_key(uint32_t key, bool long_pressed) {
         return true;
     }
     switch (c) {
+        case '?':
+        case '/':
+        case 'n':
+            open_notation();
+            return true;
         case 'a':
             roll(model::dice::with_advantage(current_formula(), true), "ADVANTAGE");
             return true;
@@ -794,25 +954,23 @@ bool DiceScreen::handle_key(uint32_t key, bool long_pressed) {
         default:
             break;
     }
-    if (key == LV_KEY_NEXT) {  // Tab
-        begin_edit();
-        return true;
-    }
     return false;
 }
 
 view::KeyHints DiceScreen::hints() const {
     switch (mode_) {
         case Mode::Editing:
-            return {{"ENT", "Roll"}, {"ESC", "Cancel"}, {"FN+Z/C", "Move"}};
+            return {{"ENT", "Roll"}, {"ESC", "Cancel"}, {"TAB", "Notation"}};
         case Mode::History:
             return {{"ENT", "Reroll"}, {"BKSP", "Clear"}, {"P", "Presets"}, {"ESC", "Back"}};
         case Mode::Presets:
             return {{"ENT", "Roll"}, {"N", "New"}, {"E/R", "Edit/Name"}, {"ESC", "Back"}};
+        case Mode::Notation:
+            return {{"F/X", "Scroll"}, {"ESC", "Back"}};
         case Mode::Roller:
             break;
     }
-    return {{"1-8", "Quick"}, {"ENT", "Roll"}, {"E", "Edit"}, {"H/P", "Hist/Saved"}};
+    return {{"1-8", "Quick"}, {"E", "Edit"}, {"H/P", "Hist/Saved"}, {"?/N", "Notation"}};
 }
 
 view::KeyHints DiceScreen::help() const {
@@ -822,8 +980,7 @@ view::KeyHints DiceScreen::help() const {
                 {"ENTER", "Roll the formula"},
                 {"ESC", "Cancel editing"},
                 {"FN + Z / C", "Move the cursor"},
-                {"2d6+3  4d6kh3", "Keep highest / lowest: kh kl"},
-                {"d6!  6d10>=8", "Explode, count hits, r1 reroll"},
+                {"TAB", "Dice notation guide"},
             };
         case Mode::History:
             return {
@@ -841,14 +998,19 @@ view::KeyHints DiceScreen::help() const {
                 {", / .", "Move up / down"},
                 {"BKSP twice", "Delete the preset"},
             };
+        case Mode::Notation:
+            return {
+                {"F / X", "Scroll"},
+                {"ESC", "Back"},
+            };
         case Mode::Roller:
             break;
     }
     return {
         {"1 - 8", "d4 d6 d8 d10 d12 d20 d100 dF"},
         {"Z / C  - / =", "Dice count for 1-8 (0 resets)"},
-        {"A / D", "Advantage / disadvantage"},
-        {"E  ENTER", "Type a formula / roll again"},
+        {"A / D  ENTER", "Adv. / disadv. / roll again"},
+        {"E   ? or N", "Type a formula / notation guide"},
         {"H P S M", "History, presets, save, sound"},
     };
 }
@@ -858,76 +1020,84 @@ view::KeyHints DiceScreen::help() const {
 
 void DiceScreen::set_status(const std::string& text, bool error) {
     status_error_ = error;
-    lv_label_set_text(status_, text.c_str());
+    lv_label_set_text(hint_, text.c_str());
     const auto colors = view::palette(view_model().is_dark_mode());
-    lv_obj_set_style_text_color(status_, error ? colors.error : colors.text, 0);
+    lv_obj_set_style_text_color(hint_, error ? colors.error : colors.text_disabled, 0);
+    const bool visible = mode_ == Mode::Editing || tile_count_ == 0;
+    if (visible) {
+        lv_obj_remove_flag(hint_, LV_OBJ_FLAG_HIDDEN);
+    } else {
+        lv_obj_add_flag(hint_, LV_OBJ_FLAG_HIDDEN);
+        if (error) {
+            message(text, ToastTone::Error);
+        }
+    }
 }
 
 void DiceScreen::update_status() {
-    std::string count = "x" + std::to_string(book_.quick_count());
+    std::string count = "1-8: x" + std::to_string(book_.quick_count());
     if (book_.muted()) {
-        count = "mute " + count;
+        count += "  mute";
     }
     lv_label_set_text(count_, count.c_str());
-    if (mode_ == Mode::Roller && !result_) {
-        set_status("1-8 quick roll, E to type a formula");
+    if (mode_ == Mode::Roller && tile_count_ == 0 && !result_) {
+        set_status("Press 1-8 to roll a die\nE types a formula, ? or N explains them");
+    } else if (mode_ == Mode::Roller && tile_count_ > 0) {
+        lv_obj_add_flag(hint_, LV_OBJ_FLAG_HIDDEN);
     }
 }
 
 void DiceScreen::style_tile(Tile& tile) {
     const auto colors = view::palette(view_model().is_dark_mode());
-    lv_color_t bg = colors.button;
-    lv_color_t border = colors.border;
+    lv_color_t fill = colors.button;
+    lv_color_t outline = colors.text;
     lv_color_t text = colors.text;
     lv_opa_t opa = LV_OPA_COVER;
-    int32_t border_width = 1;
+    int32_t outline_width = 2;
     const lv_font_t* font = tile_font_;
 
     if (!tile.settled) {
-        border = colors.primary;
+        outline = colors.primary;
     } else if (!tile.die) {
-        bg = colors.surface;
+        fill = colors.surface;
         text = colors.text_disabled;
-        border_width = 0;
+        outline = colors.border;
         font = tile_font_small_;
     } else {
         const Die& die = *tile.die;
         if (!die.kept) {
-            bg = colors.surface;
+            fill = colors.surface;
             text = colors.text_disabled;
-            border = colors.text_disabled;
+            outline = colors.border;
             opa = LV_OPA_60;
         } else if (die.success) {
-            bg = colors.primary;
+            fill = colors.primary;
             text = colors.background;
-            border = colors.primary;
+            outline = colors.primary;
         } else if (die.notable() && die.is_max()) {
-            bg = colors.success;
+            fill = colors.success;
             text = colors.background;
-            border = colors.success;
+            outline = colors.success;
         } else if (die.notable() && die.is_min()) {
-            bg = colors.error;
+            fill = colors.error;
             text = colors.background;
-            border = colors.error;
+            outline = colors.error;
         }
         if (die.bonus) {
-            border = colors.warning;
-            border_width = 2;
+            outline = colors.warning;
+            outline_width = 3;
         }
         if (die.rerolled_from && die.kept) {
-            border = colors.info;
-            border_width = 2;
+            outline = colors.info;
+            outline_width = 3;
         }
         if (die.face().size() >= 3) {
             font = tile_font_small_;
         }
     }
-    lv_obj_set_style_bg_color(tile.obj, bg, 0);
-    lv_obj_set_style_border_color(tile.obj, border, 0);
-    lv_obj_set_style_border_width(tile.obj, border_width, 0);
-    lv_obj_set_style_opa(tile.obj, opa, 0);
-    lv_obj_set_style_text_color(tile.label, text, 0);
-    lv_obj_set_style_text_font(tile.label, font, 0);
+    tile.shape->set_colors(fill, outline, text, outline_width);
+    tile.shape->set_opacity(opa);
+    tile.shape->set_font(font);
 }
 
 void DiceScreen::apply_theme() {
@@ -953,7 +1123,7 @@ void DiceScreen::apply_theme() {
         }
     }
     lv_obj_set_style_text_color(total_, total_color, 0);
-    lv_obj_set_style_text_color(status_, status_error_ ? colors.error : colors.text, 0);
+    lv_obj_set_style_text_color(hint_, status_error_ ? colors.error : colors.text_disabled, 0);
     lv_obj_set_style_text_color(count_, colors.text_disabled, 0);
 }
 

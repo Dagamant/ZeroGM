@@ -9,6 +9,8 @@
 #pragma once
 
 #include "base_screen.h"
+#include "detail_view.h"
+#include "die_shape.h"
 #include "dice.h"
 #include "dice_book.h"
 #include "list_view.h"
@@ -39,18 +41,23 @@ public:
     std::string help_badge() const override { return "DICE"; }
 
 private:
-    enum class Mode { Roller, Editing, History, Presets };
+    enum class Mode { Roller, Editing, History, Presets, Notation };
 
     static constexpr std::size_t kMaxTiles = 14;
 
     struct Tile {
-        lv_obj_t* obj{nullptr};
-        lv_obj_t* label{nullptr};
-        const model::dice::Die* die{nullptr};  // nullptr: the "+N" overflow tile
+        std::unique_ptr<view::widgets::DieShape> shape;
+        const model::dice::Die* die{nullptr};  // nullptr: the "+N" overflow die
         int overflow{0};
         bool settled{true};
-        uint32_t settle_at{0};                  // ms after the roll started
+        bool landing{false};                   // gliding into its slot
+        uint32_t land_at{0};                   // ms after the roll started
         uint32_t next_face_at{0};
+        float x{0}, y{0};                      // top-left, arena coordinates
+        float vx{0}, vy{0};                    // px per ms
+        float spin{0};                         // degrees per ms
+        float from_x{0}, from_y{0}, from_angle{0};
+        float slot_x{0}, slot_y{0};
     };
 
     void build_content(lv_obj_t* content) override;
@@ -63,6 +70,7 @@ private:
     void finish_animation();
     void tick_animation();
     void settle_tile(Tile& tile, bool animate);
+    void layout_slots();
     void show_total(bool animate);
     bool animating() const { return anim_timer_ != nullptr; }
 
@@ -77,6 +85,7 @@ private:
     void rename_preset(std::size_t index);
     bool confirm(const char* what);
     void defer(std::function<void()> action);
+    void open_notation();
 
     // Display
     void update_status();
@@ -106,13 +115,15 @@ private:
     // Widgets
     lv_obj_t* roller_{nullptr};
     std::unique_ptr<view::widgets::TextInput> formula_;
-    lv_obj_t* tray_{nullptr};
+    lv_obj_t* arena_{nullptr};
+    lv_obj_t* hint_{nullptr};
     lv_obj_t* total_box_{nullptr};
     lv_obj_t* caption_{nullptr};
     lv_obj_t* total_{nullptr};
-    lv_obj_t* status_{nullptr};
     lv_obj_t* count_{nullptr};
     bool status_error_{false};
+    Mode notation_return_{Mode::Roller};
+    std::unique_ptr<view::widgets::DetailView> notation_;
     std::array<Tile, kMaxTiles> tiles_{};
     std::size_t tile_count_{0};
     std::unique_ptr<view::widgets::ListView> list_;
@@ -124,6 +135,7 @@ private:
     // Animation
     lv_timer_t* anim_timer_{nullptr};
     uint32_t anim_start_{0};
+    uint32_t last_tick_{0};
 
     // Confirmation for destructive keys: press twice within a few seconds.
     std::string pending_confirm_;

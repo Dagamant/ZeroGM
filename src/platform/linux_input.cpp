@@ -1,5 +1,7 @@
 #include "linux_input.h"
 
+#include <cstdlib>
+
 #include <array>
 #include <cstdint>
 #include <cstdio>
@@ -255,6 +257,12 @@ void evdev_read_cb(lv_indev_t* indev, lv_indev_data_t* data) {
 
         const bool pressed = input.value != 0;
         uint32_t key = to_lvgl_key(keypad->keymap.feed(input.code, pressed));
+        // ZEROGM_KEY_TRACE=1 logs every key, to check the keyboard map on a device.
+        static const bool trace = std::getenv("ZEROGM_KEY_TRACE") != nullptr;
+        if (trace) {
+            LV_LOG_USER("key code %u %s -> 0x%x", static_cast<unsigned>(input.code), pressed ? "down" : "up",
+                        static_cast<unsigned>(key));
+        }
         if (pressed) {
             keypad->held_code = input.code;
             keypad->held_key = key;
