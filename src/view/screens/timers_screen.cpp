@@ -119,10 +119,16 @@ const char* kTimersGuide =
     "N  -  new timer: countdown, stopwatch, torch, rest...\n"
     "E  -  rename or change the length\n"
     "D  -  duplicate,  BKSP twice  -  delete\n"
+    "S  -  default alarm sound (beeps, chime, bell, gong, horn, war drums)\n"
+    "E then Alarm sound  -  a different sound for one timer\n"
     "M  -  alarm sound on / off\n"
     "1 2 3 or TAB  -  Timers, Counters, Rounds\n"
     "\n"
-    "Lengths can be typed as 10 (minutes), 90s, 10m, 1h30m, 1:30 or 1:00:00.";
+    "Lengths can be typed as 10 (minutes), 90s, 10m, 1h30m, 1:30 or 1:00:00.\n"
+    "\n"
+    "With ZeroGM closed or another app open, the ZeroGM alarm service still "
+    "plays the sound when a countdown ends. The message shows the next time "
+    "you open ZeroGM.";
 
 const char* kCountersGuide =
     "Counters track anything that goes up and down: hit points, torches, "
@@ -416,9 +422,84 @@ void TimersScreen::open_choices(const std::string& header, std::vector<Choice> c
         item.subtitle = choice.subtitle;
         items.push_back(std::move(item));
     }
+    list_->set_on_selection_changed(nullptr);
     list_->set_items(std::move(items));
     list_->set_selected(std::min(keep, choices_.empty() ? 0 : choices_.size() - 1));
+    list_->set_on_selection_changed([this](std::size_t index) {
+        if (index < choices_.size() && choices_[index].on_select) {
+            choices_[index].on_select();
+        }
+    });
     lv_label_set_text(header_, header.c_str());
+}
+
+void TimersScreen::preview_sound(const std::string& id) {
+    if (const auto file = model::table::alarm_sound_file(id); !file.empty()) {
+        services().sound.play(assets().resolve(file));
+    }
+}
+
+void TimersScreen::open_sound_picker(std::optional<std::size_t> timer_index) {
+    auto& t = tools();
+    if (timer_index && *timer_index >= t.timers().size()) {
+        return;
+    }
+    std::vector<Choice> choices;
+    std::size_t current = 0;
+    const std::string chosen = timer_index ? t.timers()[*timer_index].sound : t.default_sound;
+    if (timer_index) {
+        const auto* fallback = model::table::find_alarm_sound(t.sound_for(Timer{}));
+        Choice choice;
+        choice.title = std::string("Default (") + (fallback ? fallback->label : "Beeps") + ")";
+        choice.subtitle = "Follows S on the Timers tab";
+        choice.on_select = [this]() { preview_sound(tools().sound_for(Timer{})); };
+        choice.action = [this, timer_index]() {
+            if (*timer_index < tools().timers().size()) {
+                tools().timers()[*timer_index].sound.clear();
+                save();
+            }
+            open_edit_menu();
+        };
+        choices.push_back(std::move(choice));
+    }
+    for (const auto& sound : model::table::alarm_sounds()) {
+        const std::string id = sound.id;
+        if (id == chosen) {
+            current = choices.size();
+        }
+        Choice choice;
+        choice.title = sound.label;
+        choice.subtitle = id == "none" ? "No sound, only the message" : "Plays when you move here";
+        choice.on_select = [this, id]() { preview_sound(id); };
+        choice.action = [this, id, timer_index]() {
+            const auto* picked = model::table::find_alarm_sound(id);
+            if (timer_index) {
+                if (*timer_index < tools().timers().size()) {
+                    tools().timers()[*timer_index].sound = id;
+                    save();
+                }
+                open_edit_menu();
+            } else {
+                tools().default_sound = id;
+                save();
+                refresh();
+                message(std::string("Default alarm: ") + (picked ? picked->label : id.c_str()));
+            }
+        };
+        choices.push_back(std::move(choice));
+    }
+    const std::string header = timer_index ? "Alarm sound for " + t.timers()[*timer_index].name
+                                           : std::string("Default alarm sound for all timers");
+    mode_ = Mode::Main;  // so open_choices does not keep an old selection
+    open_choices(header, std::move(choices));
+    list_->set_on_selection_changed(nullptr);
+    list_->set_selected(current);
+    list_->set_on_selection_changed([this](std::size_t index) {
+        if (index < choices_.size() && choices_[index].on_select) {
+            choices_[index].on_select();
+        }
+    });
+    set_mode(Mode::Picker);
 }
 
 void TimersScreen::open_new_menu() {
@@ -564,6 +645,11 @@ void TimersScreen::open_edit_menu() {
                                     open_edit_menu();
                                 });
                      }});
+                const auto* sound = model::table::find_alarm_sound(t.sound_for(timer));
+                choices.push_back({"Alarm sound",
+                                   std::string(sound ? sound->label : "Beeps") +
+                                       (timer.sound.empty() ? " (default)" : ""),
+                                   [this, index]() { open_sound_picker(index); }});
             }
             break;
         }
@@ -1044,6 +1130,10 @@ bool TimersScreen::handle_common_key(uint32_t key, char c) {
 bool TimersScreen::handle_timer_key(uint32_t key, char c) {
     auto& timers = tools().timers();
     const auto index = tools().timer_selected;
+    if (c == 's') {
+        open_sound_picker(std::nullopt);
+        return true;
+    }
     if (index >= timers.size()) {
         if (view::keys::is_enter(key) || c == ' ') {
             open_new_menu();
@@ -1184,7 +1274,7 @@ view::KeyHints TimersScreen::hints() const {
     }
     switch (mode_) {
         case Mode::Picker:
-            return {{"F/X", "Choose"}, {"ENT", "Add"}, {"ESC", "Cancel"}};
+            return {{"F/X", "Choose"}, {"ENT", "Pick"}, {"ESC", "Cancel"}};
         case Mode::Edit:
             return {{"F/X", "Choose"}, {"ENT", "Change"}, {"ESC", "Done"}};
         case Mode::Help:
@@ -1206,7 +1296,7 @@ view::KeyHints TimersScreen::hints() const {
 view::KeyHints TimersScreen::help() const {
     switch (mode_) {
         case Mode::Picker:
-            return {{"F / X", "Choose a template"}, {"ENTER", "Add it"}, {"ESC", "Cancel"}};
+            return {{"F / X", "Choose (sounds play as you move)"}, {"ENTER", "Pick it"}, {"ESC", "Cancel"}};
         case Mode::Edit:
             return {{"F / X", "Choose a field"}, {"ENTER", "Change it"}, {"ESC", "Done"}};
         case Mode::Help:
@@ -1220,7 +1310,7 @@ view::KeyHints TimersScreen::help() const {
                 {"ENTER", "Start / pause, reset when done"},
                 {"Z / C", "One minute less / more"},
                 {"N  E  R", "New, edit, reset"},
-                {"D  BKSP x2", "Duplicate, delete"},
+                {"S  M", "Alarm sound, sound on / off"},
                 {"H", "Full guide (1 2 3: tabs)"},
             };
         case Tab::Counters:

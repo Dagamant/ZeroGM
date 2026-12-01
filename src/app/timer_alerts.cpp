@@ -7,10 +7,16 @@
 #include "asset_manager.h"
 #include "logger.h"
 
+#include <fstream>
+#include <system_error>
+#include <unistd.h>
+
 namespace app {
 namespace {
 
-constexpr const char* kAlarmSound = "audio/alarm.wav";
+// Tells the background alarm service that ZeroGM is open and will ring
+// itself, so the service stays quiet.
+constexpr const char* kPidFile = "zerogm.pid";
 constexpr uint32_t kCheckMs = 250;
 constexpr uint32_t kToastMs = 6000;
 
@@ -31,9 +37,16 @@ TimerAlerts::TimerAlerts(viewmodel::BaseViewModel& view_model, AssetManager& ass
     toast_ = std::make_unique<view::widgets::Toast>(lv_layer_top(), view_model_, assets_, config);
     toast_->build();
     timer_ = lv_timer_create(timer_cb, kCheckMs, this);
+
+    pid_file_ = services_.store.root() / kPidFile;
+    std::error_code ec;
+    std::filesystem::create_directories(services_.store.root(), ec);
+    std::ofstream(pid_file_) << ::getpid() << "\n";
 }
 
 TimerAlerts::~TimerAlerts() {
+    std::error_code ec;
+    std::filesystem::remove(pid_file_, ec);
     if (timer_) {
         lv_timer_delete(timer_);
         timer_ = nullptr;
@@ -52,12 +65,14 @@ void TimerAlerts::check() {
 
     std::string names;
     for (std::size_t i = 0; i < finished.size(); ++i) {
-        names += (i ? ", " : "") + finished[i];
+        names += (i ? ", " : "") + finished[i].name;
     }
     LOG_INFO("timers: time's up: {}", names);
     toast_->show_highlighted("", names, ": time's up", view::widgets::ToastTone::Warning, kToastMs);
     if (!tools.muted) {
-        services_.sound.play(assets_.resolve(kAlarmSound));
+        if (const auto file = model::table::alarm_sound_file(finished.front().sound); !file.empty()) {
+            services_.sound.play(assets_.resolve(file));
+        }
     }
 }
 

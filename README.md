@@ -46,7 +46,7 @@ Open the run under the **Actions** tab (or the PR's checks), download the
 `zerogm-deb` artifact, unzip it, copy the `.deb` to the Cardputer and install it:
 
 ```sh
-sudo apt install --no-install-recommends ./ZeroGM_0.3.0_rev1_arm64.deb
+sudo apt install --no-install-recommends ./ZeroGM_0.4.0_rev1_arm64.deb
 ```
 
 Pushing a tag such as `v0.1.0` also attaches the `.deb` to a GitHub release. To build
@@ -126,6 +126,18 @@ TIME'S UP until you press Enter. N adds one from a template (countdown, stopwatc
 torch 1 h, lantern 4 h, short rest 10 min, effect 1 min, turn limit 30 s, break 15 min).
 Lengths can be typed as `10` (minutes), `90s`, `10m`, `1h30m`, `1:30` or `1:00:00`.
 
+**Alarm sounds.** Beeps, chime, bell, gong, horn, war drums or silent. S on the
+Timers tab picks the default for all timers; E, then Alarm sound, gives one timer its
+own. Each sound plays as you move over it, so you can hear it before you pick it.
+
+**In the background.** The package installs a small service, `zerogm-alarmd`, that
+starts with the device. When ZeroGM is closed, or you are in another app, it plays the
+timer's sound (twice) when a countdown ends. The "time's up" message shows the next
+time you open ZeroGM. Limits: the service can only play sound, not draw over another
+app's screen; if the other app holds the speaker exclusively, the sound may not play;
+and the device has to be on (not powered off). Check it with
+`systemctl status zerogm-alarmd`.
+
 **Counters.** Hit points, torches, ammo, rations, gold, uses per day or anything else,
 each with a step, an optional lowest and highest value, and a start value to reset to.
 Enter takes `7` (set), `+3` / `-5` (change) or dice: `-2d6` rolls the damage.
@@ -144,7 +156,7 @@ to the next turn and starts a new round after the last one.
 | R | Reset | Reset to start | Twice: back to round 1 |
 | D | Duplicate | Duplicate | Duplicate (Goblin 2...) |
 | Backspace twice | Delete | Delete | Remove |
-| Other | M alarm sound on / off | | I initiative, B back, W twice clears |
+| Other | S default sound, M sound on / off | | I initiative, B back, W twice clears |
 
 Everything is saved in `timers.json` in the data folder.
 
@@ -537,7 +549,7 @@ By default, the debian package is copied to '$HOME' folder, normally it's under 
 On your device, install the copied package with `apt` and replace the package file name with the one you copied:
 
 ```shell
-sudo apt install --no-install-recommends ./ZeroGM_0.3.0_rev1_arm64.deb
+sudo apt install --no-install-recommends ./ZeroGM_0.4.0_rev1_arm64.deb
 ```
 
 
@@ -594,7 +606,7 @@ Debian packages are produced with CPack and written to `dist/`. The package file
 Default example:
 
 ```text
-dist/ZeroGM_0.3.0_rev1_arm64.deb
+dist/ZeroGM_0.4.0_rev1_arm64.deb
 ```
 
 Package layout:
