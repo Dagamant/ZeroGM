@@ -513,7 +513,6 @@ bool Engine::reroll(Npc& npc, const std::string& field_key, const Settings& sett
         const bool fixed = !option->any || (setting != settings.end() && setting->second != kAny &&
                                             option->find(setting->second));
         if (!fixed) {
-            const auto old_id = npc.value(field_key).empty() ? std::string() : npc.picks[option->key];
             const auto* old_choice = option->find(npc.picks[option->key]);
             auto others = npc.picks;
             others.erase(option->key);
