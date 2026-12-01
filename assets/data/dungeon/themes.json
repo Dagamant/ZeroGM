@@ -1,0 +1,15 @@
+{
+  "id": "dungeon.themes",
+  "type": "option_list",
+  "version": 1,
+  "label": "Theme",
+  "options": [
+    { "name": "Crypt", "description": "Tombs, ossuaries and restless dead." },
+    { "name": "Cave", "description": "Natural tunnels, pools and things that live in the dark." },
+    { "name": "Ruined keep", "description": "Collapsed halls of a fallen stronghold." },
+    { "name": "Sewer", "description": "Tunnels, sluices and the city's forgotten underside." },
+    { "name": "Wizard tower", "description": "Stacked chambers, wards and failed experiments." },
+    { "name": "Temple", "description": "Shrines and sanctums of a god, living or dead." },
+    { "name": "Mine", "description": "Shafts, cart tracks and whatever was dug up." }
+  ]
+}

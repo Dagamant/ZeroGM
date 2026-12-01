@@ -13,6 +13,7 @@
 #include "linux_input.h"
 #include "screenshot_service.h"
 #include "screen_manager.h"
+#include "services.h"
 #include "base_viewmodel.h"
 #include "theme.h"
 #include "toast.h"
@@ -47,7 +48,7 @@
 #endif
 
 #ifndef APP_CONFIG_FILE
-#define APP_CONFIG_FILE "template-app.conf"
+#define APP_CONFIG_FILE "zerogm.conf"
 #endif
 
 namespace app {
@@ -72,13 +73,13 @@ std::string writable_config_path() {
     if (const char* xdg_config_home = std::getenv("XDG_CONFIG_HOME")) {
         const std::filesystem::path root(xdg_config_home);
         if (!root.empty() && root.is_absolute()) {
-            return (root / "template-app" / "template-app.conf").string();
+            return (root / "template-app" / "zerogm.conf").string();
         }
     }
     if (const char* home = std::getenv("HOME")) {
         const std::filesystem::path root(home);
         if (!root.empty() && root.is_absolute()) {
-            return (root / ".config" / "template-app" / "template-app.conf").string();
+            return (root / ".config" / "template-app" / "zerogm.conf").string();
         }
     }
     return APP_CONFIG_FILE;
@@ -110,8 +111,9 @@ void persist_dark_mode_observer(lv_observer_t* observer, lv_subject_t* subject) 
 
 class ShortcutController {
 public:
-    ShortcutController(viewmodel::BaseViewModel& view_model, AssetManager& assets)
+    ShortcutController(viewmodel::BaseViewModel& view_model, AssetManager& assets, ScreenManager& screens)
         : view_model_(view_model),
+          screens_(screens),
           toast_(std::make_unique<view::widgets::Toast>(lv_layer_top(), view_model, assets)),
           help_popup_(std::make_unique<view::widgets::HelpPopup>(lv_layer_top(), view_model, assets)) {
         toast_->build();
@@ -124,6 +126,8 @@ public:
         platform::clear_key_release_listener(key_release_listener, this);
         platform::clear_global_key_listener(global_key_listener, this);
     }
+
+    view::widgets::Toast& toast() { return *toast_; }
 
 private:
     bool handle_key(uint32_t key, bool long_pressed) {
@@ -155,8 +159,8 @@ private:
                 if (help_popup_->visible()) {
                     help_popup_->hide();
                 }
-                else {
-                    help_popup_->show(view_model_.current_page());
+                else if (auto* screen = screens_.active_screen()) {
+                    help_popup_->show(screen->help_badge(), screen->help());
                 }
             }
             return true;
@@ -169,32 +173,35 @@ private:
             return true;
         }
 
-        const bool is_escape = key == LV_KEY_ESC;
-        const bool is_home_exit_key =
-            key == '4' &&
-            ((!long_pressed && view_model_.current_page() == model::AppPage::Apple) ||
-             (long_pressed && exit_key_pressed_ == key));
-        if (!is_escape && !is_home_exit_key) {
-            return false;
-        }
-
-        if (long_pressed) {
-            if (exit_key_pressed_ == key && exit_armed_) {
+        // Hold ESC on the home launcher to quit.
+        if (key == LV_KEY_ESC && long_pressed) {
+            if (exit_armed_ && exit_key_pressed_ == key) {
                 toast_->hide();
                 view_model_.request_quit();
             }
+            return true;
         }
-        else {
+
+        // The active screen gets every other key first (text entry, lists...).
+        if (screens_.handle_key(key, long_pressed)) {
+            return true;
+        }
+
+        if (key == LV_KEY_ESC && !long_pressed) {
             exit_key_pressed_ = key;
-            exit_armed_ = view_model_.current_page() == model::AppPage::Apple;
+            exit_armed_ = view_model_.is_home();
             if (exit_armed_) {
                 toast_->show_persistent_highlighted("Hold ",
                                                     "ESC",
                                                     " to exit",
                                                     view::widgets::ToastTone::Warning);
             }
+            else {
+                view_model_.go_home();
+            }
+            return true;
         }
-        return true;
+        return false;
     }
 
     void handle_release(uint32_t key) {
@@ -204,9 +211,6 @@ private:
 
         if (exit_armed_) {
             toast_->hide();
-        } else if (key == LV_KEY_ESC &&
-                   view_model_.current_page() == model::AppPage::Butter) {
-            view_model_.show_apple_page();
         }
         exit_key_pressed_ = 0;
         exit_armed_ = false;
@@ -228,11 +232,26 @@ private:
     }
 
     viewmodel::BaseViewModel& view_model_;
+    ScreenManager& screens_;
     std::unique_ptr<view::widgets::Toast> toast_;
     std::unique_ptr<view::widgets::HelpPopup> help_popup_;
     uint32_t exit_key_pressed_{0};
     bool exit_armed_{false};
 };
+
+void load_content(services::ContentLibrary& content, const AssetManager& assets, const services::DataStore& store) {
+    services::register_core_schemas(content);
+    if (const auto builtin = assets.resolve("data"); !builtin.empty()) {
+        content.add_source(builtin);
+    }
+    content.add_source(store.root() / "content", true);
+
+    const auto count = content.load();
+    LOG_INFO("content: loaded {} files", count);
+    for (const auto& issue : content.issues()) {
+        LOG_WARN("content: {}", issue.to_string());
+    }
+}
 
 #if !USE_DESKTOP
 lv_display_t* init_device_display() {
@@ -270,7 +289,7 @@ lv_display_t* init_device_display() {
 
 int Application::run() {
     logger::Logger::init();
-    logger::Logger::set_tag("template");
+    logger::Logger::set_tag("zerogm");
 
     lv_init();
 
@@ -320,9 +339,20 @@ int Application::run() {
     simulator_frame.bind_dark_mode(view_model.dark_mode_subject());
 #endif
 
-    ScreenManager screen_manager(view_model, assets);
+    services::Services app_services;
+    LOG_INFO("data dir: {}", app_services.store.root().string());
+    load_content(app_services.content, assets, app_services.store);
+
+    ScreenManager screen_manager(view_model, assets, app_services);
     screen_manager.start();
-    ShortcutController shortcuts(view_model, assets);
+    ShortcutController shortcuts(view_model, assets, screen_manager);
+    if (!app_services.content.issues().empty()) {
+        const auto count = app_services.content.issues().size();
+        shortcuts.toast().show(std::to_string(count) + (count == 1 ? " content file has" : " content files have") +
+                                   " problems, see the log",
+                               view::widgets::ToastTone::Warning,
+                               4000);
+    }
 
     DarkModePersistence dark_mode_persistence{user_config_path, view_model.is_dark_mode()};
     auto* dark_mode_observer = lv_subject_add_observer(view_model.dark_mode_subject(),

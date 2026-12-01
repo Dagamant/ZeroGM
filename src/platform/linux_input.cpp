@@ -46,6 +46,14 @@ struct EvdevKeypad {
     bool router_event_pending{false};
     uint32_t router_key{0};
     bool router_pressed{false};
+    // Modifier state for turning key codes into characters.
+    bool left_shift{false};
+    bool right_shift{false};
+    bool caps_lock{false};
+    // The character a held key produced, so its release matches even if
+    // Shift changed in between.
+    uint16_t held_code{0};
+    uint32_t held_key{0};
 };
 #endif
 
@@ -183,7 +191,53 @@ void key_event_cb(lv_event_t* event) {
 }
 
 #if !USE_DESKTOP
-uint32_t map_evdev_key(uint16_t code) {
+struct CharKey {
+    uint16_t code;
+    char base;
+    char shifted;
+};
+
+// US layout. The Cardputer Zero keyboard driver reports standard key codes;
+// its Fn layer (arrows, paging, help, screenshot) arrives as the matching
+// KEY_UP / KEY_PAGEUP / KEY_HELP / KEY_SYSRQ codes.
+constexpr CharKey kCharKeys[] = {
+    {KEY_A, 'a', 'A'}, {KEY_B, 'b', 'B'}, {KEY_C, 'c', 'C'}, {KEY_D, 'd', 'D'},
+    {KEY_E, 'e', 'E'}, {KEY_F, 'f', 'F'}, {KEY_G, 'g', 'G'}, {KEY_H, 'h', 'H'},
+    {KEY_I, 'i', 'I'}, {KEY_J, 'j', 'J'}, {KEY_K, 'k', 'K'}, {KEY_L, 'l', 'L'},
+    {KEY_M, 'm', 'M'}, {KEY_N, 'n', 'N'}, {KEY_O, 'o', 'O'}, {KEY_P, 'p', 'P'},
+    {KEY_Q, 'q', 'Q'}, {KEY_R, 'r', 'R'}, {KEY_S, 's', 'S'}, {KEY_T, 't', 'T'},
+    {KEY_U, 'u', 'U'}, {KEY_V, 'v', 'V'}, {KEY_W, 'w', 'W'}, {KEY_X, 'x', 'X'},
+    {KEY_Y, 'y', 'Y'}, {KEY_Z, 'z', 'Z'},
+    {KEY_1, '1', '!'}, {KEY_2, '2', '@'}, {KEY_3, '3', '#'}, {KEY_4, '4', '$'},
+    {KEY_5, '5', '%'}, {KEY_6, '6', '^'}, {KEY_7, '7', '&'}, {KEY_8, '8', '*'},
+    {KEY_9, '9', '('}, {KEY_0, '0', ')'},
+    {KEY_MINUS, '-', '_'}, {KEY_EQUAL, '=', '+'}, {KEY_LEFTBRACE, '[', '{'},
+    {KEY_RIGHTBRACE, ']', '}'}, {KEY_SEMICOLON, ';', ':'}, {KEY_APOSTROPHE, '\'', '"'},
+    {KEY_GRAVE, '`', '~'}, {KEY_BACKSLASH, '\\', '|'}, {KEY_COMMA, ',', '<'},
+    {KEY_DOT, '.', '>'}, {KEY_SLASH, '/', '?'}, {KEY_SPACE, ' ', ' '},
+};
+
+// Updates Shift / Caps Lock. Returns true when the code was a modifier.
+bool update_modifiers(EvdevKeypad& keypad, uint16_t code, int32_t value) {
+    switch (code) {
+        case KEY_LEFTSHIFT:
+            keypad.left_shift = value != 0;
+            return true;
+        case KEY_RIGHTSHIFT:
+            keypad.right_shift = value != 0;
+            return true;
+        case KEY_CAPSLOCK:
+            if (value == 1) {
+                keypad.caps_lock = !keypad.caps_lock;
+            }
+            return true;
+        default:
+            return false;
+    }
+}
+
+uint32_t map_evdev_key(const EvdevKeypad& keypad, uint16_t code) {
+    const bool shift = keypad.left_shift || keypad.right_shift;
     switch (code) {
         case KEY_ESC:
             return LV_KEY_ESC;
@@ -191,29 +245,48 @@ uint32_t map_evdev_key(uint16_t code) {
             return LV_KEY_LEFT;
         case KEY_RIGHT:
             return LV_KEY_RIGHT;
-        case KEY_Z:
-            return 'z';
-        case KEY_C:
-            return 'c';
-        case KEY_4:
-            return '4';
-        case KEY_5:
-            return '5';
-        case KEY_6:
-            return '6';
-        case KEY_7:
-            return '7';
-        case KEY_8:
-            return '8';
+        case KEY_UP:
+            return LV_KEY_UP;
+        case KEY_DOWN:
+            return LV_KEY_DOWN;
+        case KEY_ENTER:
+        case KEY_KPENTER:
+            return LV_KEY_ENTER;
+        case KEY_BACKSPACE:
+            return LV_KEY_BACKSPACE;
+        case KEY_DELETE:
+            return LV_KEY_DEL;
+        case KEY_TAB:
+            return shift ? LV_KEY_PREV : LV_KEY_NEXT;
+        case KEY_HOME:
+            return LV_KEY_HOME;
+        case KEY_END:
+            return LV_KEY_END;
+        case KEY_PAGEUP:
+            return LV_KEY_PREV;
+        case KEY_PAGEDOWN:
+            return LV_KEY_NEXT;
         case KEY_SYSRQ:
             return kKeyPrintScreen;
         case KEY_HELP:
             return kKeyHelp;
         default:
-            return 0;
+            break;
     }
-}
 
+    for (const auto& entry : kCharKeys) {
+        if (entry.code != code) {
+            continue;
+        }
+        const bool is_letter = entry.base >= 'a' && entry.base <= 'z';
+        const bool upper = is_letter ? (shift != keypad.caps_lock) : shift;
+        return static_cast<uint8_t>(upper ? entry.shifted : entry.base);
+    }
+    return 0;
+}
+#endif
+
+#if !USE_DESKTOP
 bool has_nav_keys(int fd) {
     unsigned long key_bits[(KEY_MAX / (sizeof(unsigned long) * 8)) + 1] = {};
     if (ioctl(fd, EVIOCGBIT(EV_KEY, sizeof(key_bits)), key_bits) < 0) {
@@ -225,7 +298,8 @@ bool has_nav_keys(int fd) {
         return (key_bits[code / bits_per_word] & (1UL << (code % bits_per_word))) != 0;
     };
 
-    return has_key(KEY_ESC) || has_key(KEY_LEFT) || has_key(KEY_RIGHT) || has_key(KEY_Z) ||
+    return has_key(KEY_ESC) || has_key(KEY_LEFT) || has_key(KEY_RIGHT) || has_key(KEY_UP) ||
+           has_key(KEY_A) || has_key(KEY_ENTER) || has_key(KEY_Z) ||
            has_key(KEY_C) || has_key(KEY_4) || has_key(KEY_5) || has_key(KEY_6) ||
            has_key(KEY_7) || has_key(KEY_8) || has_key(KEY_SYSRQ) || has_key(KEY_HELP);
 }
@@ -244,8 +318,25 @@ void evdev_read_cb(lv_indev_t* indev, lv_indev_data_t* data) {
             continue;
         }
 
-        const auto key = map_evdev_key(input.code);
-        if (!key || input.value == 2) {
+        if (input.value == 2 || update_modifiers(*keypad, input.code, input.value)) {
+            continue;  // ignore autorepeat; modifiers only change state
+        }
+
+        uint32_t key = 0;
+        if (input.value) {
+            key = map_evdev_key(*keypad, input.code);
+            keypad->held_code = input.code;
+            keypad->held_key = key;
+        }
+        else if (keypad->held_code == input.code) {
+            key = keypad->held_key;
+            keypad->held_code = 0;
+            keypad->held_key = 0;
+        }
+        else {
+            key = map_evdev_key(*keypad, input.code);
+        }
+        if (!key) {
             continue;
         }
 

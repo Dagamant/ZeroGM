@@ -34,6 +34,19 @@ constexpr const char* ICON_BAT_LOW            = "\uE7BE";
 constexpr const char* ICON_BAT_EMPTY          = "\uE7C6";
 constexpr const char* ICON_BAT_CHARGING       = "\uE0BC";
 
+// ZeroGM tool and widget icons (Phosphor Fill code points)
+constexpr const char* ICON_DICE               = "\uE1EE";
+constexpr const char* ICON_HOURGLASS          = "\uE2B8";
+constexpr const char* ICON_TABLE              = "\uE476";
+constexpr const char* ICON_BOOK               = "\uE8F2";
+constexpr const char* ICON_USERS              = "\uE68E";
+constexpr const char* ICON_CASTLE             = "\uE9D0";
+constexpr const char* ICON_WRENCH             = "\uE5D4";
+constexpr const char* ICON_CARET_LEFT         = "\uE138";
+constexpr const char* ICON_CARET_RIGHT        = "\uE13A";
+constexpr const char* ICON_NOTE_PENCIL        = "\uE34C";
+constexpr const char* ICON_WARNING            = "\uE4E0";
+
 namespace color {
 
 // Naive UI common color tokens, flattened to solid RGB values for LVGL.

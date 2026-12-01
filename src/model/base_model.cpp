@@ -9,11 +9,15 @@
 namespace model {
 
 const char* BaseModel::app_title() const {
-    return "Template App";
+    return "ZeroGM";
 }
 
-const char* BaseModel::greeting() const {
-    return "Hello World";
+const char* BaseModel::page_title() const {
+    if (current_page_ == AppPage::Home) {
+        return app_title();
+    }
+    const auto* tool = find_tool(current_page_);
+    return tool ? tool->name : app_title();
 }
 
 bool BaseModel::dark_mode() const {
@@ -32,13 +36,8 @@ AppPage BaseModel::current_page() const {
     return current_page_;
 }
 
-
 void BaseModel::set_current_page(AppPage page) {
     current_page_ = page;
-}
-
-void BaseModel::toggle_page() {
-    current_page_ = current_page_ == AppPage::Apple ? AppPage::Butter : AppPage::Apple;
 }
 
 } // namespace model
