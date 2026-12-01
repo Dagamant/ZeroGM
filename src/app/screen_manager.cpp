@@ -6,6 +6,7 @@
 
 #include "screen_manager.h"
 
+#include "dice_screen.h"
 #include "gallery_screen.h"
 #include "home_screen.h"
 #include "placeholder_screen.h"
@@ -85,6 +86,7 @@ std::unique_ptr<screen::BaseScreen> ScreenManager::create_screen(model::AppPage 
         case model::AppPage::Gallery:
             return std::make_unique<screen::GalleryScreen>(view_model_, assets_, services_);
         case model::AppPage::Dice:
+            return std::make_unique<screen::DiceScreen>(view_model_, assets_, services_);
         case model::AppPage::Tables:
         case model::AppPage::Campaign:
         case model::AppPage::Npcs:

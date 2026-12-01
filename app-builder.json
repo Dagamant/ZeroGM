@@ -1,7 +1,7 @@
 {
   "app_name": "ZeroGM",
   "package_name": "zerogm",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "System-agnostic game master toolkit for tabletop RPGs",
   "store": {
     "summary": "Dice, roll tables, generators, timers and campaign notes for tabletop RPG game masters.",
@@ -11,6 +11,8 @@
     ],
     "screenshots": [
       "screenshot/zerogm-home-light.png",
+      "screenshot/zerogm-dice-light.png",
+      "screenshot/zerogm-dice-dark.png",
       "screenshot/zerogm-home-dark.png",
       "screenshot/zerogm-gallery-dark.png"
     ],
@@ -25,7 +27,7 @@
     "permissions": {
       "camera": false,
       "microphone": false,
-      "imu": false,
+      "imu": true,
       "network": false,
       "additional_hardware": false,
       "background_service": false,

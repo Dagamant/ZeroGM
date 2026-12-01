@@ -42,7 +42,7 @@ Turn the template into ZeroGM and build the shared pieces every tool uses.
 - Unit test target for non-UI logic (model and services).
 - CI workflow that builds the desktop preset.
 
-## M1: Dice roller
+## M1: Dice roller (done)
 
 A full-featured, animated dice roller.
 

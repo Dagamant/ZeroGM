@@ -9,7 +9,7 @@ namespace {
 
 const std::vector<ToolInfo>& all_tools() {
     static const std::vector<ToolInfo> tools = {
-        {AppPage::Dice, "Dice roller", "Roll any dice formula", "M1", false, '1'},
+        {AppPage::Dice, "Dice roller", "Roll any dice formula", "M1", true, '1'},
         {AppPage::Timers, "Timers & counters", "Countdowns, trackers, initiative", "M2", false, '2'},
         {AppPage::Tables, "Roll tables", "Encounters, events, omens", "M3", false, '3'},
         {AppPage::Campaign, "Campaign hub", "Notes for your campaign", "M4", false, '4'},
