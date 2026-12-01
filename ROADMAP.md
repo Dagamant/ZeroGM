@@ -85,7 +85,7 @@ A table engine plus a starter library of system-agnostic tables.
 - User-defined tables loaded from the data directory.
 - Result history, with "save to campaign" once M4 exists.
 
-## M4: Campaign hub
+## M4: Campaign hub (done)
 
 Notes for running a campaign, organised by type.
 

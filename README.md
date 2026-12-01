@@ -34,7 +34,7 @@ the [CardputerZero app template](https://github.com/CardputerZero/Template).
 
 ## Status
 
-**M3, roll tables**: done. **M2, timers and counters**: done. **M1, dice roller**: done. **M0, foundation**: the app shell and shared pieces are in
+**M4, campaign hub**: done. **M3, roll tables**: done. **M2, timers and counters**: done. **M1, dice roller**: done. **M0, foundation**: the app shell and shared pieces are in
 place. The home launcher lists every tool; tools not built yet open a page describing
 what is coming and in which milestone. Until 1.0 the launcher also lists a widget gallery (key 0) for
 testing the shared widgets; turn it off with `-DZEROGM_DEV_TOOLS=OFF`.
@@ -46,7 +46,7 @@ Open the run under the **Actions** tab (or the PR's checks), download the
 `zerogm-deb` artifact, unzip it, copy the `.deb` to the Cardputer and install it:
 
 ```sh
-sudo apt install --no-install-recommends ./ZeroGM_0.5.0_rev1_arm64.deb
+sudo apt install --no-install-recommends ./ZeroGM_0.6.0_rev1_arm64.deb
 ```
 
 Pushing a tag such as `v0.1.0` also attaches the `.deb` to a GitHub release. To build
@@ -181,7 +181,7 @@ Everything is saved in `timers.json` in the data folder.
 Pick a category, then a table; Enter rolls and opens the result on its own screen.
 Enter (or R) rolls again on the same table, Z / C step to older / newer results, and
 L opens the log of earlier results (saved in `roll_history.json`; Backspace twice
-clears it). Dice tables show the roll, such as `d20: 14`, at the top right. Many
+clears it). S saves the result to the session log of your campaign. Dice tables show the roll, such as `d20: 14`, at the top right. Many
 entries roll inline dice (`{2d6} coins`), pick from choices or roll on other tables
 for details, and some roll twice and list both results. H opens the full guide, M
 turns the roll sound on or off.
@@ -190,6 +190,67 @@ turns the roll sound on or off.
 press U on the tables screen to load them without restarting. A file with the id of
 a built-in table replaces it. Problems in your files are listed at the end of the H
 guide. The format is described in [`assets/data/README.md`](assets/data/README.md).
+
+## Campaign hub
+
+<p>
+  <img src="./screenshot/zerogm-campaign-hub-light.png" alt="Campaign hub with six entry types" width="320" />
+  <img src="./screenshot/zerogm-campaign-entry-dark.png" alt="An NPC entry in dark mode" width="320" />
+</p>
+<p>
+  <img src="./screenshot/zerogm-campaign-notes-light.png" alt="Writing notes in the full-screen editor" width="320" />
+  <img src="./screenshot/zerogm-campaign-log-dark.png" alt="Session log with timestamped notes" width="320" />
+</p>
+
+Notes for your campaign in six types: **characters, NPCs, locations, factions,
+dungeons and sessions**. The hub shows them as tiles with counts (1 to 6 or the
+arrows, then Enter). Each type opens a list, and each entry a clean read view:
+its fields, tags and notes. Details live on their own screens: E edits, N writes
+notes, L shows links. ESC always goes back one step, and every change is saved
+straight away.
+
+**Fields.** Each type has its own: an NPC has role, location, faction, attitude,
+looks, voice, wants, secret and status; a faction has goal, leader, base, resources
+and attitude; a session has number, date, game date and location. Fields like
+Faction or Location link to another entry: Enter on one opens a list you narrow by
+typing, and if nothing fits, the last row makes the new entry on the spot.
+
+**Writing notes.** N opens a full-screen editor that uses the whole display. Enter
+starts a new line, Fn+F/X/Z/C move the cursor, Fn+K / Fn+N jump to the start / end
+of the line (press again for the whole note), Fn+L pages up. TAB saves. ESC closes,
+and if you changed something it asks for a second ESC before throwing the changes
+away. Type `[[` to link another entry: pick it and its name goes in as `[[Name]]`.
+
+**Links** work both ways: L on an entry lists the entries it links to (fields,
+Related links added with A, `[[mentions]]`) and the ones that link to it.
+
+**Search** (S or `/`) looks through names, fields, tags, notes and session logs as
+you type. All words must match; `#word` finds tags. With nothing typed it shows the
+entries you changed last.
+
+**Session log.** L on the hub: type a note and press Enter, it is stamped with the
+time. The first note starts the next session (Session 1, 2, ...). TAB moves to the
+lines to edit or delete them; D twice ends the session. In the roll tables, S saves
+a result to the log.
+
+**Campaigns, export and import.** P lists your campaigns: Enter opens, N new, R
+rename, Backspace twice deletes (the file is moved to `campaigns/deleted/`). E
+exports the chosen campaign as Markdown and JSON into `<data dir>/export/`. The
+Markdown is meant to be read and edited on a computer: entries are `### Name`
+under `## NPCs` and so on, fields are `- Label: value` lines, links are `[[Name]]`.
+Put a `.md` or `.json` file in `<data dir>/import/` and press I to import it; a
+file with the id of an existing campaign replaces it after a second Enter.
+
+| Key | Hub | List | Entry |
+| --- | --- | --- | --- |
+| Enter | Open the type | Open the entry | Edit |
+| N | New entry | New entry | Write notes |
+| S or / | Search | Search | Search |
+| Other | L session log, P campaigns | Backspace twice deletes | L links, T tags, R rename, Z / C previous / next, Backspace twice deletes |
+
+Campaigns are saved in `campaigns/<id>.json` in the data folder. Other tools can add
+to them: the roll tables save results to the session log, and the NPC and dungeon
+generators (M5, M6) will save their results as entries.
 
 ## Data and content
 
@@ -580,7 +641,7 @@ By default, the debian package is copied to '$HOME' folder, normally it's under 
 On your device, install the copied package with `apt` and replace the package file name with the one you copied:
 
 ```shell
-sudo apt install --no-install-recommends ./ZeroGM_0.5.0_rev1_arm64.deb
+sudo apt install --no-install-recommends ./ZeroGM_0.6.0_rev1_arm64.deb
 ```
 
 
@@ -637,7 +698,7 @@ Debian packages are produced with CPack and written to `dist/`. The package file
 Default example:
 
 ```text
-dist/ZeroGM_0.5.0_rev1_arm64.deb
+dist/ZeroGM_0.6.0_rev1_arm64.deb
 ```
 
 Package layout:
