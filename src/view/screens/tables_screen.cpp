@@ -6,6 +6,7 @@
 
 #include "asset_manager.h"
 #include "bindings.h"
+#include "campaign.h"
 #include "logger.h"
 #include "table_tools.h"
 #include "theme.h"
@@ -92,6 +93,7 @@ const char* kGuide =
     "R or SPACE  -  roll again on the result screen\n"
     "Z / C  -  older / newer result on the result screen\n"
     "L  -  log of earlier results (BKSP twice clears it)\n"
+    "S  -  save the result to the session log of your campaign (in the campaign hub)\n"
     "U  -  reload tables after changing your files\n"
     "M  -  roll sound on / off\n"
     "ESC  -  back one step\n"
@@ -424,6 +426,30 @@ void TablesScreen::roll(const std::string& table_id) {
     show_result(0, true);
 }
 
+void TablesScreen::save_to_campaign(std::size_t index) {
+    if (index >= history_.size()) {
+        return;
+    }
+    const auto& result = history_.at(index);
+    std::string text = result.table_name;
+    if (!result.roll.empty()) {
+        text += " (" + result.roll + ")";
+    }
+    std::string body = result.text;
+    for (auto& ch : body) {
+        if (ch == '\n') {
+            ch = ';';
+        }
+    }
+    text += ": " + body;
+    const model::campaign::CampaignStore store(services().store);
+    if (const auto session = store.log_to_current(text, model::table::wall_clock_now(), services().random)) {
+        message("Saved to the " + *session + " log", ToastTone::Success);
+    } else {
+        message("Could not save to the campaign", ToastTone::Error);
+    }
+}
+
 void TablesScreen::reload() {
     services().content.load();
     library_.load(services().content);
@@ -628,6 +654,10 @@ bool TablesScreen::handle_key(uint32_t key, bool long_pressed) {
                 }
                 return true;
             }
+            if (c == 's') {
+                save_to_campaign(viewing_);
+                return true;
+            }
             if (view::keys::is_left(key)) {
                 if (viewing_ + 1 < history_.size()) {
                     show_result(viewing_ + 1, false);
@@ -675,6 +705,12 @@ bool TablesScreen::handle_key(uint32_t key, bool long_pressed) {
                 }
                 return true;
             }
+            if (c == 's') {
+                if (!history_.empty()) {
+                    save_to_campaign(list_->selected());
+                }
+                return true;
+            }
             if (key == LV_KEY_BACKSPACE || key == LV_KEY_DEL) {
                 if (!history_.empty() && confirm("clear the log")) {
                     history_.clear();
@@ -700,9 +736,9 @@ view::KeyHints TablesScreen::hints() const {
         case Mode::Tables:
             return {{"ENT", "Roll"}, {"ESC", "Back"}, {"L", "Log"}, {"H", "Help"}};
         case Mode::Result:
-            return {{"ENT", "Roll again"}, {"Z/C", "Older/Newer"}, {"ESC", "Back"}, {"H", "Help"}};
+            return {{"ENT", "Again"}, {"Z/C", "Older/Newer"}, {"S", "To session"}, {"H", "Help"}};
         case Mode::Log:
-            return {{"ENT", "Open"}, {"BKSP x2", "Clear"}, {"ESC", "Back"}};
+            return {{"ENT", "Open"}, {"S", "To session"}, {"BKSP x2", "Clear"}, {"ESC", "Back"}};
         case Mode::Help:
             break;
     }
@@ -732,13 +768,14 @@ view::KeyHints TablesScreen::help() const {
                 {"ENTER, R or SPACE", "Roll again on this table"},
                 {"Z / C", "Older / newer result"},
                 {"F / X", "Scroll a long result"},
-                {"L", "Log of earlier results"},
-                {"ESC", "Back to the tables"},
+                {"S", "Save it to the campaign session log"},
+                {"L  ESC", "Log of results, back to the tables"},
             };
         case Mode::Log:
             return {
                 {"F / X", "Choose a result"},
                 {"ENTER", "Open it in full"},
+                {"S", "Save it to the campaign session log"},
                 {"BKSP twice", "Clear the log"},
                 {"ESC", "Back"},
             };
