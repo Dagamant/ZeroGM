@@ -14,6 +14,7 @@
 #include "toast.h"
 #include "lvgl.h"
 
+#include <filesystem>
 #include <memory>
 
 namespace app {
@@ -38,6 +39,7 @@ private:
     services::Services& services_;
     std::unique_ptr<view::widgets::Toast> toast_;
     lv_timer_t* timer_{nullptr};
+    std::filesystem::path pid_file_;
 };
 
 } // namespace app

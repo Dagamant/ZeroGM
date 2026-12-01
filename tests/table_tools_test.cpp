@@ -115,7 +115,7 @@ TEST_CASE("collect_finished reports each countdown once and stops it") {
     CHECK(tools.collect_finished(1500).empty());
     const auto done = tools.collect_finished(3000);
     REQUIRE(done.size() == 1);
-    CHECK(done[0] == "A");
+    CHECK(done[0].name == "A");
     CHECK_FALSE(tools.timers()[0].running());
     CHECK(tools.timers()[0].shown(99999) == 0);
     CHECK(tools.collect_finished(5000).empty());
@@ -326,4 +326,70 @@ TEST_CASE("copy names count up") {
     CHECK(next_copy_name("Goblin", {"Goblin"}) == "Goblin 2");
     CHECK(next_copy_name("Goblin", {"Goblin", "Goblin 2"}) == "Goblin 3");
     CHECK(next_copy_name("Goblin 2", {"Goblin", "Goblin 2"}) == "Goblin 3");
+}
+
+TEST_CASE("alarm sounds resolve per timer with a default") {
+    TableTools tools;
+    Timer t;
+    t.name = "A";
+    t.duration = kSecond;
+    CHECK(tools.sound_for(t) == "beeps");
+    tools.default_sound = "gong";
+    CHECK(tools.sound_for(t) == "gong");
+    t.sound = "bell";
+    CHECK(tools.sound_for(t) == "bell");
+    t.sound = "nope";
+    CHECK(tools.sound_for(t) == "gong");
+    CHECK(alarm_sound_file("bell") == "audio/alarm-bell.wav");
+    CHECK(alarm_sound_file("none").empty());
+    CHECK(alarm_sound_file("nope").empty());
+    for (const auto& sound : alarm_sounds()) {
+        CHECK(find_alarm_sound(sound.id) == &sound);
+    }
+}
+
+TEST_CASE("sounds survive save and load") {
+    TableTools tools;
+    tools.default_sound = "chime";
+    Timer t;
+    t.name = "A";
+    t.duration = kMinute;
+    t.sound = "horn";
+    tools.add_timer(t);
+    const auto loaded = TableTools::from_json(tools.to_json());
+    CHECK(loaded.default_sound == "chime");
+    CHECK(loaded.timers()[0].sound == "horn");
+}
+
+TEST_CASE("due alarms and the next alarm time") {
+    TableTools tools;
+    Timer a;
+    a.name = "A";
+    a.duration = 10 * kSecond;
+    a.start(1000);
+    Timer b;
+    b.name = "B";
+    b.duration = 5 * kSecond;
+    b.banked = 2 * kSecond;  // ran for 2 s before
+    b.start(1000);
+    Timer paused;
+    paused.name = "P";
+    paused.duration = kSecond;
+    tools.add_timer(a);
+    tools.add_timer(b);
+    tools.add_timer(paused);
+    REQUIRE(tools.next_alarm_at());
+    CHECK(*tools.next_alarm_at() == 1000 + 3 * kSecond);
+    CHECK(tools.due_alarms(2000).empty());
+    auto due = tools.due_alarms(1000 + 4 * kSecond);
+    REQUIRE(due.size() == 1);
+    CHECK(due[0].name == "B");
+    CHECK(due[0].sound == "beeps");
+    const auto key = due[0].key;
+    CHECK(tools.due_alarms(1000 + 5 * kSecond)[0].key == key);  // stable
+    due = tools.due_alarms(1000 + 11 * kSecond);
+    CHECK(due.size() == 2);
+    tools.collect_finished(1000 + 11 * kSecond);
+    CHECK(tools.due_alarms(1000 + 12 * kSecond).empty());
+    CHECK_FALSE(tools.next_alarm_at());
 }

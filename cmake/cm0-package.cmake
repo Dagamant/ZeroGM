@@ -30,8 +30,13 @@ if(APP_INSTALL_SYSTEMD_SERVICE)
     )
 endif()
 
-install(TARGETS ${PROJECT_NAME}
+install(TARGETS ${PROJECT_NAME} ${PROJECT_NAME}-alarmd
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+)
+
+# Background alarm service: rings countdowns while ZeroGM is closed.
+install(FILES "${CMAKE_CURRENT_LIST_DIR}/templates/zerogm-alarmd.service"
+    DESTINATION "lib/systemd/system"
 )
 
 install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/config/zerogm.conf"
@@ -112,6 +117,11 @@ configure_file(
     "${APP_GENERATED_DIR}/conffiles"
     @ONLY
 )
-set(CPACK_DEBIAN_PACKAGE_CONTROL_EXTRA "${APP_GENERATED_DIR}/conffiles")
+set(CPACK_DEBIAN_PACKAGE_CONTROL_EXTRA
+    "${APP_GENERATED_DIR}/conffiles"
+    "${CMAKE_CURRENT_LIST_DIR}/templates/debian/postinst"
+    "${CMAKE_CURRENT_LIST_DIR}/templates/debian/prerm"
+    "${CMAKE_CURRENT_LIST_DIR}/templates/debian/postrm"
+)
 
 include(CPack)

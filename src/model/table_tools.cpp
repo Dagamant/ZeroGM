@@ -350,6 +350,38 @@ const std::vector<TimerTemplate>& timer_templates() {
 }
 
 // ---------------------------------------------------------------------------
+// Alarm sounds
+
+const std::vector<AlarmSound>& alarm_sounds() {
+    static const std::vector<AlarmSound> sounds = {
+        {"beeps", "Beeps"},
+        {"chime", "Chime"},
+        {"bell", "Bell"},
+        {"gong", "Gong"},
+        {"horn", "Horn"},
+        {"drums", "War drums"},
+        {"none", "Silent"},
+    };
+    return sounds;
+}
+
+const AlarmSound* find_alarm_sound(const std::string& id) {
+    for (const auto& sound : alarm_sounds()) {
+        if (id == sound.id) {
+            return &sound;
+        }
+    }
+    return nullptr;
+}
+
+std::string alarm_sound_file(const std::string& id) {
+    if (id == "none" || !find_alarm_sound(id)) {
+        return {};
+    }
+    return "audio/alarm-" + id + ".wav";
+}
+
+// ---------------------------------------------------------------------------
 // Counters
 
 int Counter::clamp(int v) const {
@@ -632,21 +664,59 @@ void TableTools::remove_counter(std::size_t index) {
     counter_selected = clamp_index(counter_selected, counters_.size());
 }
 
-std::vector<std::string> TableTools::collect_finished(Millis now) {
-    std::vector<std::string> names;
+std::vector<DueAlarm> TableTools::collect_finished(Millis now) {
+    std::vector<DueAlarm> done;
     for (auto& timer : timers_) {
         if (timer.finished(now) && !timer.alerted) {
+            DueAlarm alarm;
+            alarm.name = timer.name;
+            alarm.sound = sound_for(timer);
             timer.pause(now);  // stop at 0:00
             timer.alerted = true;
-            names.push_back(timer.name);
+            done.push_back(std::move(alarm));
         }
     }
-    return names;
+    return done;
 }
 
 std::size_t TableTools::running_count() const {
     return static_cast<std::size_t>(
         std::count_if(timers_.begin(), timers_.end(), [](const Timer& t) { return t.running(); }));
+}
+
+std::string TableTools::sound_for(const Timer& timer) const {
+    if (!timer.sound.empty() && find_alarm_sound(timer.sound)) {
+        return timer.sound;
+    }
+    return find_alarm_sound(default_sound) ? default_sound : std::string(kDefaultAlarmSound);
+}
+
+std::vector<DueAlarm> TableTools::due_alarms(Millis now) const {
+    std::vector<DueAlarm> due;
+    for (const auto& timer : timers_) {
+        if (timer.running() && timer.finished(now) && !timer.alerted) {
+            DueAlarm alarm;
+            alarm.key = timer.name + "|" + std::to_string(timer.started_at) + "|" + std::to_string(timer.banked) +
+                        "|" + std::to_string(timer.duration);
+            alarm.name = timer.name;
+            alarm.sound = sound_for(timer);
+            due.push_back(std::move(alarm));
+        }
+    }
+    return due;
+}
+
+std::optional<Millis> TableTools::next_alarm_at() const {
+    std::optional<Millis> next;
+    for (const auto& timer : timers_) {
+        if (timer.running() && timer.is_countdown() && !timer.alerted) {
+            const Millis at = timer.started_at + (timer.duration - timer.banked);
+            if (!next || at < *next) {
+                next = at;
+            }
+        }
+    }
+    return next;
 }
 
 services::Json TableTools::to_json() const {
@@ -659,6 +729,7 @@ services::Json TableTools::to_json() const {
             {"banked", t.banked},
             {"started_at", t.started_at},
             {"alerted", t.alerted},
+            {"sound", t.sound},
         });
     }
     services::Json counters = services::Json::array();
@@ -679,6 +750,7 @@ services::Json TableTools::to_json() const {
         {"counter_selected", counter_selected},
         {"combatant_selected", combatant_selected},
         {"muted", muted},
+        {"default_sound", default_sound},
         {"timers", timers},
         {"counters", counters},
         {"tracker", tracker_.to_json()},
@@ -703,6 +775,9 @@ TableTools TableTools::from_json(const services::Json& json) {
     TableTools tools;
     tools.tab = std::clamp(number_field<int>(json, "tab", 0), 0, 2);
     tools.muted = bool_field(json, "muted", false);
+    if (const auto sound = string_field(json, "default_sound"); find_alarm_sound(sound)) {
+        tools.default_sound = sound;
+    }
 
     if (const auto it = json.find("timers"); it != json.end() && it->is_array()) {
         for (const auto& item : *it) {
@@ -716,6 +791,9 @@ TableTools TableTools::from_json(const services::Json& json) {
             t.banked = std::clamp<Millis>(number_field<Millis>(item, "banked", 0), 0, kMaxDuration);
             t.started_at = std::max<Millis>(0, number_field<Millis>(item, "started_at", 0));
             t.alerted = bool_field(item, "alerted", false);
+            if (const auto sound = string_field(item, "sound"); find_alarm_sound(sound)) {
+                t.sound = sound;
+            }
             if (t.name.empty() || (t.is_countdown() && t.duration <= 0)) {
                 continue;
             }

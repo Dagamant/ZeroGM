@@ -1,0 +1,8 @@
+#!/bin/sh
+set -e
+if [ "$1" = "configure" ] && [ -d /run/systemd/system ]; then
+    systemctl daemon-reload || true
+    systemctl enable zerogm-alarmd.service || true
+    systemctl restart zerogm-alarmd.service || true
+fi
+exit 0

@@ -23,6 +23,7 @@
 #include <array>
 #include <functional>
 #include <memory>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -55,6 +56,7 @@ private:
         std::string title;
         std::string subtitle;
         std::function<void()> action;
+        std::function<void()> on_select;  // e.g. preview a sound
     };
 
     void build_content(lv_obj_t* content) override;
@@ -81,6 +83,9 @@ private:
     void open_new_menu();
     void open_edit_menu();
     void open_help();
+    // For one timer, or the default sound when timer_index is empty.
+    void open_sound_picker(std::optional<std::size_t> timer_index);
+    void preview_sound(const std::string& id);
     void prompt(const std::string& title, const std::string& text, const std::string& placeholder,
                 uint32_t max_length, std::function<void(const std::string&)> done);
     void defer(std::function<void()> action);

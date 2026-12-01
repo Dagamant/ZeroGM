@@ -60,6 +60,7 @@ struct Timer {
     Millis banked{0};       // time counted before the current run
     Millis started_at{0};   // wall clock when started, 0 while stopped
     bool alerted{false};    // the end of the countdown was announced
+    std::string sound;      // alarm sound id, empty: the default sound
 
     bool running() const { return started_at != 0; }
     bool is_countdown() const { return kind == TimerKind::Countdown; }
@@ -88,6 +89,29 @@ struct TimerTemplate {
     Millis duration;  // 0: ask for one
 };
 const std::vector<TimerTemplate>& timer_templates();
+
+// ---------------------------------------------------------------------------
+// Alarm sounds
+
+struct AlarmSound {
+    const char* id;     // saved in timers.json
+    const char* label;  // shown in the picker
+};
+// "none" is silent. Files are assets/audio/alarm-<id>.wav.
+const std::vector<AlarmSound>& alarm_sounds();
+const AlarmSound* find_alarm_sound(const std::string& id);
+constexpr const char* kDefaultAlarmSound = "beeps";
+// Asset-relative file for a sound id, e.g. "audio/alarm-bell.wav". Empty for
+// "none" and unknown ids.
+std::string alarm_sound_file(const std::string& id);
+
+// A countdown that has reached zero while running and was not announced yet.
+// The background alarm service uses this to ring when ZeroGM is closed.
+struct DueAlarm {
+    std::string key;    // stable for one run of one timer
+    std::string name;
+    std::string sound;  // resolved sound id, never empty
+};
 
 // ---------------------------------------------------------------------------
 // Counters
@@ -203,8 +227,15 @@ public:
 
     // Countdowns that have reached zero and were not announced yet. Stops
     // them at 0:00 and marks them alerted, so each one is returned once.
-    std::vector<std::string> collect_finished(Millis now);
+    std::vector<DueAlarm> collect_finished(Millis now);
     std::size_t running_count() const;
+    // Sound id for a timer: its own, or the default. Never empty.
+    std::string sound_for(const Timer& timer) const;
+    // Countdowns that reached zero while running and are not alerted yet.
+    // Does not change anything.
+    std::vector<DueAlarm> due_alarms(Millis now) const;
+    // Wall-clock time of the next countdown end, if any is running.
+    std::optional<Millis> next_alarm_at() const;
 
     // Tab and selections, so the screen opens where it was left.
     int tab{0};
@@ -212,6 +243,7 @@ public:
     std::size_t counter_selected{0};
     std::size_t combatant_selected{0};
     bool muted{false};
+    std::string default_sound{kDefaultAlarmSound};
 
     services::Json to_json() const;
     // Bad or unknown fields are skipped.

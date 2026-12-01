@@ -6,7 +6,7 @@
 
 cmake_minimum_required(VERSION 3.31)
 
-project(zerogm VERSION 0.3.0 LANGUAGES C CXX)
+project(zerogm VERSION 0.4.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -701,6 +701,26 @@ target_link_libraries(${PROJECT_NAME}
         ${PROJECT_NAME}_model
         ${PROJECT_NAME}_view
         ${PROJECT_NAME}_viewmodel
+)
+
+# ====================================================
+# zerogm-alarmd: rings countdowns while ZeroGM is closed
+# ====================================================
+add_executable(${PROJECT_NAME}-alarmd
+    src/alarmd/main.cpp
+)
+target_include_directories(${PROJECT_NAME}-alarmd SYSTEM PRIVATE "${miniaudio_SOURCE_DIR}")
+target_compile_definitions(${PROJECT_NAME}-alarmd
+    PRIVATE
+        ALARMD_INSTALLED_ASSETS="/usr/share/${APP_NAME}"
+        ALARMD_SOURCE_ASSETS="${CMAKE_CURRENT_SOURCE_DIR}/assets"
+)
+find_package(Threads REQUIRED)
+target_link_libraries(${PROJECT_NAME}-alarmd
+    PRIVATE
+        ${PROJECT_NAME}_model
+        Threads::Threads
+        ${CMAKE_DL_LIBS}
 )
 
 # ====================================================
