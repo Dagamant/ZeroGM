@@ -64,6 +64,7 @@ constexpr const char* ICON_ARROW_RIGHT        = "\uE06C";
 constexpr const char* ICON_PENCIL             = "\uE3B4";
 constexpr const char* ICON_TRASH              = "\uE4A6";
 constexpr const char* ICON_LOCK               = "\uE2FA";
+constexpr const char* ICON_GEAR               = "\uE270";
 
 namespace color {
 

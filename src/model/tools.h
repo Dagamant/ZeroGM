@@ -19,6 +19,7 @@ enum class AppPage {
     Npcs,
     Dungeons,
     Timers,
+    Settings,
     Gallery,  // widget test bench, only when ZEROGM_DEV_TOOLS is on
 };
 

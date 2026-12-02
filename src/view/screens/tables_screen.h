@@ -63,7 +63,6 @@ private:
 
     model::rolltable::Library library_;
     model::rolltable::History history_;
-    bool muted_{false};
 
     Mode mode_{Mode::Categories};
     Mode before_help_{Mode::Categories};
