@@ -572,7 +572,7 @@ Dungeon Engine::generate(const Settings& settings, Seed seed) const {
     }
     auto wander_random = stream(dungeon.seed, kPartWandering);
     for (int i = 0; i < 6; ++i) {
-        dungeon.wandering.push_back(capitalise(roll("dungeon.wandering", dungeon.picks, wander_random)));
+        dungeon.wandering.push_back(sentence(roll("dungeon.wandering", dungeon.picks, wander_random)));
     }
     return dungeon;
 }
@@ -633,8 +633,12 @@ void Engine::build_layout(Dungeon& dungeon, services::Random& random) const {
             parent = random.pick(open);
             options = free_dirs(parent);
         }
-        // Winding paths and hubs prefer to head away from the entrance (up).
-        int d = random.pick(options);
+        // The screen is wide: east and west are picked more often than north
+        // and south, so maps spread out sideways.
+        std::vector<int> weights;
+        for (const int option : options) weights.push_back(option == 1 || option == 3 ? 5 : 2);
+        int d = options[random.weighted_index(weights)];
+        // Winding paths and hubs sometimes head away from the entrance (up).
         if (layout.grow != "random" && std::find(options.begin(), options.end(), 0) != options.end() &&
             random.chance(0.35)) {
             d = 0;
