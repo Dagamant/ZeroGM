@@ -7,7 +7,8 @@
  * timers.json here, plus a pid file while it is open.
  *
  * Folder: $ZEROGM_ALARM_SPOOL, else /var/lib/zerogm/alarms (made by the
- * package, world-writable with the sticky bit, like /tmp). Each data folder
+ * package's tmpfiles.d entry,
+ * world-writable with the sticky bit, like /tmp). Each data folder
  * gets its own name, so several users or data folders do not clash:
  *   <stem>.json   copy of timers.json
  *   <stem>.pid    ZeroGM's pid while it runs

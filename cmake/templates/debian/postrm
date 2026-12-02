@@ -1,8 +1,5 @@
 #!/bin/sh
 set -e
-if [ "$1" = "purge" ]; then
-    rm -rf /var/lib/zerogm
-fi
 if [ -d /run/systemd/system ]; then
     systemctl daemon-reload || true
 fi

@@ -38,6 +38,11 @@ install(TARGETS ${PROJECT_NAME} ${PROJECT_NAME}-alarmd
 install(FILES "${CMAKE_CURRENT_LIST_DIR}/templates/zerogm-alarmd.service"
     DESTINATION "lib/systemd/system"
 )
+# Creates /var/lib/zerogm/alarms at install and on every boot.
+install(FILES "${CMAKE_CURRENT_LIST_DIR}/templates/zerogm-tmpfiles.conf"
+    DESTINATION "lib/tmpfiles.d"
+    RENAME "zerogm.conf"
+)
 
 install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/config/zerogm.conf"
     DESTINATION "/etc"

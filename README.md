@@ -159,8 +159,8 @@ app's screen; if the other app holds the speaker exclusively, the sound may not 
 and the device has to be on (not powered off). Check it with
 `systemctl status zerogm-alarmd`. The service does not run as root: it runs as a
 throwaway system user in the `audio` group and never reads your home folder. ZeroGM
-copies its timers to `/var/lib/zerogm/alarms/` for it (one file per data folder,
-removed when the package is purged).
+copies its timers to `/var/lib/zerogm/alarms/` for it (one file per data folder;
+the folder comes from `/usr/lib/tmpfiles.d/zerogm.conf`).
 
 **Counters.** Hit points, torches, ammo, rations, gold, uses per day or anything else,
 each with a step, an optional lowest and highest value, and a start value to reset to.
