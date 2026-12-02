@@ -1,0 +1,19 @@
+{
+  "id": "npc.carries.any",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Pocket contents",
+  "category": "NPCs",
+  "description": "What they carry",
+  "entries": [
+    "{@npc.carries.commoner}",
+    "{@npc.carries.trade}",
+    "{@npc.carries.arms}",
+    "{@npc.carries.faith}",
+    "{@npc.carries.learning}",
+    "{@npc.carries.gentry}",
+    "{@npc.carries.underworld}",
+    "{@npc.carries.road}",
+    "{@npc.carries.performer}"
+  ]
+}

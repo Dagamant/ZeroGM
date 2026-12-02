@@ -1,0 +1,19 @@
+{
+  "id": "names.scale.given.any",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Scale given names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{@names.scale.given.feminine}",
+      "weight": 6
+    },
+    {
+      "text": "{@names.scale.given.masculine}",
+      "weight": 6
+    },
+    "{@names.scale.given.neutral}"
+  ]
+}

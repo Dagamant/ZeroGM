@@ -1,0 +1,19 @@
+{
+  "id": "names.sylvan.given.any",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Sylvan given names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{@names.sylvan.given.feminine}",
+      "weight": 6
+    },
+    {
+      "text": "{@names.sylvan.given.masculine}",
+      "weight": 6
+    },
+    "{@names.sylvan.given.neutral}"
+  ]
+}

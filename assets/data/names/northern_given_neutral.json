@@ -1,0 +1,15 @@
+{
+  "id": "names.northern.given.neutral",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Northern neutral given names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{Ask|Brand|Eld|Frost|Hrafn|Kel|Rune|Storm|Tind|Vind|Saga|Lyng|Fjell|Skald|Elk|Fenna}",
+      "weight": 4
+    },
+    "{As|Kel|Sig|Tor|Ulf|Vig}{ny|ki|ra|e}"
+  ]
+}

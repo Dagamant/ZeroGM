@@ -1,0 +1,18 @@
+{
+  "id": "names.sylvan.given.neutral",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Sylvan neutral given names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{Aes|Ilan|Lirn|Nyx|Rell|Sylv|Thae|Vey|Elian|Lirien|Sael|Ithe|Evren|Aeli}",
+      "weight": 4
+    },
+    {
+      "text": "{Ae|Ila|Syl|Tha|Vae}{rin|s|l|ven}",
+      "weight": 2
+    }
+  ]
+}

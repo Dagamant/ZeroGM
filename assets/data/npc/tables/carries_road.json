@@ -1,0 +1,26 @@
+{
+  "id": "npc.carries.road",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Carries: road",
+  "category": "NPCs",
+  "hidden": true,
+  "entries": [
+    "a battered map with handwritten warnings",
+    "a waterskin and a hard biscuit",
+    "a fire kit",
+    "snares and a coil of wire",
+    "a walking staff carved with every town visited",
+    "a compass that points a little east of north",
+    "a pouch of seeds from far away",
+    "a fishing line and hooks",
+    "a wolf tooth on a cord",
+    "a letter to deliver, three months late",
+    "a bedroll that smells of smoke",
+    "a bag of trinkets for trading",
+    {
+      "roll_again": 2,
+      "weight": 4
+    }
+  ]
+}

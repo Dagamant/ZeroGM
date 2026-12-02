@@ -1,0 +1,16 @@
+{
+  "id": "names.wild.given.feminine",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Wild feminine given names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{Swift|Quiet|Grey|Red|Long|Rain|Thorn|Moon|Ember|Storm|Dust|Frost|Brindle|Soft}-{Tail|Paw|Ear|Mane|Hide|Horn|Whisker|Claw|Eye|Song|Step|Fang}",
+      "weight": 4
+    },
+    "She-Who-{Listens|Runs-Ahead|Waits|Hunts-at-Dusk|Sings-to-Wolves|Finds-Water|Remembers}",
+    "{Rain|Ash|Dawn|Snow|Wind}-in-{Grass|Reeds|Pines|Stone|Fur}"
+  ]
+}

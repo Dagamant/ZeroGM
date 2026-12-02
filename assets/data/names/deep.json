@@ -1,0 +1,16 @@
+{
+  "id": "names.deep",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Deep names",
+  "category": "Names",
+  "description": "Dwarvish-sounding names, e.g. Dagna Coalbrow, Barek Anvilhold",
+  "entries": [
+    {
+      "text": "{@names.deep.given.$gender} {@names.deep.family}",
+      "weight": 6
+    },
+    "{@names.deep.given.$gender}",
+    "{@names.deep.given.$gender}, {daughter|son|child} of {@names.deep.given.any}"
+  ]
+}

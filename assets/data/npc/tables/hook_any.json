@@ -1,0 +1,14 @@
+{
+  "id": "npc.hook.any",
+  "type": "roll_table",
+  "version": 1,
+  "name": "NPC hooks",
+  "category": "NPCs",
+  "description": "Why the party gets involved",
+  "entries": [
+    "{@npc.hook.everyday}",
+    "{@npc.hook.grim}",
+    "{@npc.hook.light}",
+    "{@npc.hook.strange}"
+  ]
+}

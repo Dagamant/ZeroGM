@@ -1,0 +1,18 @@
+{
+  "id": "names.wild",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Wild names",
+  "category": "Names",
+  "description": "Beastfolk names that describe, e.g. Rain-in-Grass, Swift-Tail of the Red Hills herd",
+  "entries": [
+    {
+      "text": "{@names.wild.given.$gender} {@names.wild.family}",
+      "weight": 3
+    },
+    {
+      "text": "{@names.wild.given.$gender}",
+      "weight": 3
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "npc.voice",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Voices and habits",
+  "category": "NPCs",
+  "description": "How they talk, and a mannerism",
+  "entries": [
+    {
+      "text": "{@npc.voice.speech}; {@npc.voice.habit}",
+      "weight": 4
+    },
+    "{@npc.voice.speech}"
+  ]
+}

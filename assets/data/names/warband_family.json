@@ -1,0 +1,15 @@
+{
+  "id": "names.warband.family",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Warband family names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{Skull|Blood|Iron|Ash|Bone|Storm|Black|Red|Broken|Gore|Ember|Grim|Stone|War}{tusk|fang|maw|hide|axe|eye|hand|spear|crag|howl|jaw|back}",
+      "weight": 3
+    },
+    "of the {Burnt Hill|Red Jaw|Seven Spears|Howling Gorge|Black Banner|Shattered Shield|Tusk River} {tribe|clan|warband}"
+  ]
+}

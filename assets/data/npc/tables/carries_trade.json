@@ -1,0 +1,26 @@
+{
+  "id": "npc.carries.trade",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Carries: trade",
+  "category": "NPCs",
+  "hidden": true,
+  "entries": [
+    "a ledger with two sets of numbers",
+    "a purse of {2d6} silver",
+    "scales and weights, one slightly heavy",
+    "a sample case of their wares",
+    "a guild token",
+    "a bundle of unpaid bills",
+    "a set of fine tools",
+    "a key to the strongbox",
+    "a merchant's seal ring",
+    "a list of customers who owe money",
+    "a letter of credit from a distant bank",
+    "an apron with many pockets",
+    {
+      "roll_again": 2,
+      "weight": 4
+    }
+  ]
+}

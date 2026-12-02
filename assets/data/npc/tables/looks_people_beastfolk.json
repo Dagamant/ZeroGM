@@ -1,0 +1,20 @@
+{
+  "id": "npc.looks.people.beastfolk",
+  "type": "roll_table",
+  "version": 1,
+  "name": "People: beastfolk",
+  "category": "NPCs",
+  "hidden": true,
+  "entries": [
+    "The head of a {fox|hare|badger|stag|boar|owl|wolf|ram}",
+    "Fur the colour of autumn leaves",
+    "Antlers hung with charms",
+    "A tail that gives away every mood",
+    "A muzzle grey with age",
+    "Bright, round animal eyes",
+    "Feathers instead of hair",
+    "Striped fur and long whiskers",
+    "Hooves that clatter on stone",
+    "Ears that turn toward every sound"
+  ]
+}

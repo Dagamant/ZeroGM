@@ -1,0 +1,30 @@
+{
+  "id": "npc.looks.build",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Build",
+  "category": "NPCs",
+  "hidden": true,
+  "entries": [
+    "Tall and stooped",
+    "Short and broad",
+    "Lean as a rake",
+    "Heavyset and slow-moving",
+    "Wiry and restless",
+    "Round-faced and soft",
+    "Big-boned and gentle",
+    "Small and quick",
+    "Gaunt",
+    "Broad-shouldered",
+    "Willowy",
+    "Barrel-chested",
+    "Thin and nervous",
+    "Stocky",
+    "Tall and graceful",
+    "Hunched",
+    "Plump and rosy",
+    "Muscular, with scarred knuckles",
+    "Bony and long-limbed",
+    "Compact and tidy"
+  ]
+}

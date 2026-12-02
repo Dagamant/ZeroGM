@@ -1,0 +1,24 @@
+{
+  "id": "npc.hook.strange",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Hooks: strange",
+  "category": "NPCs",
+  "hidden": true,
+  "entries": [
+    "asks the party to deliver a box that hums",
+    "needs someone to spend a night in a house that is never the same twice",
+    "wants a stolen dream returned",
+    "begs the party to find a door that only appears at dusk",
+    "offers a coin that pays its owner a single true answer",
+    "needs a witness for a wedding between a person and a tree",
+    "wants the party to follow a light that leads out of the marsh",
+    "asks them to free a voice trapped in a bell",
+    "has a map to a place that moves",
+    "needs a mirror carried to a lake and thrown in, at moonrise",
+    "wants to trade memories for help",
+    "asks the party to find out why nobody in town casts a shadow",
+    "needs company on the road to a village nobody remembers",
+    "offers a seed that will grow into anything they name"
+  ]
+}

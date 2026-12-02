@@ -1,0 +1,11 @@
+{
+  "id": "names.burrow.family",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Burrow family names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    "{Under|Bramble|Butter|Honey|Green|Tea|Apple|Barley|Good|Long|Hearth|Mug|Puddle|Copper|Plum|Fair}{hill|bottom|bank|foot|wort|bough|kettle|burrow|bury|leaf|pot|bottle|field|brook}"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "npc.looks.people.halfling",
+  "type": "roll_table",
+  "version": 1,
+  "name": "People: halfling",
+  "category": "NPCs",
+  "hidden": true,
+  "entries": [
+    "Curly hair and bare, hairy feet",
+    "Round cheeks and a ready smile",
+    "Always seems to be eating something",
+    "Quick, light fingers",
+    "Shoes, which is unusual for their folk",
+    "Dimpled hands",
+    "A waistcoat with a dozen buttons",
+    "Twinkling, mischievous eyes",
+    "Smells of pipe smoke and baking",
+    "Hair tied with a ribbon from a fair"
+  ]
+}

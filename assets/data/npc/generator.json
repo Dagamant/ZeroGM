@@ -1,0 +1,163 @@
+{
+  "id": "npc.generator",
+  "type": "generator",
+  "version": 1,
+  "name": "NPC",
+  "options": [
+    {
+      "key": "people",
+      "label": "People",
+      "list": "npc.options.people",
+      "tag": true
+    },
+    {
+      "key": "gender",
+      "label": "Gender",
+      "list": "npc.options.gender"
+    },
+    {
+      "key": "age",
+      "label": "Age",
+      "list": "npc.options.age"
+    },
+    {
+      "key": "role",
+      "label": "Role",
+      "list": "npc.options.role",
+      "tag": true
+    },
+    {
+      "key": "disposition",
+      "label": "Disposition",
+      "list": "npc.options.disposition"
+    },
+    {
+      "key": "style",
+      "label": "Names",
+      "list": "npc.options.style"
+    },
+    {
+      "key": "tone",
+      "label": "Tone",
+      "list": "npc.options.tone",
+      "any": false,
+      "default": "mixed"
+    },
+    {
+      "key": "detail",
+      "label": "Detail",
+      "list": "npc.options.detail",
+      "any": false,
+      "default": "standard"
+    }
+  ],
+  "fields": [
+    {
+      "key": "name",
+      "label": "Name",
+      "table": "names.$style",
+      "option": "style",
+      "hub": "name"
+    },
+    {
+      "key": "role",
+      "label": "Role",
+      "table": "npc.role.$role",
+      "option": "role",
+      "hub": "role"
+    },
+    {
+      "key": "attitude",
+      "label": "Attitude",
+      "table": "npc.attitude.$disposition",
+      "option": "disposition",
+      "hub": "attitude"
+    },
+    {
+      "key": "looks",
+      "label": "Looks",
+      "table": "npc.looks",
+      "hub": "looks"
+    },
+    {
+      "key": "trait",
+      "label": "Personality",
+      "table": "npc.trait"
+    },
+    {
+      "key": "wants",
+      "label": "Wants",
+      "table": "npc.wants.$tone",
+      "hub": "wants"
+    },
+    {
+      "key": "voice",
+      "label": "Voice",
+      "table": "npc.voice",
+      "hub": "voice",
+      "when": {
+        "detail": [
+          "standard",
+          "full"
+        ]
+      }
+    },
+    {
+      "key": "secret",
+      "label": "Secret",
+      "table": "npc.secret.$tone",
+      "hub": "secret",
+      "when": {
+        "detail": [
+          "standard",
+          "full"
+        ]
+      }
+    },
+    {
+      "key": "hook",
+      "label": "Hook",
+      "table": "npc.hook.$tone",
+      "when": {
+        "detail": [
+          "full"
+        ]
+      }
+    },
+    {
+      "key": "carries",
+      "label": "Carries",
+      "table": "npc.carries.$role",
+      "when": {
+        "detail": [
+          "full"
+        ]
+      }
+    },
+    {
+      "key": "ties",
+      "label": "Ties",
+      "table": "npc.tie",
+      "when": {
+        "detail": [
+          "full"
+        ]
+      }
+    },
+    {
+      "key": "people",
+      "label": "People",
+      "option": "people"
+    },
+    {
+      "key": "gender",
+      "label": "Gender",
+      "option": "gender"
+    },
+    {
+      "key": "age",
+      "label": "Age",
+      "option": "age"
+    }
+  ]
+}

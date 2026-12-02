@@ -1,0 +1,18 @@
+{
+  "id": "names.sunward.given.masculine",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Sunward masculine given names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{Am|Bah|Dar|Ez|Far|Has|Jab|Kas|Mal|Nab|Om|Rah|Sal|Tar|Yus|Zah|Kem|Ib}{ir|an|ad|iq|ul|em|ar|im|esh}",
+      "weight": 3
+    },
+    {
+      "text": "{Adim|Baraz|Davi|Efran|Haddo|Irem|Kaveh|Malek|Nadir|Orun|Rashan|Sefer|Taril|Yazen|Zamir|Qadan}",
+      "weight": 4
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "names.warband.given.any",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Warband given names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{@names.warband.given.feminine}",
+      "weight": 6
+    },
+    {
+      "text": "{@names.warband.given.masculine}",
+      "weight": 6
+    },
+    "{@names.warband.given.neutral}"
+  ]
+}

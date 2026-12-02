@@ -1,0 +1,18 @@
+{
+  "id": "names.sylvan.given.masculine",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Sylvan masculine given names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{Ael|Cal|Ere|Fae|Gal|Ith|Lae|Mel|Nai|Rha|Sil|Thal|Val|Ves|Yl|Aer}{andir|orin|as|ion|ar|eth|ian|on|ael}",
+      "weight": 4
+    },
+    {
+      "text": "{Aeron|Caelum|Elidor|Faelan|Ilvan|Maelis|Nerith|Rhovan|Soren|Taelor|Varis|Yven|Thandril|Corvael}",
+      "weight": 3
+    }
+  ]
+}

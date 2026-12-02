@@ -1,0 +1,24 @@
+{
+  "id": "npc.hook.grim",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Hooks: grim",
+  "category": "NPCs",
+  "hidden": true,
+  "entries": [
+    "begs for protection from someone who wants them dead",
+    "offers a fortune to find who killed their family",
+    "wants the party to steal back evidence from a magistrate",
+    "asks them to deliver a body, no questions",
+    "will pay to have a debt collector disappear",
+    "needs a cure from a ruin full of the dead",
+    "has information about the party's enemies, for a price",
+    "wants an escort past a bandit-held road",
+    "is being blackmailed and wants it to stop",
+    "offers a map to a battlefield full of unburied gear",
+    "asks the party to free prisoners from a lord's cells",
+    "knows where a murderer is hiding",
+    "needs help to break a cult's hold on their village",
+    "wants the party to burn something down"
+  ]
+}

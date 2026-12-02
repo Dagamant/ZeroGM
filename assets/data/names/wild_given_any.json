@@ -1,0 +1,19 @@
+{
+  "id": "names.wild.given.any",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Wild given names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{@names.wild.given.feminine}",
+      "weight": 6
+    },
+    {
+      "text": "{@names.wild.given.masculine}",
+      "weight": 6
+    },
+    "{@names.wild.given.neutral}"
+  ]
+}

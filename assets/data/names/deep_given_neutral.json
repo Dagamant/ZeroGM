@@ -1,0 +1,15 @@
+{
+  "id": "names.deep.given.neutral",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Deep neutral given names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{Ash|Brann|Dagr|Embe|Flint|Garn|Kell|Ore|Rook|Tarn|Slate|Cinder|Haft|Brass}",
+      "weight": 4
+    },
+    "{Dag|Kel|Mor|Tor|Ul}{ni|e|ri}"
+  ]
+}

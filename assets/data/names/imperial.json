@@ -1,0 +1,16 @@
+{
+  "id": "names.imperial",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Imperial names",
+  "category": "Names",
+  "description": "Old-empire names, e.g. Aurelia Corentius, Quintus Velonius",
+  "entries": [
+    {
+      "text": "{@names.imperial.given.$gender} {@names.imperial.family}",
+      "weight": 6
+    },
+    "{@names.imperial.given.$gender}",
+    "{@names.imperial.given.$gender} {@names.imperial.family} {the Younger|the Elder|Secundus|Tertius|Minor}"
+  ]
+}

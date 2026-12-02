@@ -23,6 +23,12 @@
  *   {1d6}                inline dice, replaced by the total
  *   {a lantern|a torch}  one of the choices
  *   {@tables.weather}    a roll on another table
+ *
+ * A table id in {@...} can hold variables such as $people. Generators (the
+ * M5 NPC generator) fill them in: {@npc.looks.$people} rolls on
+ * npc.looks.dwarf for a dwarf. When that table does not exist, or no value is
+ * given, the variable becomes "any" (npc.looks.any), so every id with a
+ * variable needs an ".any" table to fall back on.
  */
 
 #pragma once
@@ -35,6 +41,7 @@
 #include <cstdint>
 #include <deque>
 #include <functional>
+#include <map>
 #include <optional>
 #include <string>
 #include <vector>
@@ -101,6 +108,21 @@ struct Result {
 
 using Lookup = std::function<const Table*(const std::string& id)>;
 
+// Values for $variables in table ids, e.g. {"people": "dwarf"}.
+using Vars = std::map<std::string, std::string>;
+
+// True when the id holds a $variable.
+bool has_vars(const std::string& id);
+// Names of the $variables in an id, in order.
+std::vector<std::string> var_names(const std::string& id);
+// Fills in $variables. Variables without a value become "any".
+std::string substitute(const std::string& id, const Vars& vars);
+// Every $variable replaced by "any": the fallback table.
+std::string any_id(const std::string& id);
+// A lookup that fills in variables, trying the exact table first, then the
+// ".any" fallback.
+Lookup with_vars(Lookup base, Vars vars);
+
 // Rolls once on a table, expanding inline dice, choices and nested tables.
 Result roll(const Table& table, services::Random& random, const Lookup& lookup);
 
@@ -124,6 +146,9 @@ public:
 
     std::optional<Result> roll(const std::string& id, services::Random& random) const;
     Lookup lookup() const;
+    Lookup lookup(const Vars& vars) const;
+    // Every table, sorted by id (hidden ones too).
+    const std::vector<Table>& all() const { return tables_; }
 
     // Problems found while linking tables, e.g. a reference to a missing table.
     const std::vector<services::ContentIssue>& issues() const { return issues_; }

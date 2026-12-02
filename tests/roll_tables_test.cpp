@@ -4,11 +4,13 @@
 
 #include "content.h"
 #include "random.h"
+#include "npc.h"
 #include "roll_tables.h"
 #include "temp_dir.h"
 
 #include <doctest/doctest.h>
 
+#include <algorithm>
 #include <fstream>
 #include <map>
 #include <set>
@@ -27,6 +29,7 @@ ContentLibrary table_library() {
     ContentLibrary library;
     services::register_core_schemas(library);
     model::rolltable::register_schema(library);
+    model::npc::register_schema(library);
     return library;
 }
 
@@ -249,7 +252,7 @@ TEST_CASE("built-in tables link up and roll cleanly") {
         FAIL_CHECK(issue.to_string());
     }
     CHECK(library.categories() ==
-          std::vector<std::string>{"Encounters", "Events", "Travel", "Towns", "Rumours", "Loot"});
+          std::vector<std::string>{"Encounters", "Events", "Travel", "Towns", "Rumours", "Loot", "NPCs", "Names"});
     CHECK(library.in_category("Encounters").size() == 10);
 
     services::Random random(99);
@@ -257,7 +260,11 @@ TEST_CASE("built-in tables link up and roll cleanly") {
     for (const auto& category : library.categories()) {
         for (const auto* table : library.in_category(category)) {
             ++tables;
-            CHECK(table->entries.size() >= 5);
+            // Small tables are fine when they build results from other tables.
+            const bool composed = std::any_of(table->entries.begin(), table->entries.end(), [](const auto& entry) {
+                return !model::rolltable::references(entry.text).empty();
+            });
+            CHECK((table->entries.size() >= 5 || composed));
             for (int i = 0; i < 200; ++i) {
                 const auto result = library.roll(table->id, random);
                 REQUIRE(result.has_value());

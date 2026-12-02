@@ -1,0 +1,16 @@
+{
+  "id": "npc.looks.age.adult",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Age: adult",
+  "category": "NPCs",
+  "hidden": true,
+  "entries": [
+    "in the prime of life",
+    "weathered by work",
+    "steady-eyed",
+    "with the first lines around the eyes",
+    "sure of themselves",
+    "with strong, working hands"
+  ]
+}

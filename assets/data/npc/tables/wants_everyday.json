@@ -1,0 +1,30 @@
+{
+  "id": "npc.wants.everyday",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Motives: everyday",
+  "category": "NPCs",
+  "hidden": true,
+  "entries": [
+    "to pay off a debt before winter",
+    "to buy back the family farm",
+    "to see their child married well",
+    "to open a shop of their own",
+    "a quiet life, finally",
+    "to be taken seriously by their guild",
+    "to find a cure for a sick parent",
+    "to win a local contest, just once",
+    "to get out of this town",
+    "to make the {@tables.helper.trade} next door look foolish",
+    "respect from the people who laughed at them",
+    "to find a lost brother or sister",
+    "to learn to read",
+    "a good harvest",
+    "to retire somewhere warm",
+    "to be forgiven by an old friend",
+    "to keep the business going one more year",
+    "to marry for love",
+    "to prove they did not steal the money",
+    "to see the sea before they die"
+  ]
+}

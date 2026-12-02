@@ -1,0 +1,26 @@
+{
+  "id": "npc.tie",
+  "type": "roll_table",
+  "version": 1,
+  "name": "NPC ties",
+  "category": "NPCs",
+  "description": "Who they are bound to",
+  "entries": [
+    "Owes money to {@npc.tie.who}",
+    "Secretly loves {@npc.tie.who}",
+    "Was betrayed by {@npc.tie.who}",
+    "Works for {@npc.tie.who}",
+    "Protects {@npc.tie.who}",
+    "Is hunted by {@npc.tie.who}",
+    "Grew up with {@npc.tie.who}",
+    "Is related to {@npc.tie.who}, and keeps it quiet",
+    "Has a long feud with {@npc.tie.who}",
+    "Spies on {@npc.tie.who}",
+    "Saved the life of {@npc.tie.who}",
+    "Is blackmailing {@npc.tie.who}",
+    "Is being blackmailed by {@npc.tie.who}",
+    "Trains {@npc.tie.who}",
+    "Shares a dangerous secret with {@npc.tie.who}",
+    "Is engaged to {@npc.tie.who}"
+  ]
+}

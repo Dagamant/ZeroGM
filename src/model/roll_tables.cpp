@@ -21,7 +21,7 @@ using services::Validator;
 // Categories in the order the tables screen shows them.
 const std::vector<std::string>& category_order() {
     static const std::vector<std::string> order = {
-        "Encounters", "Events", "Travel", "Towns", "Rumours", "Loot",
+        "Encounters", "Events", "Travel", "Towns", "Rumours", "Loot", "NPCs", "Names",
     };
     return order;
 }
@@ -232,6 +232,74 @@ std::vector<std::string> references(const std::string& text) {
         }
     }
     return ids;
+}
+
+bool has_vars(const std::string& id) {
+    return id.find('$') != std::string::npos;
+}
+
+namespace {
+
+bool is_var_char(char ch) {
+    return std::isalnum(static_cast<unsigned char>(ch)) || ch == '_' || ch == '-';
+}
+
+// Calls on_var for each $name and on_text for the text between them.
+template <typename OnText, typename OnVar>
+void scan_vars(const std::string& id, OnText on_text, OnVar on_var) {
+    std::size_t at = 0;
+    while (at < id.size()) {
+        const auto dollar = id.find('$', at);
+        if (dollar == std::string::npos) {
+            on_text(id.substr(at));
+            return;
+        }
+        on_text(id.substr(at, dollar - at));
+        std::size_t end = dollar + 1;
+        while (end < id.size() && is_var_char(id[end])) {
+            ++end;
+        }
+        on_var(id.substr(dollar + 1, end - dollar - 1));
+        at = end;
+    }
+}
+
+} // namespace
+
+std::vector<std::string> var_names(const std::string& id) {
+    std::vector<std::string> names;
+    scan_vars(id, [](const std::string&) {}, [&](const std::string& name) {
+        if (!name.empty()) names.push_back(name);
+    });
+    return names;
+}
+
+std::string substitute(const std::string& id, const Vars& vars) {
+    std::string out;
+    scan_vars(id, [&](const std::string& text) { out += text; }, [&](const std::string& name) {
+        const auto it = vars.find(name);
+        out += it != vars.end() && !it->second.empty() ? it->second : std::string("any");
+    });
+    return out;
+}
+
+std::string any_id(const std::string& id) {
+    return substitute(id, {});
+}
+
+Lookup with_vars(Lookup base, Vars vars) {
+    return [base = std::move(base), vars = std::move(vars)](const std::string& id) -> const Table* {
+        if (!base) {
+            return nullptr;
+        }
+        if (!has_vars(id)) {
+            return base(id);
+        }
+        if (const auto* table = base(substitute(id, vars))) {
+            return table;
+        }
+        return base(any_id(id));
+    };
 }
 
 void register_schema(services::ContentLibrary& library) {
@@ -643,7 +711,13 @@ void Library::load(const services::ContentLibrary& content) {
         const auto label = file->path.filename().string();
         for (std::size_t i = 0; i < table->entries.size(); ++i) {
             for (const auto& id : references(table->entries[i].text)) {
-                if (!find(id)) {
+                if (has_vars(id)) {
+                    if (!find(any_id(id))) {
+                        issues_.push_back({label, "entries[" + std::to_string(i) + "]",
+                                           "rolls on {@" + id + "}, but there is no " + any_id(id) +
+                                               " table to fall back on"});
+                    }
+                } else if (!find(id)) {
                     issues_.push_back({label, "entries[" + std::to_string(i) + "]",
                                        "rolls on {@" + id + "}, but no table has that id"});
                 }
@@ -687,7 +761,12 @@ std::vector<const Table*> Library::in_category(const std::string& category) cons
 }
 
 Lookup Library::lookup() const {
-    return [this](const std::string& id) { return find(id); };
+    // Variables nobody filled in fall back to the ".any" tables.
+    return with_vars([this](const std::string& id) { return find(id); }, {});
+}
+
+Lookup Library::lookup(const Vars& vars) const {
+    return with_vars([this](const std::string& id) { return find(id); }, vars);
 }
 
 std::optional<Result> Library::roll(const std::string& id, services::Random& random) const {

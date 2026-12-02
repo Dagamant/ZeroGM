@@ -1,0 +1,34 @@
+{
+  "id": "names.any",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Any names",
+  "category": "Names",
+  "description": "A name in any of the styles",
+  "entries": [
+    {
+      "text": "{@names.hearth}",
+      "weight": 3
+    },
+    {
+      "text": "{@names.northern}",
+      "weight": 2
+    },
+    {
+      "text": "{@names.imperial}",
+      "weight": 2
+    },
+    {
+      "text": "{@names.sunward}",
+      "weight": 2
+    },
+    "{@names.sylvan}",
+    "{@names.deep}",
+    "{@names.burrow}",
+    "{@names.tinker}",
+    "{@names.warband}",
+    "{@names.warren}",
+    "{@names.wild}",
+    "{@names.scale}"
+  ]
+}

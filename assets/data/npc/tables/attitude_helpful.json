@@ -1,0 +1,20 @@
+{
+  "id": "npc.attitude.helpful",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Attitude: helpful",
+  "category": "NPCs",
+  "hidden": true,
+  "entries": [
+    "Helpful: offers directions, a meal and a warning",
+    "Helpful: knows someone who can help, and fetches them",
+    "Helpful: insists on lending something useful",
+    "Helpful: shares what they know, freely",
+    "Helpful: will vouch for the party",
+    "Helpful: puts their own work aside to help",
+    "Helpful: eager, sometimes too eager",
+    "Helpful: practical and quick to fix things",
+    "Helpful: offers a place to sleep",
+    "Helpful: expects nothing back, but remembers kindness"
+  ]
+}

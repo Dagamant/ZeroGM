@@ -15,6 +15,7 @@
 #include "screenshot_service.h"
 #include "screen_manager.h"
 #include "services.h"
+#include "npc.h"
 #include "roll_tables.h"
 #include "sound_player.h"
 #include "base_viewmodel.h"
@@ -251,6 +252,7 @@ private:
 void load_content(services::ContentLibrary& content, const AssetManager& assets, const services::DataStore& store) {
     services::register_core_schemas(content);
     model::rolltable::register_schema(content);
+    model::npc::register_schema(content);
     if (const auto builtin = assets.resolve("data"); !builtin.empty()) {
         content.add_source(builtin);
     }

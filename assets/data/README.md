@@ -34,6 +34,14 @@ A list of choices for a setting such as a dungeon theme.
 | `label` | yes | Name shown next to the picker. |
 | `options` | yes | Non-empty list. Each entry is a string, or an object with `name` and an optional `description`. |
 
+Generators (see `generator` below) read three more keys on an option object:
+
+| Field | Meaning |
+| --- | --- |
+| `id` | Short id used in table ids, e.g. `dwarf`. Default: the name in lower case, spaces as `_`. |
+| `weight` | How often "Any" picks it, default 1. |
+| `sets` | Hints for other options left on "Any": `{"style": ["deep"]}` makes a dwarf get Deep names. A string or a list of choice ids. |
+
 ### `roll_table`
 
 A table to roll on. Built-in tables live in `tables/`.
@@ -65,6 +73,12 @@ Inside `text`:
   after 6 levels so a table that rolls on itself cannot hang.
 
 Braces cannot be nested inside each other.
+
+**Variables.** A table id in `{@...}` can hold `$name` parts that a generator fills
+in with its picks: `{@npc.looks.people.$people}` rolls on `npc.looks.people.dwarf`
+for a dwarf. When there is no table for the pick (or no generator, e.g. on the roll
+tables screen), the variable becomes `any`: `npc.looks.people.any`. So every id with a
+variable needs its `.any` table, and the app reports it when one is missing.
 
 ```json
 {
@@ -107,4 +121,55 @@ Hidden helper tables you can roll on from your own tables: `tables.helper.trade`
 `tables.loot.trinkets` or `tables.travel.weather`; their ids are in the files under
 `tables/`.
 
-More types (name lists, generator options) arrive with later milestones.
+### `generator`
+
+A generator such as the NPC generator (`npc.generator`, in `npc/generator.json`).
+It names options the user can set and fields it rolls.
+
+| Field | Required | Meaning |
+| --- | --- | --- |
+| `name` | yes | Name of what it makes, e.g. `NPC`. |
+| `options` | yes | List of options, in the order they are picked. |
+| `fields` | yes | Non-empty list of fields, in the order they are shown. |
+
+Each option:
+
+| Field | Meaning |
+| --- | --- |
+| `key` | Required. Its variable name in table ids, e.g. `people` for `$people`. |
+| `label` | Required. Shown name. |
+| `list` | Required. Id of the `option_list` with its choices. |
+| `any` | `false` when "Any" is not offered. Default `true`. |
+| `default` | With `any: false`: the choice used until the user picks one. |
+| `tag` | `true`: the pick becomes a tag when the result is saved to the campaign hub. |
+
+Each field:
+
+| Field | Meaning |
+| --- | --- |
+| `key`, `label` | Required. Id and shown name. |
+| `table` | Table to roll on; may hold variables, e.g. `npc.role.$role`. |
+| `option` | The option this field owns. Without a `table` the field shows the option's pick. Rerolling the field picks the option again (when it is on Any) and rerolls the fields that use it; locking the field keeps the pick. |
+| `hub` | NPC field in the campaign hub that gets this value (`name` for the entry's name, or `role`, `attitude`, `looks`, `voice`, `wants`, `secret`). Fields without one go in the notes. |
+| `when` | Only shown when options have certain picks, e.g. `{"detail": ["full"]}`. |
+
+### NPC content
+
+| Ids | What |
+| --- | --- |
+| `npc.options.*` | The option lists: people, gender, age, role, disposition, style, tone, detail. |
+| `names.<style>` | A naming style, listed on the roll tables screen under Names. `names.<style>.given.<gender>` and `names.<style>.family` hold the parts. |
+| `npc.role.<role>` | Occupations in a role group. |
+| `npc.attitude.<disposition>` | How they treat the party. |
+| `npc.looks`, `npc.looks.people.<people>`, `npc.looks.age.<age>` | Looks, with details by people and age. |
+| `npc.trait`, `npc.voice` | Personality, voice and habits. |
+| `npc.wants.<tone>`, `npc.secret.<tone>`, `npc.hook.<tone>` | Motives, secrets and hooks by tone. |
+| `npc.carries.<role>`, `npc.tie` | What they carry, who they are tied to. |
+
+To add a people, put a copy of `npc/options/people.json` in your content folder
+(same id) with one more option, for example
+`{"name": "Treefolk", "id": "treefolk", "sets": {"style": ["sylvan"]}}`, and,
+if you like, a `npc.looks.people.treefolk` table. Without that table the generator
+uses `npc.looks.people.any`. New naming styles work the same way: add an option to
+`npc/options/style.json` and a `names.<id>` table (plus `names.<id>.given.any` if it
+rolls on given names with `$gender`).

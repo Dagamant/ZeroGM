@@ -1,0 +1,18 @@
+{
+  "id": "names.northern.given.masculine",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Northern masculine given names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{Ari|Bjar|Ein|Gun|Hak|Har|Ing|Kol|Leif|Orm|Rag|Sig|Stein|Tor|Ulf|Vest|Hal|Ketil}{ar|bjorn|mund|ulf|var|rik|stein|geir|i}",
+      "weight": 3
+    },
+    {
+      "text": "{Arne|Bard|Dagr|Egil|Finn|Grim|Hauk|Ivar|Knut|Odd|Orm|Ragn|Snorri|Toke|Ulf|Vali|Eyvind|Halvard}",
+      "weight": 4
+    }
+  ]
+}

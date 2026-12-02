@@ -34,7 +34,7 @@ the [CardputerZero app template](https://github.com/CardputerZero/Template).
 
 ## Status
 
-**M4, campaign hub**: done. **M3, roll tables**: done. **M2, timers and counters**: done. **M1, dice roller**: done. **M0, foundation**: the app shell and shared pieces are in
+**M5, NPC generator**: done. **M4, campaign hub**: done. **M3, roll tables**: done. **M2, timers and counters**: done. **M1, dice roller**: done. **M0, foundation**: the app shell and shared pieces are in
 place. The home launcher lists every tool; tools not built yet open a page describing
 what is coming and in which milestone. Until 1.0 the launcher also lists a widget gallery (key 0) for
 testing the shared widgets; turn it off with `-DZEROGM_DEV_TOOLS=OFF`.
@@ -46,7 +46,7 @@ Open the run under the **Actions** tab (or the PR's checks), download the
 `zerogm-deb` artifact, unzip it, copy the `.deb` to the Cardputer and install it:
 
 ```sh
-sudo apt install --no-install-recommends ./ZeroGM_0.6.0_rev1_arm64.deb
+sudo apt install --no-install-recommends ./ZeroGM_0.7.0_rev1_arm64.deb
 ```
 
 Pushing a tag such as `v0.1.0` also attaches the `.deb` to a GitHub release. To build
@@ -250,14 +250,62 @@ file with the id of an existing campaign replaces it after a second Enter.
 
 Campaigns are saved in `campaigns/<id>.json` in the data folder. Other tools can add
 to them: the roll tables save results to the session log, and the NPC and dungeon
-generators (M5, M6) will save their results as entries.
+generator saves NPCs as entries (the dungeon generator, M6, will save dungeons).
+
+## NPC generator
+
+<p>
+  <img src="./screenshot/zerogm-npc-sheet-dark.png" alt="A generated NPC with locked fields" width="320" />
+  <img src="./screenshot/zerogm-npc-field-light.png" alt="One field of an NPC in full" width="320" />
+</p>
+<p>
+  <img src="./screenshot/zerogm-npc-options-dark.png" alt="NPC generator options" width="320" />
+  <img src="./screenshot/zerogm-npc-names-light.png" alt="The name generator" width="320" />
+</p>
+
+System-agnostic NPCs in one key press. Each NPC gets a **name, role, attitude,
+looks, personality, wants, voice, secret**, and with Full detail a **hook** for the
+party, **what they carry** and their **ties** to others, plus the people, gender
+and age that were picked. All original content: 145 tables with about 1,100 entries,
+12 naming styles, 10 peoples and 9 role groups.
+
+**The sheet** shows one line per field; Enter opens a field in full and V the whole
+NPC. N (or Space) makes a new NPC. **L locks** the selected field so N keeps it,
+**R rerolls** just that field and **E** lets you write it yourself (it gets
+locked). Rerolling People picks another people and rerolls the unlocked fields
+that depend on it, such as the name and the looks. Z / C step through the last 40
+NPCs.
+
+**Options (O):** people, gender, age, role group, disposition, naming style, tone
+and detail. Any picks at random each time; Z / C change an option, Enter lists every
+choice with a description, Backspace sets it back to Any. Names on Any follow the
+people, so dwarves get dwarvish names. Tone colours the wants, secrets and hooks
+(everyday, grim, light-hearted or strange). Detail: Quick, Standard (adds voice and
+secret) or Full.
+
+**Name generator (G):** ten names in a style and gender at a time; N for more,
+Enter on a name uses it for the NPC on the sheet. The naming styles are also on the
+roll tables screen under Names, and NPC parts (motives, secrets, hooks, a quick
+one-line NPC) under NPCs.
+
+**Saving (S)** adds the NPC to the current campaign in the campaign hub: name, role,
+attitude, looks, voice, wants and secret go in the NPC fields, the rest in the
+notes, and the people and role group become tags. Saving the same NPC twice asks
+first. The options and earlier NPCs are kept in `npc_generator.json`.
+
+**Your own peoples, roles and tables.** Everything is content in
+[`assets/data/npc/`](assets/data/npc) and [`assets/data/names/`](assets/data/names).
+Table ids can hold the options as variables, such as `npc.looks.people.$people`,
+and fall back to the `.any` table when there is none for a pick, so a new people
+only needs its option entry to work. Details in
+[`assets/data/README.md`](assets/data/README.md); U reloads, H lists problems.
 
 ## Data and content
 
 - **Your data** is saved as JSON under `$XDG_DATA_HOME/zerogm/`, or
   `~/.local/share/zerogm/` when that is not set. Set `ZEROGM_DATA_DIR` to use another
   folder (handy for the simulator and tests).
-- **Content** (roll tables and option lists today; name lists and themes later) lives in
+- **Content** (roll tables, option lists, name styles and the NPC generator) lives in
   [`assets/data/`](assets/data/README.md). Put your own files, or replacements for
   built-in ones, in `<data dir>/content/`. Files with mistakes are skipped, and the log
   names the file, the field and the problem.
@@ -641,7 +689,7 @@ By default, the debian package is copied to '$HOME' folder, normally it's under 
 On your device, install the copied package with `apt` and replace the package file name with the one you copied:
 
 ```shell
-sudo apt install --no-install-recommends ./ZeroGM_0.6.0_rev1_arm64.deb
+sudo apt install --no-install-recommends ./ZeroGM_0.7.0_rev1_arm64.deb
 ```
 
 
@@ -698,7 +746,7 @@ Debian packages are produced with CPack and written to `dist/`. The package file
 Default example:
 
 ```text
-dist/ZeroGM_0.6.0_rev1_arm64.deb
+dist/ZeroGM_0.7.0_rev1_arm64.deb
 ```
 
 Package layout:

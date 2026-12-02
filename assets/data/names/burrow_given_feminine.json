@@ -1,0 +1,15 @@
+{
+  "id": "names.burrow.given.feminine",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Burrow feminine given names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{Amaranth|Bryony|Camomile|Clover|Daisy|Fennel|Hazel|Juniper|Lavender|Marigold|Myrtle|Pansy|Poppy|Primrose|Rosemary|Sorrel|Tansy|Violet|Bluebell|Peony}",
+      "weight": 4
+    },
+    "{Bel|Cam|Lil|Mar|Pep|Ros|Tan|Wil}{la|ly|bell|dew|sy}"
+  ]
+}

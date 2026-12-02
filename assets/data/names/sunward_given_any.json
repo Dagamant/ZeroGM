@@ -1,0 +1,19 @@
+{
+  "id": "names.sunward.given.any",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Sunward given names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{@names.sunward.given.feminine}",
+      "weight": 6
+    },
+    {
+      "text": "{@names.sunward.given.masculine}",
+      "weight": 6
+    },
+    "{@names.sunward.given.neutral}"
+  ]
+}

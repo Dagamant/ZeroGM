@@ -1,0 +1,16 @@
+{
+  "id": "npc.looks.age.middle",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Age: middle",
+  "category": "NPCs",
+  "hidden": true,
+  "entries": [
+    "grey at the temples",
+    "thickening around the middle",
+    "with a lined, patient face",
+    "with a slight limp",
+    "with reading eyes",
+    "going bald and not minding"
+  ]
+}

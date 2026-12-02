@@ -1,0 +1,18 @@
+{
+  "id": "names.imperial.family",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Imperial family names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{Aur|Cal|Cor|Dom|Hel|Ign|Lic|Pet|Sab|Sep|Ter|Vel|Vin|Arr|Fulv|Mar}{entius|ellius|onius|atius|inus|anus|icus|illus}",
+      "weight": 4
+    },
+    {
+      "text": "{Ambustus|Corvinus|Maximus|Scaevola|Pulcher|Lentulus|Calvus|Sabinus|Paullus|Vitellus}",
+      "weight": 2
+    }
+  ]
+}

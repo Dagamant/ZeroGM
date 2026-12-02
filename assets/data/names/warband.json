@@ -1,0 +1,15 @@
+{
+  "id": "names.warband",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Warband names",
+  "category": "Names",
+  "description": "Harsh orcish-sounding names, e.g. Ghorza Bloodtusk, Thrakmak Ironhowl",
+  "entries": [
+    {
+      "text": "{@names.warband.given.$gender} {@names.warband.family}",
+      "weight": 6
+    },
+    "{@names.warband.given.$gender}"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "names.wild.given.neutral",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Wild neutral given names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{Swift|Quiet|Grey|Red|Long|Rain|Thorn|Moon|Ember|Storm|Dust|Frost}-{Tail|Paw|Ear|Mane|Hide|Horn|Whisker|Claw|Eye|Song|Step|Fang}",
+      "weight": 4
+    },
+    "One-Who-{Listens|Runs-Ahead|Waits|Hunts-at-Dusk|Finds-Water|Watches|Remembers}",
+    "{Rain|Ash|Dawn|Snow|Wind}-in-{Grass|Reeds|Pines|Stone|Fur}"
+  ]
+}

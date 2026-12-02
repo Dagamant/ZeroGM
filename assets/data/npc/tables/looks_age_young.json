@@ -1,0 +1,16 @@
+{
+  "id": "npc.looks.age.young",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Age: young",
+  "category": "NPCs",
+  "hidden": true,
+  "entries": [
+    "young and quick",
+    "with a bright, open face",
+    "not yet weathered",
+    "with too much energy",
+    "fresh from somewhere else",
+    "young, but with tired eyes"
+  ]
+}

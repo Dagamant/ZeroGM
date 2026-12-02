@@ -1,0 +1,26 @@
+{
+  "id": "npc.carries.underworld",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Carries: underworld",
+  "category": "NPCs",
+  "hidden": true,
+  "entries": [
+    "lockpicks hidden in a hat brim",
+    "loaded dice",
+    "a stolen ring",
+    "a map with an X and a date",
+    "a forged pass",
+    "a knife in each boot",
+    "a pouch of sleeping powder",
+    "a coded note",
+    "a token that opens doors in the underworld",
+    "a list of names, some crossed out",
+    "a fat purse, recently someone else's",
+    "chalk for marking houses",
+    {
+      "roll_again": 2,
+      "weight": 4
+    }
+  ]
+}

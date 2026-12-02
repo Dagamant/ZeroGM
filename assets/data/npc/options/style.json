@@ -1,0 +1,80 @@
+{
+  "id": "npc.options.style",
+  "type": "option_list",
+  "version": 1,
+  "label": "Names",
+  "options": [
+    {
+      "id": "hearth",
+      "name": "Hearthland",
+      "description": "Plain country names, e.g. Tobin Millcroft, Wren Ashby",
+      "weight": 6
+    },
+    {
+      "id": "northern",
+      "name": "Northern",
+      "description": "Hard, cold-country names, e.g. Sigrun Ravenhelm, Kolbjorn of Kaldvik",
+      "weight": 4
+    },
+    {
+      "id": "imperial",
+      "name": "Imperial",
+      "description": "Old-empire names, e.g. Aurelia Corentius, Quintus Velonius",
+      "weight": 4
+    },
+    {
+      "id": "sunward",
+      "name": "Sunward",
+      "description": "Warm, flowing southern names, e.g. Zeyra Kelarim, Kaveh Amadi",
+      "weight": 4
+    },
+    {
+      "id": "sylvan",
+      "name": "Sylvan",
+      "description": "Elvish-sounding names, e.g. Aelith Mistweave, Silandir Starbough",
+      "weight": 1
+    },
+    {
+      "id": "deep",
+      "name": "Deep",
+      "description": "Dwarvish-sounding names, e.g. Dagna Coalbrow, Barek Anvilhold",
+      "weight": 1
+    },
+    {
+      "id": "burrow",
+      "name": "Burrow",
+      "description": "Cosy halfling-style names, e.g. Clover Teakettle, Bartle Underbank",
+      "weight": 1
+    },
+    {
+      "id": "tinker",
+      "name": "Tinker",
+      "description": "Gnomish-sounding names, e.g. Quilla Cogwobble, Sprocket Brasstwist",
+      "weight": 1
+    },
+    {
+      "id": "warband",
+      "name": "Warband",
+      "description": "Harsh orcish-sounding names, e.g. Ghorza Bloodtusk, Thrakmak Ironhowl",
+      "weight": 1
+    },
+    {
+      "id": "warren",
+      "name": "Warren",
+      "description": "Scrappy goblin names, e.g. Nixa Lampsniffer, Snagbit Rustfinger",
+      "weight": 1
+    },
+    {
+      "id": "wild",
+      "name": "Wild",
+      "description": "Beastfolk names that describe, e.g. Rain-in-Grass, Swift-Tail of the Red Hills herd",
+      "weight": 1
+    },
+    {
+      "id": "scale",
+      "name": "Scale",
+      "description": "Sibilant scalekin names, e.g. Ssarith, Ixakka of the Warm Stone clutch",
+      "weight": 1
+    }
+  ]
+}

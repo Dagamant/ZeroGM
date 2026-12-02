@@ -1,0 +1,32 @@
+{
+  "id": "npc.role.faith",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Faith occupations",
+  "category": "NPCs",
+  "hidden": true,
+  "entries": [
+    "Village priest",
+    "Wandering friar",
+    "Temple acolyte",
+    "Pilgrim on the way to a distant shrine",
+    "Hermit monk",
+    "Abbess of a small convent",
+    "Keeper of a roadside shrine",
+    "Exorcist",
+    "Temple treasurer",
+    "Seller of holy relics",
+    "Preacher of a new and unpopular faith",
+    "Gravekeeper of a temple yard",
+    "Temple guard",
+    "Oracle",
+    "Choir leader",
+    "Confessor to the rich",
+    "Inquisitor",
+    "Healer in a temple infirmary",
+    "Missionary",
+    "Keeper of the sacred flame",
+    "Former priest who lost their faith",
+    "Bell ringer"
+  ]
+}

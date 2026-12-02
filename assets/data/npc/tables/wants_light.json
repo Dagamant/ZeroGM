@@ -1,0 +1,30 @@
+{
+  "id": "npc.wants.light",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Motives: light",
+  "category": "NPCs",
+  "hidden": true,
+  "entries": [
+    "to win the pie-baking contest at last",
+    "to find their runaway goat, again",
+    "a famous adventurer's autograph",
+    "to impress a crush who does not know they exist",
+    "to prove their cat can talk",
+    "to eat at every tavern in the kingdom",
+    "to invent a better mousetrap",
+    "to be the hero of a song",
+    "a really good hat",
+    "to beat their neighbour's giant turnip",
+    "to learn the lute in a week",
+    "to get through the day without tripping",
+    "to finish the scarf they started years ago",
+    "to be mistaken for nobility",
+    "to see a dragon, from very far away",
+    "to find the perfect cheese",
+    "to throw the best party the town has seen",
+    "to teach their dog a new trick",
+    "to retire as a professional napper",
+    "to finally win at cards"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "names.tinker.family",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Tinker family names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    "{Cog|Spring|Gear|Copper|Fizz|Glim|Tinker|Whistle|Bellows|Sprocket|Gadget|Brass|Pepper|Bobbin}{wick|nozzle|spanner|bottle|bang|twist|ratchet|button|wobble|gimble|sprocket|fuse}"
+  ]
+}

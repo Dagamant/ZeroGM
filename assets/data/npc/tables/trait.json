@@ -1,0 +1,20 @@
+{
+  "id": "npc.trait",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Personality",
+  "category": "NPCs",
+  "description": "A virtue and a flaw",
+  "entries": [
+    {
+      "text": "{@npc.trait.virtue}, but {@npc.trait.flaw}",
+      "weight": 5
+    },
+    {
+      "text": "{@npc.trait.flaw}, though {@npc.trait.virtue}",
+      "weight": 3
+    },
+    "{@npc.trait.virtue} and {@npc.trait.virtue}",
+    "{@npc.trait.flaw} and {@npc.trait.flaw}"
+  ]
+}

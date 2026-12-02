@@ -1,0 +1,20 @@
+{
+  "id": "npc.looks.people.gnome",
+  "type": "roll_table",
+  "version": 1,
+  "name": "People: gnome",
+  "category": "NPCs",
+  "hidden": true,
+  "entries": [
+    "Enormous, expressive eyebrows",
+    "Goggles pushed up on the forehead",
+    "A nose that dominates the face",
+    "Smells of oil and burnt hair",
+    "Hair standing straight up",
+    "Eyes magnified by thick spectacles",
+    "Tiny, very precise hands",
+    "Tools hanging from every pocket",
+    "A beard tied in a bow",
+    "Bounces on their toes while talking"
+  ]
+}

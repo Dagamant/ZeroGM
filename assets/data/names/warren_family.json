@@ -1,0 +1,11 @@
+{
+  "id": "names.warren.family",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Warren family names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    "{Rat|Mud|Moss|Rust|Mold|Toad|Bone|Sneak|Grub|Lamp|Pot|Coin|Boot|Cheese}{eater|biter|nose|licker|finger|ear|grabber|sniffer|kicker|stealer|chewer}"
+  ]
+}

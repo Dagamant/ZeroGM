@@ -1,0 +1,18 @@
+{
+  "id": "names.warband.given.feminine",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Warband feminine given names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{Bag|Gra|Kur|Lag|Mog|Ruk|Shel|Ulg|Vol|Yaz|Ez|Ov|Ghor|Mur}{ra|sha|ka|uth|ga|hra|zi|za}",
+      "weight": 3
+    },
+    {
+      "text": "{Agra|Bashka|Ghorza|Kansha|Murga|Ovra|Shagra|Ulra|Yurka|Zugra|Grisha|Durza|Ekka|Volga}",
+      "weight": 3
+    }
+  ]
+}

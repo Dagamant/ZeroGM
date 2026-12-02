@@ -1,0 +1,30 @@
+{
+  "id": "npc.looks.dress",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dress",
+  "category": "NPCs",
+  "hidden": true,
+  "entries": [
+    "Dressed in a patched coat of good cloth",
+    "Wears far too much jewellery",
+    "Dressed in mourning black",
+    "Wears clothes a size too big",
+    "Smells of {smoke|horses|fish|lavender|wet dog|old books}",
+    "Wears a hat with a ridiculous feather",
+    "Dressed for a much colder place",
+    "Spotlessly clean, even the boots",
+    "Mud to the knees",
+    "Wears a faded uniform from a war long over",
+    "Wears a fine cloak over rags",
+    "Dressed all in {@tables.helper.colour}",
+    "Wears a heavy pendant they keep touching",
+    "Barefoot, by choice",
+    "Wears gloves and never takes them off",
+    "Wears a scarf that hides the lower face",
+    "Wears a borrowed apron",
+    "Dressed in the fashion of twenty years ago",
+    "Wears a holy symbol of a faith not their own",
+    "Wears a single earring"
+  ]
+}

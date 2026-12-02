@@ -1,0 +1,20 @@
+{
+  "id": "npc.attitude.wary",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Attitude: wary",
+  "category": "NPCs",
+  "hidden": true,
+  "entries": [
+    "Wary: keeps one hand near the door",
+    "Wary: answers questions with questions",
+    "Wary: watches the party's weapons, not their faces",
+    "Wary: has been cheated before and says so",
+    "Wary: wants to know who sent them",
+    "Wary: talks only once the doors are shut",
+    "Wary: polite, but gives nothing away",
+    "Wary: tests the party with a small favour first",
+    "Wary: friendly on the surface, counting exits underneath",
+    "Wary: suspects the party are not who they say"
+  ]
+}

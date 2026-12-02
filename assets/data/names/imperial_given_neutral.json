@@ -1,0 +1,15 @@
+{
+  "id": "names.imperial.given.neutral",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Imperial neutral given names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{Aelis|Aurel|Caro|Cyr|Felix|Iulo|Laur|Lux|Sol|Vale|Verus|Clement|Severi|Lucan}",
+      "weight": 4
+    },
+    "{Aur|Cass|Luc|Val|Sev}{i|is|e}"
+  ]
+}

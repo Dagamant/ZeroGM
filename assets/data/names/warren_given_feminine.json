@@ -1,0 +1,18 @@
+{
+  "id": "names.warren.given.feminine",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Warren feminine given names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{Giz|Nix|Sni|Pik|Riz|Tikk|Vix|Zib|Mib|Skri|Grit|Nett}{a|ka|ette|zel|ix|ee|sy}",
+      "weight": 3
+    },
+    {
+      "text": "{Bizzy|Kizza|Nettle|Ratty|Skritchy|Tixie|Vixa|Zibbet|Mudge|Pinchy|Snoot|Grizzel}",
+      "weight": 2
+    }
+  ]
+}

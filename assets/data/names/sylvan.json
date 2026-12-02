@@ -1,0 +1,16 @@
+{
+  "id": "names.sylvan",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Sylvan names",
+  "category": "Names",
+  "description": "Elvish-sounding names, e.g. Aelith Mistweave, Silandir Starbough",
+  "entries": [
+    {
+      "text": "{@names.sylvan.given.$gender} {@names.sylvan.family}",
+      "weight": 6
+    },
+    "{@names.sylvan.given.$gender}",
+    "{@names.sylvan.given.$gender} of {the Silver Wood|the Last Glade|the Fallen Tower|the Seventh Spring|the Western Shore|the Moonwell}"
+  ]
+}

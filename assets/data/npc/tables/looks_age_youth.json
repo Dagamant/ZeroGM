@@ -1,0 +1,16 @@
+{
+  "id": "npc.looks.age.youth",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Age: youth",
+  "category": "NPCs",
+  "hidden": true,
+  "entries": [
+    "barely grown",
+    "with a face still unsure of itself",
+    "all elbows and eagerness",
+    "with a voice that cracks",
+    "freckled and sunburnt",
+    "trying to look older than they are"
+  ]
+}

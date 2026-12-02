@@ -1,0 +1,18 @@
+{
+  "id": "names.deep.given.masculine",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Deep masculine given names",
+  "category": "Names",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{Bal|Bor|Brom|Dur|Gar|Grim|Hard|Mor|Nor|Thar|Ul|Bran|Krag|Rur|Tor|Vond|Hald|Dorn}{in|ak|ek|um|ar|gar|rik|dan|ok|grim}",
+      "weight": 3
+    },
+    {
+      "text": "{Barek|Brokk|Dorn|Fargrim|Gunnar|Harbek|Korgan|Morgran|Orsik|Rurik|Thrund|Ulfgar|Vondal|Torvik|Hamrik|Bodvar}",
+      "weight": 4
+    }
+  ]
+}

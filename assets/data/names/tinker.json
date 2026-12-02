@@ -1,0 +1,15 @@
+{
+  "id": "names.tinker",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Tinker names",
+  "category": "Names",
+  "description": "Gnomish-sounding names, e.g. Quilla Cogwobble, Sprocket Brasstwist",
+  "entries": [
+    {
+      "text": "{@names.tinker.given.$gender} {@names.tinker.family}",
+      "weight": 6
+    },
+    "{@names.tinker.given.$gender}"
+  ]
+}

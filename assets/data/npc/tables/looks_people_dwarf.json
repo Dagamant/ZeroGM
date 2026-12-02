@@ -1,0 +1,20 @@
+{
+  "id": "npc.looks.people.dwarf",
+  "type": "roll_table",
+  "version": 1,
+  "name": "People: dwarf",
+  "category": "NPCs",
+  "hidden": true,
+  "entries": [
+    "Beard braided with copper rings",
+    "A nose like a knot of oak",
+    "Arms as thick as most people's legs",
+    "A beard tucked into the belt",
+    "Hands blackened by the forge",
+    "Eyebrows that could hold up a roof",
+    "A shaved beard, which other dwarves whisper about",
+    "Clan tattoos across the knuckles",
+    "Stone dust in every crease",
+    "A deep, rumbling laugh"
+  ]
+}

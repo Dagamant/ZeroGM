@@ -1,0 +1,26 @@
+{
+  "id": "npc.carries.learning",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Carries: learning",
+  "category": "NPCs",
+  "hidden": true,
+  "entries": [
+    "ink-stained notes in a private cipher",
+    "a magnifying lens",
+    "a jar of something pickled",
+    "a bag of herbs, carefully labelled",
+    "a borrowed book long overdue",
+    "a brass instrument of unknown use",
+    "chalk and a measuring string",
+    "a scroll they cannot quite read",
+    "a pressed flower specimen",
+    "a lodestone",
+    "a small knife for cutting roots",
+    "a list of questions for someone dead",
+    {
+      "roll_again": 2,
+      "weight": 4
+    }
+  ]
+}
