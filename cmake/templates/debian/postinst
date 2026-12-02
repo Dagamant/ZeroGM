@@ -1,5 +1,11 @@
 #!/bin/sh
 set -e
+if [ "$1" = "configure" ]; then
+    # Shared folder where ZeroGM leaves its timers for the alarm service.
+    # Anyone may add files; the sticky bit stops users touching each other's.
+    mkdir -p /var/lib/zerogm/alarms
+    chmod 1777 /var/lib/zerogm/alarms
+fi
 if [ "$1" = "configure" ] && [ -d /run/systemd/system ]; then
     systemctl daemon-reload || true
     systemctl enable zerogm-alarmd.service || true

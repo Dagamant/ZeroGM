@@ -4,6 +4,8 @@
 
 #include "timer_alerts.h"
 
+#include "alarm_spool.h"
+
 #include "asset_manager.h"
 #include "logger.h"
 
@@ -42,11 +44,39 @@ TimerAlerts::TimerAlerts(viewmodel::BaseViewModel& view_model, AssetManager& ass
     std::error_code ec;
     std::filesystem::create_directories(services_.store.root(), ec);
     std::ofstream(pid_file_) << ::getpid() << "\n";
+
+    spool_ = model::table::alarm_spool_dir();
+    spool_stem_ = model::table::alarm_spool_stem(services_.store.root());
+    spool_ok_ = model::table::publish_pid(spool_, spool_stem_, static_cast<long>(::getpid()));
+    if (spool_ok_) {
+        sync_spool();
+    } else {
+        LOG_INFO("timers: no alarm spool at {}; alarms ring only while ZeroGM is open", spool_.string());
+    }
+}
+
+void TimerAlerts::sync_spool() {
+    if (!spool_ok_) {
+        return;
+    }
+    const auto file = services_.store.root() / (std::string(model::table::kStoreName) + ".json");
+    std::error_code ec;
+    const auto mtime = std::filesystem::last_write_time(file, ec);
+    if (!ec && mtime == spool_synced_) {
+        return;
+    }
+    if (model::table::publish_timers(spool_, spool_stem_, file)) {
+        spool_synced_ = ec ? std::filesystem::file_time_type{} : mtime;
+    }
 }
 
 TimerAlerts::~TimerAlerts() {
     std::error_code ec;
     std::filesystem::remove(pid_file_, ec);
+    if (spool_ok_) {
+        sync_spool();
+        model::table::withdraw_pid(spool_, spool_stem_);
+    }
     if (timer_) {
         lv_timer_delete(timer_);
         timer_ = nullptr;
@@ -54,6 +84,13 @@ TimerAlerts::~TimerAlerts() {
 }
 
 void TimerAlerts::check() {
+    // Every screen saves timers.json its own way; one look a second keeps
+    // the alarm service's copy current.
+    if (lv_tick_elaps(spool_checked_at_) >= 1000) {
+        spool_checked_at_ = lv_tick_get();
+        sync_spool();
+    }
+
     auto& tools = view_model_.table_tools();
     const auto finished = tools.collect_finished(model::table::wall_clock_now());
     if (finished.empty()) {
