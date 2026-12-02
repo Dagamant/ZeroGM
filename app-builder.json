@@ -12,15 +12,11 @@
     ],
     "screenshots": [
       "screenshot/zerogm-home-light.png",
-      "screenshot/zerogm-dice-light.png",
       "screenshot/zerogm-dice-dark.png",
-      "screenshot/zerogm-timers-light.png",
       "screenshot/zerogm-tables-result-dark.png",
       "screenshot/zerogm-campaign-hub-light.png",
       "screenshot/zerogm-npc-sheet-dark.png",
-      "screenshot/zerogm-dungeon-map-dark.png",
-      "screenshot/zerogm-settings-dark.png",
-      "screenshot/zerogm-help-dark.png"
+      "screenshot/zerogm-dungeon-map-dark.png"
     ],
     "icon": "assets/images/zerogm.png",
     "license": "MIT",
