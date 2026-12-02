@@ -61,6 +61,7 @@ uint32_t map_control_key(SDL_Keycode key) {
         case SDLK_PRINTSCREEN:
             return platform::kKeyPrintScreen;
         case SDLK_HELP:
+        case SDLK_F1:  // most desktop keyboards have no Help key
             return platform::kKeyHelp;
         default:
             return 0;

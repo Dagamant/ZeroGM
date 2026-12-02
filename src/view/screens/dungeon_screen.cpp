@@ -1287,66 +1287,97 @@ view::KeyHints DungeonScreen::hints() const {
 }
 
 view::KeyHints DungeonScreen::help() const {
+    if (prompt_ && prompt_->is_open()) {
+        return {{"ENTER", "Build the dungeon"}, {"ESC", "Cancel"}, {"Fn+Z / Fn+C", "Move the cursor"}};
+    }
+    view::KeyHints rows;
     switch (mode_) {
         case Mode::Map:
-            return {
-                {"F X Z C  1-9", "Walk to a room, jump to a number"},
-                {"ENTER  L  I", "The room, room list, overview"},
-                {"N  R  V", "New dungeon, reroll room, visited"},
-                {"M or + / -", "Zoom: whole map, near, close"},
-                {"W  O  D  S", "Wander, options, earlier, save"},
+            rows = {
+                {"F X Z C", "Walk to the next room"},
+                {"0 - 9", "Jump to a room number"},
+                {"ENTER", "Open the room"},
+                {"N or SPACE", "New dungeon, same options"},
+                {"M", "Zoom: whole, near, close"},
+                {"+ / -", "Zoom in / out"},
+                {"R", "Reroll the room"},
+                {"V", "Mark the room visited"},
+                {"L", "Room list"},
+                {"I", "Overview of the dungeon"},
+                {"W", "Wandering encounter"},
+                {"S", "Save to the campaign hub"},
+                {"O", "Options and seed"},
+                {"D", "Earlier dungeons"},
             };
+            break;
         case Mode::Room:
-            return {
+            rows = {
                 {"Z / C", "Previous / next room"},
                 {"F / X", "Scroll"},
-                {"V  R", "Visited, reroll the room"},
-                {"W  S", "Wandering encounter, save"},
+                {"V", "Mark visited"},
+                {"R", "Reroll the room"},
+                {"W", "Wandering encounter"},
+                {"S", "Save to the campaign hub"},
                 {"ESC or ENTER", "Back to the map"},
             };
+            break;
         case Mode::Rooms:
-            return {
-                {"F / X", "Move"},
+            rows = {
+                {"F / X", "Choose a room"},
                 {"ENTER", "Open the room"},
                 {"V", "Mark visited"},
                 {"ESC or L", "Back to the map"},
             };
+            break;
         case Mode::Overview:
-            return {
+            rows = {
                 {"F / X", "Scroll"},
-                {"W", "Roll a wandering encounter"},
+                {"Fn+L / Fn+M", "Page up / down"},
+                {"W", "Wandering encounter"},
                 {"S", "Save to the campaign hub"},
                 {"ESC or I", "Back to the map"},
             };
+            break;
         case Mode::Wander:
-            return {
-                {"W, ENTER or SPACE", "Roll again"},
+            rows = {
+                {"W ENTER SPACE", "Roll again"},
                 {"ESC", "Back"},
             };
+            break;
         case Mode::Options:
-            return {
+            rows = {
                 {"F / X", "Choose an option"},
                 {"Z / C", "Change it"},
-                {"ENTER", "List every choice, type a seed"},
+                {"ENTER", "List choices, type a seed"},
                 {"BKSP", "Back to Any"},
-                {"N  ESC", "New dungeon, back to the map"},
+                {"N or SPACE", "New dungeon, these options"},
+                {"ESC", "Back to the map"},
             };
+            break;
         case Mode::Choices:
-            return {
+            rows = {
                 {"F / X", "Move"},
                 {"ENTER", "Pick it"},
                 {"ESC", "Back without changing"},
             };
+            break;
         case Mode::Earlier:
-            return {
-                {"F / X", "Move"},
+            rows = {
+                {"F / X", "Choose a dungeon"},
                 {"ENTER", "Open the dungeon"},
                 {"ESC or D", "Back to the map"},
             };
-        case Mode::Help:
             break;
+        case Mode::Help:
+            return {{"F / X", "Scroll"}, {"Fn+L / Fn+M", "Page up / down"}, {"ESC or H", "Back"}};
     }
-    return {{"F / X", "Scroll"}, {"ESC or H", "Back"}};
+    const view::KeyHints common = {
+        {"", "Anywhere in the dungeon generator"},
+        {"U", "Reload content files"},
+        {"H or ?", "Full guide"},
+    };
+    rows.insert(rows.end(), common.begin(), common.end());
+    return rows;
 }
 
 // ---------------------------------------------------------------------------

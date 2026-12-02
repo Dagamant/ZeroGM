@@ -1213,60 +1213,81 @@ view::KeyHints CampaignScreen::hints() const {
 view::KeyHints CampaignScreen::help() const {
     if (editor_ && editor_->is_open()) {
         return {
-            {"TAB", "Save the notes and close"},
-            {"ESC (twice if changed)", "Close without saving"},
+            {"Type", "Write the notes"},
+            {"TAB (Fn+M)", "Save the notes and close"},
+            {"ESC", "Close without saving"},
+            {"", "(twice when there are changes)"},
             {"Fn+F/X/Z/C", "Move the cursor"},
-            {"Fn+K / Fn+N", "Line start / end, twice: whole note"},
+            {"Fn+K / Fn+N", "Line start / end"},
+            {"", "(twice: start / end of the note)"},
+            {"Fn+L", "Page up"},
+            {"ENTER", "New line"},
             {"[[", "Link another entry"},
         };
     }
     if (prompt_ && prompt_->is_open()) {
         return {{"ENTER", "Save"}, {"ESC", "Cancel"}, {"Fn+Z / Fn+C", "Move the cursor"}};
     }
+    const view::KeyHints guide = {{"H or ?", "Full guide"}};
+    view::KeyHints rows;
     switch (top().mode) {
         case Mode::Hub:
-            return {
-                {"F X Z C or 1-6", "Choose / open a type"},
+            rows = {
+                {"F X Z C", "Choose a type"},
+                {"ENTER or SPACE", "Open the type"},
+                {"1 - 6", "Open a type directly"},
                 {"N", "New entry of the chosen type"},
                 {"S or /", "Search everything"},
-                {"L", "Session log: quick notes in play"},
-                {"P", "Campaigns, export and import"},
+                {"L", "Session log for notes in play"},
+                {"P", "Campaigns, export, import"},
             };
+            break;
         case Mode::List:
-            return {
+            rows = {
                 {"F / X", "Choose an entry"},
+                {"Fn+L / Fn+M", "Page up / down"},
                 {"ENTER", "Open it"},
                 {"N", "New entry"},
                 {"BKSP twice", "Delete it"},
                 {"S or /", "Search"},
+                {"ESC", "Back to the hub"},
             };
+            break;
         case Mode::Entry:
-            return {
+            rows = {
+                {"F / X", "Scroll"},
+                {"Fn+L / Fn+M", "Page up / down"},
+                {"Z / C", "Previous / next entry"},
                 {"E or ENTER", "Edit name, fields, tags"},
                 {"N", "Write notes"},
                 {"L", "Links to and from it"},
-                {"T  R", "Tags, rename"},
-                {"Z / C", "Previous / next entry"},
+                {"T", "Tags"},
+                {"R", "Rename"},
+                {"BKSP twice", "Delete it"},
+                {"S or /", "Search"},
+                {"ESC", "Back to the list"},
             };
+            break;
         case Mode::Edit:
-            return {
+            rows = {
                 {"F / X", "Choose a field"},
-                {"ENTER", "Change it"},
+                {"ENTER or E", "Change it"},
                 {"BKSP twice", "Clear it"},
                 {"ESC", "Back to the entry"},
-                {"H", "Full guide"},
             };
+            break;
         case Mode::Links:
-            return {
+            rows = {
                 {"F / X", "Choose a link"},
                 {"ENTER", "Go to that entry"},
                 {"A", "Link another entry"},
                 {"BKSP twice", "Remove a Related link"},
                 {"ESC", "Back"},
             };
+            break;
         case Mode::Search:
             return {
-                {"Type", "Words to find, #word for tags"},
+                {"Type", "Words to find, or #tag"},
                 {"Fn+F / Fn+X", "Choose a result"},
                 {"ENTER", "Open it"},
                 {"ESC", "Back"},
@@ -1275,43 +1296,51 @@ view::KeyHints CampaignScreen::help() const {
             return {
                 {"Type", "Narrow the list"},
                 {"Fn+F / Fn+X", "Choose"},
-                {"ENTER", "Pick it (or make the new one)"},
+                {"ENTER", "Pick it, or make a new one"},
                 {"ESC", "Cancel"},
             };
         case Mode::Log:
             if (log_list_focus_) {
-                return {
+                rows = {
                     {"F / X", "Choose a line"},
                     {"E or ENTER", "Edit the line"},
                     {"BKSP twice", "Delete the line"},
                     {"D twice", "End the session"},
                     {"TAB or ESC", "Back to typing"},
                 };
+                break;
             }
             return {
                 {"Type, ENTER", "Add a note with the time"},
+                {"ENTER (empty)", "Start a session"},
                 {"TAB or Fn+X", "Go to the lines to edit"},
                 {"ESC", "Back"},
             };
         case Mode::Campaigns:
-            return {
+            rows = {
+                {"F / X", "Choose a campaign"},
                 {"ENTER", "Open the campaign"},
-                {"N  R", "New, rename"},
+                {"N", "New campaign"},
+                {"R", "Rename"},
                 {"E", "Export as Markdown and JSON"},
-                {"I", "Import from the import folder"},
+                {"I", "Import from import/"},
                 {"BKSP twice", "Delete (kept in deleted/)"},
+                {"ESC", "Back"},
             };
+            break;
         case Mode::Import:
-            return {
+            rows = {
                 {"F / X", "Choose a file"},
                 {"ENTER", "Import it"},
                 {"U", "Look for files again"},
                 {"ESC", "Back"},
             };
-        case Mode::Help:
             break;
+        case Mode::Help:
+            return {{"F / X", "Scroll"}, {"Fn+L / Fn+M", "Page up / down"}, {"ESC or H", "Back"}};
     }
-    return {{"F / X", "Scroll"}, {"ESC or H", "Back"}};
+    rows.insert(rows.end(), guide.begin(), guide.end());
+    return rows;
 }
 
 } // namespace screen

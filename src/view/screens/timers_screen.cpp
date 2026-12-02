@@ -1294,43 +1294,63 @@ view::KeyHints TimersScreen::hints() const {
 }
 
 view::KeyHints TimersScreen::help() const {
+    if (prompt_ && prompt_->is_open()) {
+        return {{"ENTER", "OK"}, {"ESC", "Cancel"}, {"Fn+Z / Fn+C", "Move the cursor"}};
+    }
     switch (mode_) {
         case Mode::Picker:
-            return {{"F / X", "Choose (sounds play as you move)"}, {"ENTER", "Pick it"}, {"ESC", "Cancel"}};
+            return {{"F / X", "Choose; each sound plays"}, {"ENTER", "Pick it"}, {"ESC", "Cancel"}};
         case Mode::Edit:
             return {{"F / X", "Choose a field"}, {"ENTER", "Change it"}, {"ESC", "Done"}};
         case Mode::Help:
-            return {{"F / X", "Scroll"}, {"ESC or H", "Back"}};
+            return {{"F / X", "Scroll"}, {"Fn+L / Fn+M", "Page up / down"}, {"ESC or H", "Back"}};
         case Mode::Main:
             break;
     }
+    view::KeyHints rows;
     switch (tab()) {
         case Tab::Timers:
-            return {
-                {"ENTER", "Start / pause, reset when done"},
-                {"Z / C", "One minute less / more"},
-                {"N  E  R", "New, edit, reset"},
-                {"S  M", "Alarm sound, sound on / off"},
-                {"H", "Full guide (1 2 3: tabs)"},
+            rows = {
+                {"", "Timers"},
+                {"ENTER or SPACE", "Start / pause; reset if done"},
+                {"Z / C  or  - / =", "One minute less / more"},
+                {"R", "Reset the timer"},
+                {"S", "Default alarm sound"},
+                {"M", "Alarm sound on / off"},
             };
+            break;
         case Tab::Counters:
-            return {
-                {"Z / C", "Down / up by the step"},
-                {"ENTER", "Type 7, +3, -5 or -2d6"},
-                {"N  E  R", "New, edit, reset"},
-                {"D  BKSP x2", "Duplicate, delete"},
-                {"H", "Full guide (1 2 3: tabs)"},
+            rows = {
+                {"", "Counters"},
+                {"Z / C  or  - / =", "Down / up by the step"},
+                {"ENTER or SPACE", "Type 7, +3, -5 or -2d6"},
+                {"R", "Back to the start value"},
             };
+            break;
         case Tab::Rounds:
+            rows = {
+                {"", "Rounds"},
+                {"ENTER SPACE C", "Next turn"},
+                {"Z or B", "Back one turn"},
+                {"I", "Set initiative"},
+                {"R twice", "Back to round 1"},
+                {"W twice", "Clear the list"},
+            };
             break;
     }
-    return {
-        {"ENTER  /  Z", "Next turn / back one turn"},
-        {"N  I  E", "Add, initiative, edit"},
-        {"D  BKSP x2", "Duplicate, remove"},
-        {"R x2  W x2", "Round 1, clear the list"},
-        {"H", "Full guide (1 2 3: tabs)"},
+    const view::KeyHints common = {
+        {"", "Every tab"},
+        {"1 2 3 or TAB", "Timers, counters, rounds"},
+        {"F / X", "Choose a row"},
+        {"Fn+K / Fn+N", "First / last row"},
+        {"N", tab() == Tab::Rounds ? "Add a combatant" : "New, from a template"},
+        {"E", "Edit the selected row"},
+        {"D", "Duplicate it"},
+        {"BKSP twice", "Delete it"},
+        {"H or ?", "Full guide for the tab"},
     };
+    rows.insert(rows.end(), common.begin(), common.end());
+    return rows;
 }
 
 // ---------------------------------------------------------------------------
