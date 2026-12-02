@@ -1,0 +1,15 @@
+{
+  "id": "dungeon.list.hazard",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Hazards",
+  "category": "Dungeons",
+  "description": "Something dangerous that is not a creature",
+  "entries": [
+    "{@dungeon.hazard.common}",
+    "{@dungeon.hazard.theme.cave}",
+    "{@dungeon.hazard.theme.mine}",
+    "{@dungeon.hazard.theme.crypt}",
+    "{@dungeon.hazard.theme.sunken_ruin}"
+  ]
+}

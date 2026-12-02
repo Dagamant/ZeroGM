@@ -1,0 +1,20 @@
+{
+  "id": "dungeon.rumour",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon rumours",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "\"There's a door down there that only opens for the dead.\" (true)",
+    "\"Gold enough for a king, they say.\" (half true)",
+    "\"The last group came back with no shadows.\" (false)",
+    "\"Don't trust anyone you meet inside.\" (true)",
+    "\"There's another way in, from the river.\" (true)",
+    "\"The thing inside is asleep, and must not be woken.\" (half true)",
+    "\"It's haunted by its founder.\" (false)",
+    "\"The traps are all in the first rooms.\" (false)",
+    "\"A friend of a friend got rich in there.\" (true)",
+    "\"Every full moon, the doors open by themselves.\" (half true)"
+  ]
+}

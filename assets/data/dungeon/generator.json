@@ -1,0 +1,89 @@
+{
+  "id": "dungeon.generator",
+  "type": "generator",
+  "version": 1,
+  "name": "Dungeon",
+  "options": [
+    {
+      "key": "theme",
+      "label": "Theme",
+      "list": "dungeon.themes",
+      "tag": true
+    },
+    {
+      "key": "size",
+      "label": "Size",
+      "list": "dungeon.options.size"
+    },
+    {
+      "key": "difficulty",
+      "label": "Difficulty",
+      "list": "dungeon.difficulty"
+    },
+    {
+      "key": "layout",
+      "label": "Layout",
+      "list": "dungeon.options.layout"
+    }
+  ],
+  "fields": [
+    {
+      "key": "name",
+      "label": "Name",
+      "table": "dungeon.name.theme.$theme",
+      "hub": "name"
+    },
+    {
+      "key": "theme",
+      "label": "Theme",
+      "option": "theme",
+      "hub": "theme"
+    },
+    {
+      "key": "difficulty",
+      "label": "Difficulty",
+      "option": "difficulty",
+      "hub": "difficulty"
+    },
+    {
+      "key": "size",
+      "label": "Size",
+      "option": "size"
+    },
+    {
+      "key": "layout",
+      "label": "Layout",
+      "option": "layout"
+    },
+    {
+      "key": "origin",
+      "label": "Built as",
+      "table": "dungeon.origin.theme.$theme"
+    },
+    {
+      "key": "fate",
+      "label": "What happened",
+      "table": "dungeon.fate"
+    },
+    {
+      "key": "now",
+      "label": "Who is there now",
+      "table": "dungeon.now.theme.$theme"
+    },
+    {
+      "key": "goal",
+      "label": "Goal",
+      "table": "dungeon.goal.theme.$theme"
+    },
+    {
+      "key": "hook",
+      "label": "Hook",
+      "table": "dungeon.hook"
+    },
+    {
+      "key": "rumour",
+      "label": "Rumour",
+      "table": "dungeon.rumour"
+    }
+  ]
+}

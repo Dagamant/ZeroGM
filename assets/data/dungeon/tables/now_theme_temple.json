@@ -1,0 +1,16 @@
+{
+  "id": "dungeon.now.theme.temple",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon inhabitants: temple",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "a new cult that has twisted the old faith",
+    "the last few monks, guarding something",
+    "the god's servants, still waiting for worshippers",
+    "looters stripping the gold from the walls",
+    "a fallen priest and the things that heard their prayers",
+    "pilgrims who have forgotten how to leave"
+  ]
+}

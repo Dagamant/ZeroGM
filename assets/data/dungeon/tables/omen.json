@@ -1,0 +1,18 @@
+{
+  "id": "dungeon.omen",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Signs of others",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "distant footsteps that stop when you stop",
+    "a scream, far off, cut short",
+    "a cold wind that blows out a torch",
+    "fresh blood on the floor, leading away",
+    "an echo of voices arguing",
+    "a dropped coin rolling out of the dark",
+    "the smell of cooking",
+    "a door slamming somewhere ahead"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "dungeon.name.theme.crypt",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon names: crypt",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "The {Silent|Hollow|Weeping|Sealed|Forgotten} {Crypt|Vaults|Tombs|Catacombs} of {@names.any}",
+    "{Ashen|Grey|Bone|Candle} {Hill|Barrow|Mound} {Crypts|Catacomb}",
+    "The {Long|Low|Deep} {Sleep|Rest|Quiet} of House {@names.any}",
+    "{Saint|Lady|Old} {@names.any}'s {Ossuary|Charnel|Undercroft}",
+    "The {Thousand|Nameless|Unmourned} {Dead|Graves|Sleepers}"
+  ]
+}

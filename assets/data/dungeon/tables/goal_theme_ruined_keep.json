@@ -1,0 +1,16 @@
+{
+  "id": "dungeon.goal.theme.ruined_keep",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon goals: ruined keep",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "recover the old lord's banner for a claimant to the title",
+    "rescue a hostage held in the keep",
+    "find the deed that proves who owns the valley",
+    "drive out the occupiers before they raid the villages",
+    "open the sealed treasury",
+    "learn what really happened on the night the keep fell"
+  ]
+}

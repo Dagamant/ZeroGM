@@ -1,0 +1,11 @@
+{
+  "id": "dungeon.feature.theme.any",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Room features: any",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "{@dungeon.feature.common}"
+  ]
+}

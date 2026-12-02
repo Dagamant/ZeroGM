@@ -1,0 +1,15 @@
+{
+  "id": "dungeon.hazard.theme.sewer",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon hazards: sewer",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "a sudden surge of water from a storm above",
+    "bad gas that a naked flame will ignite",
+    "slick algae on the walkways",
+    "filth that festers in any wound",
+    "{@dungeon.hazard.common}"
+  ]
+}

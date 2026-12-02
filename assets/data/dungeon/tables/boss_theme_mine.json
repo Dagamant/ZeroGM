@@ -1,0 +1,15 @@
+{
+  "id": "dungeon.boss.theme.mine",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon bosses: mine",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "the thing the miners dug up, finally awake",
+    "the kobold king in his armour of mining helmets",
+    "a rock wyrm in the deepest gallery",
+    "the mine owner's ghost, still counting his gold",
+    "the outlaw chief and her prize gunpowder"
+  ]
+}

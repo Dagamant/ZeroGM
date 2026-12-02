@@ -1,0 +1,15 @@
+{
+  "id": "dungeon.boss.theme.temple",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon bosses: temple",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "the high priest of the cult, wreathed in borrowed power",
+    "an avatar of the god, more angry than divine",
+    "a guardian angel turned to stone and rage",
+    "the oracle, possessed",
+    "the thing the fallen priest prayed to"
+  ]
+}

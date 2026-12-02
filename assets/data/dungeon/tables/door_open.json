@@ -1,0 +1,16 @@
+{
+  "id": "dungeon.door.open",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Open ways",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "an open archway",
+    "a passage",
+    "a broken door",
+    "a curtain of {leather|beads|cobwebs}",
+    "a gap in the wall",
+    "a short stair"
+  ]
+}

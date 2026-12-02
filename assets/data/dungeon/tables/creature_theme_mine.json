@@ -1,0 +1,20 @@
+{
+  "id": "dungeon.creature.theme.mine",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon creatures: mine",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "{2d6} kobolds with picks and slings",
+    "{1d4} claim jumpers with crossbows",
+    "a rock-eating burrower",
+    "{1d6} ghostly miners",
+    "a cave bear living in the stope",
+    "{1d4} deep dwellers with eyes like lamps",
+    "a giant centipede",
+    "a stone golem the dwarves left behind",
+    "a living crystal growth",
+    "{1d6+1} outlaws"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "dungeon.quick_room",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Quick room",
+  "category": "Dungeons",
+  "description": "A room with a feature, for when you need one fast",
+  "entries": [
+    "{@dungeon.room.theme.$theme} With {@dungeon.feature.theme.$theme}."
+  ]
+}

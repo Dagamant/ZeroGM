@@ -1,0 +1,15 @@
+{
+  "id": "dungeon.boss.theme.crypt",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon bosses: crypt",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "the founder, risen, in mouldering finery",
+    "a bone colossus built from the ossuary walls",
+    "a lich-in-waiting, not yet whole",
+    "a ghoul matriarch and her brood",
+    "a wraith that remembers every name chiselled away"
+  ]
+}

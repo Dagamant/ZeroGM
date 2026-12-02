@@ -1,0 +1,15 @@
+{
+  "id": "dungeon.entrance.theme.crypt",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon entrances: crypt",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "Iron gates in a hillside, rusted half open.",
+    "A collapsed mausoleum, with steps down under the rubble.",
+    "A trapdoor behind the altar of a ruined chapel.",
+    "A sinkhole in the graveyard that broke into the vaults.",
+    "A heavy stone door with a keyhole shaped like a hand."
+  ]
+}

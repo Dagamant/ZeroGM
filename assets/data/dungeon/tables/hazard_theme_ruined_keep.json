@@ -1,0 +1,15 @@
+{
+  "id": "dungeon.hazard.theme.ruined_keep",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon hazards: ruined keep",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "a floor that has burnt through above a cellar",
+    "a wall leaning out over the courtyard",
+    "rotten stairs with gaps",
+    "a well shaft without a cover",
+    "{@dungeon.hazard.common}"
+  ]
+}

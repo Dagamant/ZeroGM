@@ -1,0 +1,23 @@
+{
+  "id": "dungeon.room.theme.cave",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon rooms: cave",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "Pillared cavern: stalactites and stalagmites meet like the teeth of a jaw.",
+    "Underground pool: still, clear water that is much deeper than it looks.",
+    "Bat roost: a high dome, the floor thick with droppings.",
+    "Crawlway: a passage so low it must be crossed on hands and knees.",
+    "Crystal grotto: walls sparkle in any light.",
+    "Echo chamber: every sound comes back twice, a little wrong.",
+    "Rubble slope: loose scree leading down to a lower level.",
+    "Painted hall: ancient handprints and hunting scenes on the walls.",
+    "Beast den: bones, fur and a nest of dry grass.",
+    "Underground stream: fast cold water cutting the cave in two.",
+    "Mushroom bank: pale fungus growing waist high.",
+    "Chimney: a vertical shaft with a faint glimmer of daylight above.",
+    "Mud flat: sucking grey mud with old tracks preserved in it."
+  ]
+}

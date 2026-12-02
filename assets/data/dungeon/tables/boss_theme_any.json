@@ -1,0 +1,13 @@
+{
+  "id": "dungeon.boss.theme.any",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon bosses: any",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "the master of this place and its guards",
+    "a great beast in its lair",
+    "an ancient guardian, finally woken"
+  ]
+}

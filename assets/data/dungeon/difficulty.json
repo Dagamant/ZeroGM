@@ -4,9 +4,107 @@
   "version": 1,
   "label": "Difficulty",
   "options": [
-    { "name": "Easy", "description": "Few threats, plenty of ways out." },
-    { "name": "Moderate", "description": "Real danger, but the party should cope." },
-    { "name": "Tough", "description": "Expect losses without good plans." },
-    { "name": "Deadly", "description": "Only the careful or the lucky come back." }
+    {
+      "id": "easy",
+      "name": "Easy",
+      "description": "Few threats, plenty of ways out.",
+      "stock": {
+        "encounter": 25,
+        "hazard": 10,
+        "trap": 10,
+        "treasure": 35,
+        "clue": 30,
+        "npc": 10
+      },
+      "threat": {
+        "trivial": 3,
+        "easy": 5,
+        "fair": 2
+      },
+      "doors": {
+        "open": 5,
+        "door": 5,
+        "locked": 1,
+        "secret": 1,
+        "trapped": 0
+      }
+    },
+    {
+      "id": "moderate",
+      "name": "Moderate",
+      "description": "Real danger, but the party should cope.",
+      "stock": {
+        "encounter": 35,
+        "hazard": 15,
+        "trap": 15,
+        "treasure": 30,
+        "clue": 25,
+        "npc": 8
+      },
+      "threat": {
+        "trivial": 1,
+        "easy": 4,
+        "fair": 4,
+        "tough": 1
+      },
+      "doors": {
+        "open": 4,
+        "door": 5,
+        "locked": 2,
+        "secret": 1,
+        "trapped": 1
+      }
+    },
+    {
+      "id": "tough",
+      "name": "Tough",
+      "description": "Expect losses without good plans.",
+      "stock": {
+        "encounter": 45,
+        "hazard": 20,
+        "trap": 20,
+        "treasure": 30,
+        "clue": 20,
+        "npc": 7
+      },
+      "threat": {
+        "easy": 2,
+        "fair": 5,
+        "tough": 3,
+        "deadly": 1
+      },
+      "doors": {
+        "open": 3,
+        "door": 5,
+        "locked": 3,
+        "secret": 1,
+        "trapped": 2
+      }
+    },
+    {
+      "id": "deadly",
+      "name": "Deadly",
+      "description": "Only the careful or the lucky come back.",
+      "stock": {
+        "encounter": 55,
+        "hazard": 25,
+        "trap": 25,
+        "treasure": 30,
+        "clue": 15,
+        "npc": 5
+      },
+      "threat": {
+        "fair": 3,
+        "tough": 5,
+        "deadly": 3
+      },
+      "doors": {
+        "open": 2,
+        "door": 4,
+        "locked": 3,
+        "secret": 2,
+        "trapped": 3
+      }
+    }
   ]
 }

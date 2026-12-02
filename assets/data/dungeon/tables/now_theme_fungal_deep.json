@@ -1,0 +1,16 @@
+{
+  "id": "dungeon.now.theme.fungal_deep",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon inhabitants: fungal deep",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "mushroom-folk who serve the great fungus",
+    "people who have breathed too many spores",
+    "a druid gone strange, who calls it her garden",
+    "spore-ridden beasts that do not die",
+    "a colony of cave insects farming the fungus",
+    "the fungus itself, which is learning"
+  ]
+}

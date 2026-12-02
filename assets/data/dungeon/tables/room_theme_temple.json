@@ -1,0 +1,23 @@
+{
+  "id": "dungeon.room.theme.temple",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon rooms: temple",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "Nave: rows of stone benches facing a great altar.",
+    "Vestry: robes, censers and locked chests of offerings.",
+    "Cloister: a square garden gone wild, surrounded by arches.",
+    "Ritual bath: a pool of still water, warmer than it should be.",
+    "Bell tower: a cracked bell and a rope that still works.",
+    "Hall of statues: saints and heroes, one of them new.",
+    "Monks' cells: tiny rooms with a cot and a prayer mat each.",
+    "Ossuary of the faithful: bones arranged as a prayer.",
+    "Oracle's chamber: a smoke-filled room around a crack in the floor.",
+    "Scriptorium: holy books, one of them burnt on purpose.",
+    "Treasury of offerings: gold leaf, candles and locked boxes.",
+    "Refectory: long tables, a reading pulpit, bowls still set out.",
+    "Inner sanctum: a curtained shrine nobody may enter."
+  ]
+}

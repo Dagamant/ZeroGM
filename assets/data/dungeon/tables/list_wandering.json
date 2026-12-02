@@ -1,0 +1,11 @@
+{
+  "id": "dungeon.list.wandering",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Wandering encounters",
+  "category": "Dungeons",
+  "description": "What turns up while the party explores",
+  "entries": [
+    "{@dungeon.wandering}"
+  ]
+}

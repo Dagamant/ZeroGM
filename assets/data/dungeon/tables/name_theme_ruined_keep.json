@@ -1,0 +1,14 @@
+{
+  "id": "dungeon.name.theme.ruined_keep",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon names: ruined keep",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "{Fort|Castle|Keep} {@names.any}",
+    "The {Broken|Burnt|Fallen|Black|Shattered} {Keep|Tower|Bastion|Hold}",
+    "{Raven|Wolf|Thorn|Iron|Storm} {Keep|Hold|Watch}",
+    "The {Last|Lost|Traitor's} {Stand|Bastion|Garrison}"
+  ]
+}

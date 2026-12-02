@@ -1,0 +1,61 @@
+{
+  "id": "dungeon.options.size",
+  "type": "option_list",
+  "version": 1,
+  "label": "Size",
+  "options": [
+    {
+      "id": "small",
+      "name": "Small",
+      "description": "5 to 7 rooms. One evening's delve.",
+      "rooms": [
+        5,
+        7
+      ],
+      "grid": [
+        5,
+        3
+      ]
+    },
+    {
+      "id": "medium",
+      "name": "Medium",
+      "description": "8 to 11 rooms.",
+      "rooms": [
+        8,
+        11
+      ],
+      "grid": [
+        6,
+        4
+      ],
+      "weight": 2
+    },
+    {
+      "id": "large",
+      "name": "Large",
+      "description": "12 to 16 rooms. A session or two.",
+      "rooms": [
+        12,
+        16
+      ],
+      "grid": [
+        8,
+        5
+      ]
+    },
+    {
+      "id": "sprawling",
+      "name": "Sprawling",
+      "description": "17 to 24 rooms. A small campaign.",
+      "rooms": [
+        17,
+        24
+      ],
+      "grid": [
+        10,
+        6
+      ]
+    }
+  ]
+}

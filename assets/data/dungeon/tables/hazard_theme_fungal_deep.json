@@ -1,0 +1,15 @@
+{
+  "id": "dungeon.hazard.theme.fungal_deep",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon hazards: fungal deep",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "spores that bring sleep",
+    "a slick of digestive slime",
+    "puffballs that burst into choking clouds",
+    "fungus that grows over anyone who stays still",
+    "{@dungeon.hazard.common}"
+  ]
+}

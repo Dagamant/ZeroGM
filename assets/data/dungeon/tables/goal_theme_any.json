@@ -1,0 +1,15 @@
+{
+  "id": "dungeon.goal.theme.any",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon goals: any",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "recover a lost heirloom",
+    "rescue someone who went in and never came out",
+    "destroy the source of the trouble",
+    "map it for a patron who will not say why",
+    "find the treasure that the stories talk about"
+  ]
+}

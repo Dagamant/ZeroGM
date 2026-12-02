@@ -1,0 +1,18 @@
+{
+  "id": "dungeon.treasure.easy",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Treasure: easy",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "{2d6} silver coins in a rotten purse",
+    "{@tables.loot.trinkets}",
+    "a good knife with a bone handle",
+    "a jar of honey, still good",
+    "a healing draught in a cracked bottle",
+    "{1d6} silver rings on a string",
+    "{@tables.loot.minor}",
+    "a map of the next level, mostly accurate"
+  ]
+}

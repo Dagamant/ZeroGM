@@ -1,0 +1,16 @@
+{
+  "id": "dungeon.origin.theme.mine",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon origins: mine",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "a silver mine that made a town rich, then poor",
+    "a dwarven delving, abandoned in a hurry",
+    "a gem mine worked by prisoners",
+    "an iron mine for a long war",
+    "a prospector's lucky strike, grown into a company mine",
+    "a quarry that kept going down"
+  ]
+}

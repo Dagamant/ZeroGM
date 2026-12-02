@@ -1,0 +1,15 @@
+{
+  "id": "dungeon.entrance.theme.mine",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon entrances: mine",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "A timbered adit with a faded company sign.",
+    "A headframe over a vertical shaft, the cage still working.",
+    "A collapsed entrance with a crawl gap at the top.",
+    "A spoil heap with a tunnel mouth half buried in it.",
+    "An old drainage tunnel coming out by the river."
+  ]
+}

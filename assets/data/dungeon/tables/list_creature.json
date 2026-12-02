@@ -1,0 +1,20 @@
+{
+  "id": "dungeon.list.creature",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Inhabitants",
+  "category": "Dungeons",
+  "description": "Who or what is in the room, any theme",
+  "entries": [
+    "{@dungeon.creature.theme.crypt}",
+    "{@dungeon.creature.theme.cave}",
+    "{@dungeon.creature.theme.ruined_keep}",
+    "{@dungeon.creature.theme.sewer}",
+    "{@dungeon.creature.theme.wizard_tower}",
+    "{@dungeon.creature.theme.temple}",
+    "{@dungeon.creature.theme.mine}",
+    "{@dungeon.creature.theme.bandit_hideout}",
+    "{@dungeon.creature.theme.sunken_ruin}",
+    "{@dungeon.creature.theme.fungal_deep}"
+  ]
+}

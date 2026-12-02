@@ -1,0 +1,22 @@
+{
+  "id": "dungeon.npc.situation",
+  "type": "roll_table",
+  "version": 1,
+  "name": "NPC situations",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "Held prisoner, chained to the wall.",
+    "Lost, out of light and very glad to see anyone.",
+    "Hiding from the inhabitants.",
+    "A rival delver, wary but willing to talk.",
+    "Lives here, and thinks of it as home.",
+    "Trapped by a fallen beam.",
+    "Wounded, with a story to tell.",
+    "Working for the inhabitants, not by choice.",
+    "Here to find the same thing as the party.",
+    "Searching for a missing friend.",
+    "A deserter from the inhabitants.",
+    "Sent by someone in town to spy."
+  ]
+}

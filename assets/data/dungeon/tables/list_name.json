@@ -1,0 +1,20 @@
+{
+  "id": "dungeon.list.name",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon names",
+  "category": "Dungeons",
+  "description": "A name for a dungeon, any theme",
+  "entries": [
+    "{@dungeon.name.theme.crypt}",
+    "{@dungeon.name.theme.cave}",
+    "{@dungeon.name.theme.ruined_keep}",
+    "{@dungeon.name.theme.sewer}",
+    "{@dungeon.name.theme.wizard_tower}",
+    "{@dungeon.name.theme.temple}",
+    "{@dungeon.name.theme.mine}",
+    "{@dungeon.name.theme.bandit_hideout}",
+    "{@dungeon.name.theme.sunken_ruin}",
+    "{@dungeon.name.theme.fungal_deep}"
+  ]
+}

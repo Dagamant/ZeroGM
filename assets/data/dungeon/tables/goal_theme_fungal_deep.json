@@ -1,0 +1,16 @@
+{
+  "id": "dungeon.goal.theme.fungal_deep",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon goals: fungal deep",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "burn out the heart of the fungus before it spreads",
+    "find a cure for the spore sickness in the village",
+    "harvest a rare mushroom for an alchemist",
+    "rescue the villagers walking into the caves in their sleep",
+    "make peace with the mushroom-folk",
+    "find the druid who planted it"
+  ]
+}

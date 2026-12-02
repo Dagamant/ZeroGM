@@ -1,0 +1,16 @@
+{
+  "id": "dungeon.goal.theme.sewer",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon goals: sewer",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "find out why the wells are being poisoned",
+    "recover a ledger dropped down a drain during a chase",
+    "find the missing sewer workers",
+    "clear the way for a secret route into a noble's cellar",
+    "destroy the nest before the swarm reaches the streets",
+    "catch a fugitive hiding below the city"
+  ]
+}

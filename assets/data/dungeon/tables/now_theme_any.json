@@ -1,0 +1,15 @@
+{
+  "id": "dungeon.now.theme.any",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon inhabitants: any",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "a mix of beasts, scavengers and one very bad neighbour",
+    "rival adventurers who got here first",
+    "a monster and its servants",
+    "outcasts who want to be left alone",
+    "nothing living. Something else"
+  ]
+}

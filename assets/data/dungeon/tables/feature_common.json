@@ -1,0 +1,28 @@
+{
+  "id": "dungeon.feature.common",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Room features: common",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "a smell of smoke, from a fire not long out",
+    "a chalk arrow on the wall, pointing back the way you came",
+    "a broken weapon, snapped in half",
+    "a puddle that does not reflect anything",
+    "a skeleton in the corner, one hand pointing",
+    "scratches counting days on the wall",
+    "a single fresh flower on the floor",
+    "a rope dangling from a hole in the ceiling",
+    "a cold spot in the middle of the room",
+    "a dead adventurer's pack, already searched",
+    "writing on the wall in {an old tongue|blood|soot|chalk}: \"{turn back|it lies|count the doors|not the left one}\"",
+    "rubbish swept carefully into one corner",
+    "a sound like breathing, from nowhere",
+    "a lantern hanging from a hook, still lit",
+    "tracks of something with too many legs",
+    "a cracked mirror, turned to face the wall",
+    "a heap of old campfire ash and gnawed bones",
+    "a statue with a missing head; the head is in the next room"
+  ]
+}

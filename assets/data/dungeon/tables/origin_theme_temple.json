@@ -1,0 +1,16 @@
+{
+  "id": "dungeon.origin.theme.temple",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon origins: temple",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "a temple to a god that nobody worships any more",
+    "a monastery cut into the mountain",
+    "a pilgrims' shrine built over a holy spring",
+    "a secret sanctuary for a forbidden faith",
+    "a temple built by a conquering empire to its own gods",
+    "a sanctum where oracles once spoke"
+  ]
+}

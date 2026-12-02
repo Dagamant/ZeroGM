@@ -1,0 +1,14 @@
+{
+  "id": "dungeon.list.treasure",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon treasure",
+  "category": "Dungeons",
+  "description": "Treasure from any difficulty",
+  "entries": [
+    "{@dungeon.treasure.easy}",
+    "{@dungeon.treasure.moderate}",
+    "{@dungeon.treasure.tough}",
+    "{@dungeon.treasure.deadly}"
+  ]
+}

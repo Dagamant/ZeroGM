@@ -1,0 +1,18 @@
+{
+  "id": "dungeon.feature.theme.sewer",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Room features: sewer",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "the sound of carts rumbling overhead",
+    "light falling through a grate",
+    "chalk marks: a thieves' code",
+    "the smell, which is worse here",
+    "a dead lantern still hanging on a hook",
+    "something sloshing out of sight",
+    "{@dungeon.feature.common}",
+    "{@dungeon.feature.common}"
+  ]
+}

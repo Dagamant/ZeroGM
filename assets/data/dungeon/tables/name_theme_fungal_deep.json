@@ -1,0 +1,14 @@
+{
+  "id": "dungeon.name.theme.fungal_deep",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon names: fungal deep",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "The {Glowing|Breathing|Whispering|Pale|Spore} {Deep|Gardens|Grotto|Halls}",
+    "{Mould|Spore|Cap|Gill} {Hollow|Warren|Deep|Garden}",
+    "The {Soft|Sweet|Rotting} {Dark|Kingdom|Underneath}",
+    "{@names.any}'s {Garden|Rot|Bloom}"
+  ]
+}

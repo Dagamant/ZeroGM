@@ -1,0 +1,24 @@
+{
+  "id": "dungeon.room.theme.crypt",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon rooms: crypt",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "Ossuary: skulls and long bones stacked into neat, patterned walls.",
+    "Embalming room: stone tables with drains, jars of dried herbs and natron.",
+    "Mourners' hall: benches, burnt-down candles and a wall of names.",
+    "Burial niches: rows of shelves cut into the rock, each holding a wrapped body.",
+    "Sarcophagus chamber: a carved coffin on a dais, lid slightly askew.",
+    "Gravediggers' store: shovels, lime sacks, rope and a cold brazier.",
+    "Reliquary: little locked cases holding fingers, teeth and hair.",
+    "Collapsed gallery: half the ceiling down, coffins spilled into the rubble.",
+    "Family shrine: painted portraits of the dead, all eyes scratched out.",
+    "Bone chapel: chandeliers and an altar made entirely of bones.",
+    "Flooded vault: black water up to the knee, floating coffin lids.",
+    "Charnel pit: a shaft full of old bones and the smell of lime.",
+    "Watchers' post: an alcove where the tomb guards once kept vigil.",
+    "Grave goods store: shelves of pots, dull weapons and broken toys."
+  ]
+}

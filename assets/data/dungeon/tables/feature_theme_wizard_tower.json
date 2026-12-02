@@ -1,0 +1,18 @@
+{
+  "id": "dungeon.feature.theme.wizard_tower",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Room features: wizard tower",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "a faint hum in the stones",
+    "objects floating a hand's width off the floor",
+    "a talking portrait that lies",
+    "colours that are slightly wrong",
+    "an unfinished letter on a desk",
+    "the smell of ozone and burnt sugar",
+    "{@dungeon.feature.common}",
+    "{@dungeon.feature.common}"
+  ]
+}

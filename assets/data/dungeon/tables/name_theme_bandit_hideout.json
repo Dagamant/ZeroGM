@@ -1,0 +1,14 @@
+{
+  "id": "dungeon.name.theme.bandit_hideout",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon names: bandit hideout",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "{Red|One-Eye|Black|Smiling|Grey} {Jack|Meg|Tom|Sal}'s {Hole|Den|Roost|Cellars}",
+    "The {Thieves'|Robbers'|Outlaws'} {Rest|Hollow|Den|Kitchen}",
+    "The {Wolf's|Fox's|Crow's|Rat's} {Lair|Cellar|Larder}",
+    "{Hangman|Gallows|Coin|Knife} {Cellar|Hollow|Hole}"
+  ]
+}

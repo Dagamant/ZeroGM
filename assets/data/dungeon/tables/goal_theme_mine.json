@@ -1,0 +1,16 @@
+{
+  "id": "dungeon.goal.theme.mine",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon goals: mine",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "find out why the miners stopped coming back",
+    "recover the payroll chest lost in the collapse",
+    "reach the trapped miners before their air runs out",
+    "seal the deep shaft for good",
+    "find the vein of rare ore the old records mention",
+    "deliver a deed to the mine's rightful owner"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "dungeon.feature.theme.cave",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Room features: cave",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "water dripping in a steady rhythm",
+    "a cold wind from somewhere below",
+    "old torch soot on the ceiling",
+    "claw marks on the walls at shoulder height",
+    "glow-worms like a sky full of stars",
+    "a cairn of stones that marks something",
+    "{@dungeon.feature.common}",
+    "{@dungeon.feature.common}"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "dungeon.room.theme.sunken_ruin",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon rooms: sunken ruin",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "Flooded hall: water to the waist, pillars covered in barnacles.",
+    "Air pocket: a high-ceilinged room where the water never reached.",
+    "Throne room: a coral-crusted throne, fish swimming through it.",
+    "Kelp garden: long weeds that wrap around legs.",
+    "Collapsed gallery: rubble and sand, a strong current.",
+    "Dry library: a sealed room of damp but readable books.",
+    "Tidal pool: water that rises and falls with the sea.",
+    "Shell shrine: walls covered in mother-of-pearl.",
+    "Salvagers' camp: rope, crates and a diving bell.",
+    "Drowned kitchens: pots and plates covered in silt.",
+    "Grotto: a room cracked open to the sea, with a beach.",
+    "Underwater stair: a passage that must be swum."
+  ]
+}

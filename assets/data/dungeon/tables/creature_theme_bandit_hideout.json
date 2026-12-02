@@ -1,0 +1,19 @@
+{
+  "id": "dungeon.creature.theme.bandit_hideout",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon creatures: bandit hideout",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "{1d6+2} bandits with clubs and knives",
+    "{1d4} archers on watch",
+    "a pair of guard dogs",
+    "{1d4} bandits arguing about shares",
+    "a bandit veteran and {1d4} new recruits",
+    "a trained bear",
+    "{1d4+1} smugglers hauling crates",
+    "a fence with two bodyguards",
+    "a spy who answers to someone else"
+  ]
+}

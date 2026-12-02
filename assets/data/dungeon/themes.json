@@ -4,12 +4,57 @@
   "version": 1,
   "label": "Theme",
   "options": [
-    { "name": "Crypt", "description": "Tombs, ossuaries and restless dead." },
-    { "name": "Cave", "description": "Natural tunnels, pools and things that live in the dark." },
-    { "name": "Ruined keep", "description": "Collapsed halls of a fallen stronghold." },
-    { "name": "Sewer", "description": "Tunnels, sluices and the city's forgotten underside." },
-    { "name": "Wizard tower", "description": "Stacked chambers, wards and failed experiments." },
-    { "name": "Temple", "description": "Shrines and sanctums of a god, living or dead." },
-    { "name": "Mine", "description": "Shafts, cart tracks and whatever was dug up." }
+    {
+      "id": "crypt",
+      "name": "Crypt",
+      "description": "Tombs, ossuaries and restless dead."
+    },
+    {
+      "id": "cave",
+      "name": "Cave",
+      "description": "Natural tunnels, pools and things that live in the dark.",
+      "shape": "round"
+    },
+    {
+      "id": "ruined_keep",
+      "name": "Ruined keep",
+      "description": "Collapsed halls of a fallen stronghold."
+    },
+    {
+      "id": "sewer",
+      "name": "Sewer",
+      "description": "Tunnels, sluices and the city's forgotten underside."
+    },
+    {
+      "id": "wizard_tower",
+      "name": "Wizard tower",
+      "description": "Stacked chambers, wards and failed experiments."
+    },
+    {
+      "id": "temple",
+      "name": "Temple",
+      "description": "Shrines and sanctums of a god, living or dead."
+    },
+    {
+      "id": "mine",
+      "name": "Mine",
+      "description": "Shafts, cart tracks and whatever was dug up."
+    },
+    {
+      "id": "bandit_hideout",
+      "name": "Bandit hideout",
+      "description": "Hidden cellars and caves full of thieves and loot."
+    },
+    {
+      "id": "sunken_ruin",
+      "name": "Sunken ruin",
+      "description": "Half-flooded halls under a lake, a marsh or the sea."
+    },
+    {
+      "id": "fungal_deep",
+      "name": "Fungal deep",
+      "description": "Glowing caverns where the spores think together.",
+      "shape": "round"
+    }
   ]
 }

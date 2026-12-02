@@ -1,0 +1,14 @@
+{
+  "id": "dungeon.name.theme.mine",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon names: mine",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "The {Old|Abandoned|Cursed|Deep|Flooded} {Silver|Iron|Copper|Gold|Gem} Mine",
+    "{@names.any}'s {Dig|Strike|Shaft|Folly}",
+    "The {Long|Black|Glittering|Singing} {Seam|Gallery|Workings}",
+    "{Dwarf|Widow|Hangman|Lucky} {Hill|Shaft|Pit}"
+  ]
+}

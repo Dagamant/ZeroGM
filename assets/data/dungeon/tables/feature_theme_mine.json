@@ -1,0 +1,18 @@
+{
+  "id": "dungeon.feature.theme.mine",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Room features: mine",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "props creaking under the weight",
+    "a canary cage, empty",
+    "picks left mid-swing",
+    "tapping from behind the rock",
+    "fresh-cut rock that glitters",
+    "carts loaded and never moved",
+    "{@dungeon.feature.common}",
+    "{@dungeon.feature.common}"
+  ]
+}

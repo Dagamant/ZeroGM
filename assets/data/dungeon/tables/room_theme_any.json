@@ -1,0 +1,18 @@
+{
+  "id": "dungeon.room.theme.any",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon rooms: any",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "Chamber: a plain stone room, its purpose forgotten.",
+    "Hall: a long room with pillars down the middle.",
+    "Storeroom: shelves, crates and broken pots.",
+    "Guard post: a table, stools and a view of both doors.",
+    "Shrine: a small altar to a forgotten power.",
+    "Cistern: a pool of still, dark water.",
+    "Living quarters: beds, a hearth and personal things.",
+    "Collapsed room: rubble fills half the space."
+  ]
+}

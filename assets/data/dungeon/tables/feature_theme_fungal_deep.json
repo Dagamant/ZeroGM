@@ -1,0 +1,18 @@
+{
+  "id": "dungeon.feature.theme.fungal_deep",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Room features: fungal deep",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "soft light in pulsing colours",
+    "a sweet smell that makes you sleepy",
+    "fungus growing in the shape of a person",
+    "spores that cling to clothes",
+    "a soft humming in the walls",
+    "footprints that sprout overnight",
+    "{@dungeon.feature.common}",
+    "{@dungeon.feature.common}"
+  ]
+}

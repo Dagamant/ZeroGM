@@ -1,0 +1,15 @@
+{
+  "id": "dungeon.hazard.theme.sunken_ruin",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon hazards: sunken ruin",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "the tide coming in fast",
+    "a strong current through a gap",
+    "slippery seaweed over a drop",
+    "air running out in a flooded passage",
+    "{@dungeon.hazard.common}"
+  ]
+}
