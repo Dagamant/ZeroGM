@@ -7,6 +7,7 @@
 #include "asset_manager.h"
 #include "bindings.h"
 #include "logger.h"
+#include "settings.h"
 #include "theme.h"
 
 #include <algorithm>
@@ -181,7 +182,9 @@ void DiceScreen::build_roller(lv_obj_t* parent) {
     formula_->set_label("");
     formula_->set_placeholder("Type a formula, e.g. 2d6+3");
     formula_->set_max_length(80);
-    formula_->set_text(book_.last_formula());
+    // Settings can pin the formula the roller starts with.
+    const auto start = model::settings::load(services().store).start_formula;
+    formula_->set_text(start.empty() ? book_.last_formula() : start);
     lv_obj_set_width(formula_->root(), view::kScreenWidth - 2 * kPad);
     formula_->set_height(kFormulaHeight);
     lv_obj_align(formula_->root(), LV_ALIGN_TOP_LEFT, kPad, 2);
@@ -937,10 +940,9 @@ bool DiceScreen::handle_key(uint32_t key, bool long_pressed) {
             new_preset(current_formula());
             return true;
         case 'm':
-            book_.set_muted(!book_.muted());
-            save();
+            services().sound.set_effects_enabled(model::settings::toggle_roll_sound(services().store));
             update_status();
-            message(book_.muted() ? "Sound off" : "Sound on");
+            message(services().sound.effects_enabled() ? "Roll sound on" : "Roll sound off");
             return true;
         case 'k':
             if (!motion_.available()) {
@@ -962,7 +964,7 @@ view::KeyHints DiceScreen::hints() const {
         case Mode::Editing:
             return {{"ENT", "Roll"}, {"ESC", "Cancel"}, {"TAB", "Notation"}};
         case Mode::History:
-            return {{"ENT", "Reroll"}, {"BKSP", "Clear"}, {"P", "Presets"}, {"ESC", "Back"}};
+            return {{"ENT", "Reroll"}, {"BKSP x2", "Clear"}, {"P", "Presets"}, {"ESC", "Back"}};
         case Mode::Presets:
             return {{"ENT", "Roll"}, {"N", "New"}, {"E/R", "Edit/Name"}, {"ESC", "Back"}};
         case Mode::Notation:
@@ -979,12 +981,14 @@ view::KeyHints DiceScreen::help() const {
             return {
                 {"ENTER", "Roll the formula"},
                 {"ESC", "Cancel editing"},
-                {"FN + Z / C", "Move the cursor"},
+                {"Fn+Z / Fn+C", "Move the cursor"},
+                {"BKSP", "Delete a character"},
                 {"TAB", "Dice notation guide"},
             };
         case Mode::History:
             return {
-                {"F / X", "Scroll the history"},
+                {"F / X", "Choose a roll"},
+                {"Fn+L / Fn+M", "Page up / down"},
                 {"ENTER", "Roll that formula again"},
                 {"BKSP twice", "Clear the history"},
                 {"P", "Presets"},
@@ -992,26 +996,43 @@ view::KeyHints DiceScreen::help() const {
             };
         case Mode::Presets:
             return {
+                {"F / X", "Choose a preset"},
                 {"ENTER", "Roll the preset"},
                 {"N", "New preset from the formula"},
-                {"E / R", "Edit formula / rename"},
-                {", / .", "Move up / down"},
+                {"E", "Edit the formula"},
+                {"R", "Rename"},
+                {", / .", "Move up / down the list"},
                 {"BKSP twice", "Delete the preset"},
+                {"H", "History"},
+                {"ESC", "Back to the roller"},
             };
         case Mode::Notation:
             return {
                 {"F / X", "Scroll"},
+                {"Fn+L / Fn+M", "Page up / down"},
                 {"ESC", "Back"},
             };
         case Mode::Roller:
             break;
     }
     return {
-        {"1 - 8", "d4 d6 d8 d10 d12 d20 d100 dF"},
-        {"Z / C  - / =", "Dice count for 1-8 (0 resets)"},
-        {"A / D  ENTER", "Adv. / disadv. / roll again"},
-        {"E   ? or N", "Type a formula / notation guide"},
-        {"H P S M", "History, presets, save, sound"},
+        {"", "Quick rolls"},
+        {"1 2 3 4", "Roll d4, d6, d8, d10"},
+        {"5 6 7 8", "Roll d12, d20, d100, dF"},
+        {"Z / C  or  - / =", "Fewer / more dice for 1-8"},
+        {"0", "Back to one die"},
+        {"", "Formula"},
+        {"ENTER SPACE R", "Roll the formula again"},
+        {"A", "Roll with advantage"},
+        {"D", "Roll with disadvantage"},
+        {"E", "Type a formula"},
+        {"? / or N", "Dice notation guide"},
+        {"", "More"},
+        {"H", "History of rolls"},
+        {"P", "Presets"},
+        {"S", "Save the formula as a preset"},
+        {"M", "Roll sound on / off"},
+        {"K", "Shake to roll on / off"},
     };
 }
 
@@ -1036,7 +1057,7 @@ void DiceScreen::set_status(const std::string& text, bool error) {
 
 void DiceScreen::update_status() {
     std::string count = "1-8: x" + std::to_string(book_.quick_count());
-    if (book_.muted()) {
+    if (!services().sound.effects_enabled()) {
         count += "  mute";
     }
     lv_label_set_text(count_, count.c_str());
@@ -1140,9 +1161,7 @@ void DiceScreen::save() {
 }
 
 void DiceScreen::play_sound() {
-    if (!book_.muted()) {
-        services().sound.play(assets().resolve(kRollSound));
-    }
+    services().sound.play_effect(assets().resolve(kRollSound));
 }
 
 void DiceScreen::poll_motion() {

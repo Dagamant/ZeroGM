@@ -1262,55 +1262,83 @@ view::KeyHints NpcScreen::hints() const {
 }
 
 view::KeyHints NpcScreen::help() const {
+    if (prompt_ && prompt_->is_open()) {
+        return {{"ENTER", "Done"}, {"ESC", "Cancel"}, {"Fn+Z / Fn+C", "Move the cursor"}};
+    }
+    view::KeyHints rows;
     switch (mode_) {
         case Mode::Sheet:
-            return {
+            rows = {
                 {"N or SPACE", "New NPC, locked fields stay"},
-                {"L  R  E", "Lock, reroll, edit the field"},
-                {"ENTER  V", "Read the field, the whole NPC"},
-                {"S  O  G", "Save to the hub, options, names"},
-                {"Z / C  H", "Earlier / later NPCs, guide"},
+                {"F / X", "Choose a field"},
+                {"Fn+L / Fn+M", "Page up / down"},
+                {"ENTER", "Read the field in full"},
+                {"L", "Lock / unlock the field"},
+                {"R", "Reroll the field"},
+                {"E", "Type your own text"},
+                {"V", "Read the whole NPC"},
+                {"S", "Save to the campaign hub"},
+                {"Z / C", "Earlier / later NPCs"},
+                {"O", "Options: people, role, age"},
+                {"G", "Name generator"},
             };
+            break;
         case Mode::Field:
-            return {
+            rows = {
                 {"Z / C", "Previous / next field"},
-                {"L  R  E", "Lock, reroll, edit"},
                 {"F / X", "Scroll a long text"},
+                {"L", "Lock / unlock"},
+                {"R", "Reroll"},
+                {"E", "Type your own text"},
                 {"S", "Save the NPC to the hub"},
                 {"ESC or ENTER", "Back to the sheet"},
             };
+            break;
         case Mode::Read:
-            return {
+            rows = {
                 {"F / X", "Scroll"},
+                {"Fn+L / Fn+M", "Page up / down"},
                 {"S", "Save the NPC to the hub"},
                 {"ESC or V", "Back to the sheet"},
             };
+            break;
         case Mode::Options:
-            return {
+            rows = {
                 {"F / X", "Choose an option"},
                 {"Z / C", "Change it"},
                 {"ENTER", "List every choice"},
                 {"BKSP", "Back to Any"},
-                {"N  ESC", "New NPC, back to the sheet"},
+                {"N or SPACE", "New NPC, these options"},
+                {"ESC", "Back to the sheet"},
             };
+            break;
         case Mode::Choices:
-            return {
+            rows = {
                 {"F / X", "Move"},
                 {"ENTER", "Pick it"},
                 {"ESC", "Back without changing"},
             };
+            break;
         case Mode::Names:
-            return {
+            rows = {
                 {"N, R or SPACE", "Ten more names"},
-                {"Z / C", "Change style or gender (top rows)"},
-                {"ENTER on a name", "Use it for the NPC on the sheet"},
+                {"F / X", "Choose a name or a top row"},
+                {"Z / C", "Style / gender (top rows)"},
+                {"ENTER on a name", "Use it on the sheet"},
                 {"ENTER on a top row", "List the styles or genders"},
                 {"ESC", "Back to the sheet"},
             };
-        case Mode::Help:
             break;
+        case Mode::Help:
+            return {{"F / X", "Scroll"}, {"Fn+L / Fn+M", "Page up / down"}, {"ESC or H", "Back"}};
     }
-    return {{"F / X", "Scroll"}, {"ESC or H", "Back"}};
+    const view::KeyHints common = {
+        {"", "Anywhere in the NPC generator"},
+        {"U", "Reload content files"},
+        {"H or ?", "Full guide"},
+    };
+    rows.insert(rows.end(), common.begin(), common.end());
+    return rows;
 }
 
 // ---------------------------------------------------------------------------

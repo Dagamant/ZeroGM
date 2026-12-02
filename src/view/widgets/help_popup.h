@@ -10,6 +10,8 @@
 #include "keys.h"
 
 #include <array>
+#include <cstddef>
+#include <cstdint>
 #include <string>
 
 namespace app {
@@ -29,10 +31,17 @@ public:
               app::AssetManager& assets);
 
     void build() override;
-    // Shows up to five rows for the current screen, with a short badge such as "DICE".
+    // Shows every key for the current screen, with a short badge such as "DICE".
+    // Five rows fit at once; F/X (or the arrows) scroll, Fn+L / Fn+M page.
+    // A row with an empty key is drawn as a section heading. The keys that
+    // work everywhere are added at the end.
     void show(const std::string& badge, const KeyHints& rows);
     void hide();
     bool visible() const;
+    // Keys while the popup is open. Returns true when the key scrolled.
+    bool handle_key(uint32_t key);
+
+    static constexpr std::size_t kVisibleRows = 5;
 
 private:
     struct RowWidgets {
@@ -41,7 +50,8 @@ private:
         lv_obj_t* action{nullptr};
     };
 
-    void update_rows(const std::string& badge, const KeyHints& rows);
+    void render_rows();
+    void scroll_to(std::size_t first);
     void apply_theme();
     static void backdrop_clicked_cb(lv_event_t* event);
     static void theme_observer_cb(lv_observer_t* observer, lv_subject_t* subject);
@@ -52,7 +62,11 @@ private:
     lv_obj_t* title_{nullptr};
     lv_obj_t* page_badge_{nullptr};
     lv_obj_t* footer_{nullptr};
-    std::array<RowWidgets, 5> rows_{};
+    lv_obj_t* scroll_track_{nullptr};
+    lv_obj_t* scroll_thumb_{nullptr};
+    std::array<RowWidgets, kVisibleRows> rows_{};
+    KeyHints entries_;
+    std::size_t first_{0};
 };
 
 } // namespace view::widgets

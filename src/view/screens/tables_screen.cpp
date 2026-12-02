@@ -7,6 +7,7 @@
 #include "asset_manager.h"
 #include "bindings.h"
 #include "campaign.h"
+#include "settings.h"
 #include "logger.h"
 #include "table_tools.h"
 #include "theme.h"
@@ -420,9 +421,7 @@ void TablesScreen::roll(const std::string& table_id) {
     result->time = model::table::wall_clock_now();
     history_.add(std::move(*result));
     save_state();
-    if (!muted_) {
-        services().sound.play(assets().resolve(kRollSound));
-    }
+    services().sound.play_effect(assets().resolve(kRollSound));
     show_result(0, true);
 }
 
@@ -476,15 +475,13 @@ void TablesScreen::load_state() {
     std::string error;
     if (const auto json = services().store.load(model::rolltable::kHistoryStore, &error)) {
         history_ = model::rolltable::History::from_json(*json);
-        muted_ = json->is_object() && json->value("muted", false);
     } else if (!error.empty()) {
         LOG_WARN("tables: {}", error);
     }
 }
 
 void TablesScreen::save_state() {
-    auto json = history_.to_json();
-    json["muted"] = muted_;
+    const auto json = history_.to_json();
     if (auto result = services().store.save(model::rolltable::kHistoryStore, json); !result) {
         LOG_WARN("tables: could not save: {}", result.error);
     }
@@ -612,9 +609,8 @@ bool TablesScreen::handle_key(uint32_t key, bool long_pressed) {
             reload();
             return true;
         case 'm':
-            muted_ = !muted_;
-            save_state();
-            message(muted_ ? "Roll sound off" : "Roll sound on");
+            services().sound.set_effects_enabled(model::settings::toggle_roll_sound(services().store));
+            message(services().sound.effects_enabled() ? "Roll sound on" : "Roll sound off");
             return true;
         default:
             break;
@@ -746,43 +742,53 @@ view::KeyHints TablesScreen::hints() const {
 }
 
 view::KeyHints TablesScreen::help() const {
+    view::KeyHints rows;
     switch (mode_) {
         case Mode::Categories:
-            return {
+            rows = {
                 {"F / X", "Choose a category"},
+                {"Fn+L / Fn+M", "Page up / down"},
                 {"ENTER", "Open it"},
-                {"L", "Log of earlier results"},
-                {"U  M", "Reload tables, sound on / off"},
-                {"H", "Full guide and your own tables"},
             };
+            break;
         case Mode::Tables:
-            return {
+            rows = {
                 {"F / X", "Choose a table"},
-                {"ENTER or R", "Roll on it"},
+                {"ENTER R SPACE", "Roll on it"},
                 {"ESC or Z", "Back to the categories"},
-                {"L  U  M", "Log, reload, sound on / off"},
-                {"H", "Full guide and your own tables"},
             };
+            break;
         case Mode::Result:
-            return {
-                {"ENTER, R or SPACE", "Roll again on this table"},
+            rows = {
+                {"ENTER R SPACE", "Roll again on this table"},
                 {"Z / C", "Older / newer result"},
                 {"F / X", "Scroll a long result"},
-                {"S", "Save it to the campaign session log"},
-                {"L  ESC", "Log of results, back to the tables"},
+                {"Fn+L / Fn+M", "Page up / down"},
+                {"S", "Save it to the session log"},
+                {"ESC", "Back to the tables"},
             };
+            break;
         case Mode::Log:
-            return {
+            rows = {
                 {"F / X", "Choose a result"},
                 {"ENTER", "Open it in full"},
-                {"S", "Save it to the campaign session log"},
+                {"S", "Save it to the session log"},
                 {"BKSP twice", "Clear the log"},
                 {"ESC", "Back"},
             };
-        case Mode::Help:
             break;
+        case Mode::Help:
+            return {{"F / X", "Scroll"}, {"Fn+L / Fn+M", "Page up / down"}, {"ESC or H", "Back"}};
     }
-    return {{"F / X", "Scroll"}, {"ESC or H", "Back"}};
+    const view::KeyHints common = {
+        {"", "Anywhere in roll tables"},
+        {"L", "Log of earlier results"},
+        {"U", "Reload tables from files"},
+        {"M", "Roll sound on / off"},
+        {"H or ?", "Full guide, your own tables"},
+    };
+    rows.insert(rows.end(), common.begin(), common.end());
+    return rows;
 }
 
 // ---------------------------------------------------------------------------

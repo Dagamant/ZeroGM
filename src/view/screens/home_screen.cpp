@@ -27,6 +27,8 @@ const char* tool_icon(model::AppPage page) {
             return view::ICON_USERS;
         case model::AppPage::Dungeons:
             return view::ICON_CASTLE;
+        case model::AppPage::Settings:
+            return view::ICON_GEAR;
         case model::AppPage::Gallery:
             return view::ICON_WRENCH;
         case model::AppPage::Home:
@@ -96,7 +98,7 @@ bool HomeScreen::handle_key(uint32_t key, bool long_pressed) {
 }
 
 view::KeyHints HomeScreen::hints() const {
-    return {{"F/X", "Move"}, {"ENT", "Open"}, {"1-6", "Jump"}, {"HOLD ESC", "Quit"}};
+    return {{"F/X", "Move"}, {"ENT", "Open"}, {"1-7", "Jump"}, {"HOLD ESC", "Quit"}};
 }
 
 view::KeyHints HomeScreen::help() const {
@@ -104,6 +106,7 @@ view::KeyHints HomeScreen::help() const {
         {"F / X  or arrows", "Choose a tool"},
         {"ENTER", "Open the tool"},
         {"1 - 6", "Open a tool directly"},
+        {"7", "Settings"},
         {"T", "Light / dark theme"},
         {"HOLD ESC", "Quit ZeroGM"},
     };

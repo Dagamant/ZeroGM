@@ -6,7 +6,7 @@
 
 cmake_minimum_required(VERSION 3.31)
 
-project(zerogm VERSION 0.8.0 LANGUAGES C CXX)
+project(zerogm VERSION 1.0.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -534,12 +534,13 @@ target_include_directories(${PROJECT_NAME}_view
         ${CMAKE_CURRENT_SOURCE_DIR}/src/platform
 )
 
-# Developer screens (widget gallery) on the home launcher. On until 1.0 so
-# device test builds can exercise the shared widgets on real hardware.
-set(ZEROGM_DEV_TOOLS ON CACHE BOOL "List developer test screens such as the widget gallery")
+# Developer screens (widget gallery) on the home launcher. Off for releases;
+# turn on with -DZEROGM_DEV_TOOLS=ON to test the shared widgets.
+option(ZEROGM_DEV_TOOLS "List developer test screens such as the widget gallery" OFF)
 target_compile_definitions(${PROJECT_NAME}_view
     PUBLIC
         ZEROGM_DEV_TOOLS=$<BOOL:${ZEROGM_DEV_TOOLS}>
+        ZEROGM_VERSION="${PROJECT_VERSION}"
 )
 
 target_link_libraries(${PROJECT_NAME}_view

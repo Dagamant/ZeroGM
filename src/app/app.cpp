@@ -12,17 +12,20 @@
 #include "keys.h"
 #include "logger.h"
 #include "linux_input.h"
+#include "process_stats.h"
 #include "screenshot_service.h"
 #include "screen_manager.h"
 #include "services.h"
 #include "npc.h"
 #include "roll_tables.h"
+#include "settings.h"
 #include "sound_player.h"
 #include "base_viewmodel.h"
 #include "theme.h"
 #include "timer_alerts.h"
 #include "toast.h"
 
+#include <chrono>
 #include <cstdlib>
 #include <filesystem>
 #include <memory>
@@ -71,24 +74,45 @@ struct DarkModePersistence {
     bool last_dark_mode;
 };
 
-std::string writable_config_path() {
-#if USE_DESKTOP
-    return APP_CONFIG_FILE;
-#else
+// Per-user config folder. Versions before 1.0 used "template-app".
+std::string config_path_in(const char* folder) {
     if (const char* xdg_config_home = std::getenv("XDG_CONFIG_HOME")) {
         const std::filesystem::path root(xdg_config_home);
         if (!root.empty() && root.is_absolute()) {
-            return (root / "template-app" / "zerogm.conf").string();
+            return (root / folder / "zerogm.conf").string();
         }
     }
     if (const char* home = std::getenv("HOME")) {
         const std::filesystem::path root(home);
         if (!root.empty() && root.is_absolute()) {
-            return (root / ".config" / "template-app" / "zerogm.conf").string();
+            return (root / ".config" / folder / "zerogm.conf").string();
         }
     }
     return APP_CONFIG_FILE;
+}
+
+std::string writable_config_path() {
+#if USE_DESKTOP
+    return APP_CONFIG_FILE;
+#else
+    return config_path_in("zerogm");
 #endif
+}
+
+// Where to read the theme from: the user's file, the one an older version
+// wrote, or the system default.
+std::string readable_config_path(const std::string& user_path) {
+    std::error_code error;
+    if (user_path != APP_CONFIG_FILE && std::filesystem::is_regular_file(user_path, error)) {
+        return user_path;
+    }
+#if !USE_DESKTOP
+    if (const auto legacy = config_path_in("template-app");
+        legacy != APP_CONFIG_FILE && std::filesystem::is_regular_file(legacy, error)) {
+        return legacy;
+    }
+#endif
+    return APP_CONFIG_FILE;
 }
 
 void persist_dark_mode_observer(lv_observer_t* observer, lv_subject_t* subject) {
@@ -174,6 +198,8 @@ private:
         if (help_popup_->visible()) {
             if (key == LV_KEY_ESC && !long_pressed) {
                 help_popup_->hide();
+            } else {
+                help_popup_->handle_key(key);
             }
             return true;
         }
@@ -300,6 +326,11 @@ lv_display_t* init_device_display() {
 } // namespace
 
 int Application::run() {
+    const auto started = std::chrono::steady_clock::now();
+    const auto elapsed_ms = [started]() {
+        return std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - started)
+            .count();
+    };
     logger::Logger::init();
     logger::Logger::set_tag("zerogm");
 
@@ -312,13 +343,7 @@ int Application::run() {
 
     viewmodel::BaseViewModel view_model;
     const std::string user_config_path = writable_config_path();
-    std::string loaded_config_path = APP_CONFIG_FILE;
-    if (user_config_path != APP_CONFIG_FILE) {
-        std::error_code filesystem_error;
-        if (std::filesystem::is_regular_file(user_config_path, filesystem_error)) {
-            loaded_config_path = user_config_path;
-        }
-    }
+    const std::string loaded_config_path = readable_config_path(user_config_path);
 
     ApplicationConfig config;
     std::string config_error;
@@ -351,10 +376,14 @@ int Application::run() {
     simulator_frame.bind_dark_mode(view_model.dark_mode_subject());
 #endif
 
+    LOG_INFO("startup: display ready at {} ms", elapsed_ms());
+
     services::Services app_services;
     LOG_INFO("data dir: {}", app_services.store.root().string());
     load_content(app_services.content, assets, app_services.store);
+    LOG_INFO("startup: content loaded at {} ms", elapsed_ms());
     app_services.sound.set_player(make_sound_player());
+    app_services.sound.set_effects_enabled(model::settings::load(app_services.store).roll_sound);
 
     // Load the timers before any screen can show them.
     TimerAlerts timer_alerts(view_model, assets, app_services);
@@ -374,6 +403,11 @@ int Application::run() {
     auto* dark_mode_observer = lv_subject_add_observer(view_model.dark_mode_subject(),
                                                         persist_dark_mode_observer,
                                                         &dark_mode_persistence);
+
+    // The first frame: the home screen is built and drawn.
+    lv_timer_handler();
+    lv_refr_now(display);
+    LOG_INFO("startup: first frame at {} ms, rss {} KiB", elapsed_ms(), platform::resident_memory_kib());
 
     bool running = true;
     auto* quit_observer = lv_subject_add_observer(view_model.quit_requested_subject(),
