@@ -111,7 +111,7 @@ System-agnostic NPC generation with selectable options.
 - Save the result to the campaign hub as an NPC entry.
 - All content driven by the M3 table engine and data files.
 
-## M6: Dungeon generator
+## M6: Dungeon generator (done)
 
 System-agnostic dungeon generation with selectable options.
 

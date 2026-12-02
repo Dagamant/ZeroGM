@@ -34,7 +34,7 @@ the [CardputerZero app template](https://github.com/CardputerZero/Template).
 
 ## Status
 
-**M5, NPC generator**: done. **M4, campaign hub**: done. **M3, roll tables**: done. **M2, timers and counters**: done. **M1, dice roller**: done. **M0, foundation**: the app shell and shared pieces are in
+**M6, dungeon generator**: done. **M5, NPC generator**: done. **M4, campaign hub**: done. **M3, roll tables**: done. **M2, timers and counters**: done. **M1, dice roller**: done. **M0, foundation**: the app shell and shared pieces are in
 place. The home launcher lists every tool; tools not built yet open a page describing
 what is coming and in which milestone. Until 1.0 the launcher also lists a widget gallery (key 0) for
 testing the shared widgets; turn it off with `-DZEROGM_DEV_TOOLS=OFF`.
@@ -46,7 +46,7 @@ Open the run under the **Actions** tab (or the PR's checks), download the
 `zerogm-deb` artifact, unzip it, copy the `.deb` to the Cardputer and install it:
 
 ```sh
-sudo apt install --no-install-recommends ./ZeroGM_0.7.0_rev1_arm64.deb
+sudo apt install --no-install-recommends ./ZeroGM_0.8.0_rev1_arm64.deb
 ```
 
 Pushing a tag such as `v0.1.0` also attaches the `.deb` to a GitHub release. To build
@@ -250,7 +250,7 @@ file with the id of an existing campaign replaces it after a second Enter.
 
 Campaigns are saved in `campaigns/<id>.json` in the data folder. Other tools can add
 to them: the roll tables save results to the session log, and the NPC and dungeon
-generator saves NPCs as entries (the dungeon generator, M6, will save dungeons).
+generator saves NPCs as entries, and the dungeon generator saves dungeons.
 
 ## NPC generator
 
@@ -300,12 +300,71 @@ and fall back to the `.any` table when there is none for a pick, so a new people
 only needs its option entry to work. Details in
 [`assets/data/README.md`](assets/data/README.md); U reloads, H lists problems.
 
+## Dungeon generator
+
+<p>
+  <img src="./screenshot/zerogm-dungeon-map-dark.png" alt="A generated crypt on the map" width="320" />
+  <img src="./screenshot/zerogm-dungeon-room-dark.png" alt="One room of a dungeon" width="320" />
+</p>
+<p>
+  <img src="./screenshot/zerogm-dungeon-map-light.png" alt="The same map in light mode, with doors and room marks" width="320" />
+  <img src="./screenshot/zerogm-dungeon-wander-light.png" alt="A wandering encounter roll" width="320" />
+</p>
+
+System-agnostic dungeons in one key press: a map, every room stocked, a story and
+a wandering table. Ten themes (crypt, cave, ruined keep, sewer, wizard tower,
+temple, mine, bandit hideout, sunken ruin, fungal deep), four sizes from 5 to 24
+rooms, four difficulties and four layouts (branching, winding, looping, hub). All
+original content: about 1,000 entries in 150 tables.
+
+**The map** shows the whole dungeon. The arrow keys walk from room to room (1 to 9
+jump to a room by number), and the line under the map says what the selected room
+holds. M (or + and -) zooms in to near and close, and the map glides to follow you.
+A new dungeon draws itself in from the entrance. The arrow under room 1 is the way
+in, the goal room has an amber outline, blocks on corridors are doors (amber locked,
+red trapped), a dashed corridor is a secret door, and zoomed in, dots show an
+encounter, a trap or hazard, treasure or someone to talk to. V marks a room visited
+and shades it.
+
+**Rooms** (Enter) have a description, the exits with their doors, a feature, and
+by chance an encounter, a hazard, a trap (with its tell and what it costs),
+treasure, a clue that can point to other rooms, or someone to meet: a person from
+the NPC generator, with a reason to be there. Encounters say who, what they are
+doing and how hard a fight it would be: trivial, easy, fair fight, tough or deadly,
+with no stat blocks. The goal room holds the dungeon's goal, a tougher guardian and
+a hoard. Z / C step through the rooms, R rerolls one room and leaves the rest.
+
+**Overview (I)**: what it was built as, what happened, who is there now, the goal,
+a hook, a rumour (and whether it is true) and the d6 wandering table. **W** rolls
+on it with a bouncing d6. **L** lists the rooms, **D** the last 12 dungeons.
+
+**Options (O):** theme, size, difficulty and layout (Any picks at random), and the
+**seed**. The same seed and options always build the same dungeon; Enter on the Seed
+row types one, and any word works as a seed.
+
+**Saving (S)** adds a Dungeon entry to the current campaign: theme, difficulty,
+status (rooms visited) and seed in the fields, the overview and every room in the
+notes, and the theme as a tag. Saving again asks first. Options and earlier
+dungeons are kept in `dungeon_generator.json`.
+
+| Key | Map | Room |
+| --- | --- | --- |
+| F / X / Z / C | Walk to the next room | Scroll, previous / next room |
+| Enter | Open the room | Back to the map |
+| N or Space | New dungeon | |
+| R  V | Reroll the room, mark visited | Reroll, visited |
+| M, + / - | Zoom | |
+| Other | L rooms, I overview, W wandering, O options, D earlier, S save | W wandering, S save |
+
+**Your own themes and tables** go in the content folder like the other tools; see
+[`assets/data/README.md`](assets/data/README.md). U reloads, H lists problems.
+
 ## Data and content
 
 - **Your data** is saved as JSON under `$XDG_DATA_HOME/zerogm/`, or
   `~/.local/share/zerogm/` when that is not set. Set `ZEROGM_DATA_DIR` to use another
   folder (handy for the simulator and tests).
-- **Content** (roll tables, option lists, name styles and the NPC generator) lives in
+- **Content** (roll tables, option lists, name styles and the NPC and dungeon generators) lives in
   [`assets/data/`](assets/data/README.md). Put your own files, or replacements for
   built-in ones, in `<data dir>/content/`. Files with mistakes are skipped, and the log
   names the file, the field and the problem.
@@ -689,7 +748,7 @@ By default, the debian package is copied to '$HOME' folder, normally it's under 
 On your device, install the copied package with `apt` and replace the package file name with the one you copied:
 
 ```shell
-sudo apt install --no-install-recommends ./ZeroGM_0.7.0_rev1_arm64.deb
+sudo apt install --no-install-recommends ./ZeroGM_0.8.0_rev1_arm64.deb
 ```
 
 
@@ -746,7 +805,7 @@ Debian packages are produced with CPack and written to `dist/`. The package file
 Default example:
 
 ```text
-dist/ZeroGM_0.7.0_rev1_arm64.deb
+dist/ZeroGM_0.8.0_rev1_arm64.deb
 ```
 
 Package layout:

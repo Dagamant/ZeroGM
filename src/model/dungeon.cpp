@@ -561,6 +561,8 @@ Dungeon Engine::generate(const Settings& settings, Seed seed) const {
     for (auto& [key, value] : dungeon.values) {
         value = trim(value);
     }
+    // "Sevens's Garden" reads better as "Sevens' Garden".
+    replace_all(dungeon.values["name"], "s's ", "s' ");
     const auto round = round_themes_.find(dungeon.pick("theme"));
     dungeon.round = round != round_themes_.end() && round->second;
 

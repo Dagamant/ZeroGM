@@ -9,6 +9,6 @@
     "The {Glowing|Breathing|Whispering|Pale|Spore} {Deep|Gardens|Grotto|Halls}",
     "{Mould|Spore|Cap|Gill} {Hollow|Warren|Deep|Garden}",
     "The {Soft|Sweet|Rotting} {Dark|Kingdom|Underneath}",
-    "{@names.any}'s {Garden|Rot|Bloom}"
+    "{@dungeon.founder}'s {Garden|Rot|Bloom}"
   ]
 }

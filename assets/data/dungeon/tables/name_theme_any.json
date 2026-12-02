@@ -6,8 +6,8 @@
   "category": "Dungeons",
   "hidden": true,
   "entries": [
-    "The {Old|Lost|Forgotten|Deep|Black|Silent} {Halls|Vaults|Depths|Warren|Delve} of {@names.any}",
-    "{@names.any}'s {Hole|Folly|Delve|Vault}",
+    "The {Old|Lost|Forgotten|Deep|Black|Silent} {Halls|Vaults|Depths|Warren|Delve} of {@dungeon.founder}",
+    "{@dungeon.founder}'s {Hole|Folly|Delve|Vault}",
     "The {Under|Hollow|Hidden} {Place|Way|Halls}"
   ]
 }

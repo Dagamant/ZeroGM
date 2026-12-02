@@ -6,7 +6,7 @@
   "category": "Dungeons",
   "hidden": true,
   "entries": [
-    "The {Drowned|Sunken|Weeping|Silted} {Halls|City|Palace|Temple} of {@names.any}",
+    "The {Drowned|Sunken|Weeping|Silted} {Halls|City|Palace|Temple} of {@dungeon.founder}",
     "{Tide|Salt|Mire|Lake} {Hall|Court|Throne|Deep}",
     "The {Green|Grey|Murky|Pearl} {Deeps|Depths|Vaults}",
     "The {Drowned|Last|Lost} {King's|Queen's|Prince's} {Court|Palace}"

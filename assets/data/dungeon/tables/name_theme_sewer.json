@@ -8,7 +8,7 @@
   "entries": [
     "The {Old|Deep|King's|Drowned} {Drains|Sewers|Culverts|Cisterns}",
     "{Rat|Rot|Mire|Gutter} {Run|Warren|Under|Halls}",
-    "The {Undercity|Underway|Overflow} of {@names.any}",
+    "The {Undercity|Underway|Overflow} of {@dungeon.founder}",
     "{Low|Black|Bitter} {Water|Tunnels|Channel}"
   ]
 }

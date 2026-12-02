@@ -9,6 +9,6 @@
     "The {Black|Dripping|Echoing|Glittering|Whispering} {Caves|Hollows|Grotto|Deeps}",
     "{Wolf|Bat|Bear|Serpent|Troll} {Hole|Den|Throat|Caves}",
     "The {Long|Narrow|Cold} {Dark|Gullet|Crawl}",
-    "{@names.any}'s {Folly|Drop|Hollow}"
+    "{@dungeon.founder}'s {Folly|Drop|Hollow}"
   ]
 }
