@@ -1,11 +1,11 @@
 {
   "app_name": "ZeroGM",
   "package_name": "zerogm",
-  "version": "0.8.0",
+  "version": "1.0.0",
   "description": "System-agnostic game master toolkit for tabletop RPGs",
   "store": {
     "summary": "Dice, roll tables, generators, timers and campaign notes for tabletop RPG game masters.",
-    "description": "ZeroGM is an offline, system-agnostic game master toolkit: an animated dice roller, roll tables for encounters and events, NPC and dungeon generators, timers and counters, and a campaign hub for notes on characters, NPCs, locations, factions, dungeons and sessions.",
+    "description": "ZeroGM is an offline, system-agnostic game master toolkit for the Cardputer Zero: an animated dice roller with presets and full dice notation, timers, counters and an initiative tracker with alarms that ring in the background, roll tables for encounters, events, weather, rumours and loot, NPC and dungeon generators, and a campaign hub for notes on characters, NPCs, locations, factions, dungeons and sessions. Everything is keyboard driven, every screen has a key help popup, and the content is plain JSON you can extend with your own tables.",
     "categories": [
       "TODO: pick 1-2 real categories from docs/APP_BUILDER_JSON.md"
     ],
@@ -13,8 +13,13 @@
       "screenshot/zerogm-home-light.png",
       "screenshot/zerogm-dice-light.png",
       "screenshot/zerogm-dice-dark.png",
-      "screenshot/zerogm-home-dark.png",
-      "screenshot/zerogm-gallery-dark.png"
+      "screenshot/zerogm-timers-light.png",
+      "screenshot/zerogm-tables-result-dark.png",
+      "screenshot/zerogm-campaign-hub-light.png",
+      "screenshot/zerogm-npc-sheet-dark.png",
+      "screenshot/zerogm-dungeon-map-dark.png",
+      "screenshot/zerogm-settings-dark.png",
+      "screenshot/zerogm-help-dark.png"
     ],
     "icon": "assets/images/zerogm.png",
     "license": "MIT",

@@ -123,7 +123,7 @@ System-agnostic dungeon generation with selectable options.
 - Scrollable, zoomable map view sized for 320x170, plus a room-by-room list view.
 - Save to the campaign hub as a dungeon entry, including the seed.
 
-## M7: Polish and 1.0 release
+## M7: Polish and 1.0 release (done)
 
 - Help popup for every screen with its key bindings.
 - Settings: theme, sound on/off, default dice, data reset.

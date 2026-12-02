@@ -24,49 +24,70 @@
   <p>A system-agnostic game master toolkit for tabletop RPGs, for the CardputerZero.</p>
 </div>
 
-ZeroGM puts the tools a game master reaches for at the table on a pocket device:
-an animated dice roller, timers and counters, roll tables, NPC and dungeon
-generators, and a campaign hub for notes. It works offline, uses neutral language
-instead of any one game's rules, and keeps its content in editable JSON files.
+ZeroGM puts the tools a game master reaches for at the table on a pocket device. It
+works offline, uses neutral language instead of any one game's rules, and keeps its
+content in plain JSON files you can extend with your own tables.
 
-The plan, milestone by milestone, is in [ROADMAP.md](ROADMAP.md). ZeroGM is built on
-the [CardputerZero app template](https://github.com/CardputerZero/Template).
+ZeroGM 1.0 is built on the [CardputerZero app template](https://github.com/CardputerZero/Template).
+How it got here, milestone by milestone, is in [ROADMAP.md](ROADMAP.md).
 
-## Status
+## Features
 
-**M6, dungeon generator**: done. **M5, NPC generator**: done. **M4, campaign hub**: done. **M3, roll tables**: done. **M2, timers and counters**: done. **M1, dice roller**: done. **M0, foundation**: the app shell and shared pieces are in
-place. The home launcher lists every tool; tools not built yet open a page describing
-what is coming and in which milestone. Until 1.0 the launcher also lists a widget gallery (key 0) for
-testing the shared widgets; turn it off with `-DZEROGM_DEV_TOOLS=OFF`.
+- **Dice roller**: any formula (`4d6kh3`, `3d6!`, `6d10>=8`, `4dF`...), quick keys for
+  d4 to d100, advantage and disadvantage, animated dice, history, presets, shake to roll.
+- **Timers and counters**: named countdowns and stopwatches with alarms that also ring
+  when ZeroGM is closed, counters for hit points and torches, and an initiative tracker.
+- **Roll tables**: encounters by location, strange events, camp events, weather,
+  taverns, rumours, trinkets and loot, with nested and inline rolls. Add your own.
+- **Campaign hub**: characters, NPCs, locations, factions, dungeons and sessions, with
+  fields, tags, links, search, a timestamped session log, and Markdown / JSON export.
+- **NPC generator**: name, look, voice, trait, motive, secret and hook, with options,
+  locks and rerolls, twelve naming styles and a name generator.
+- **Dungeon generator**: themed, seeded dungeons with a zoomable map, rooms, threats,
+  traps, treasure, clues and wandering encounters.
+- **Settings**: theme, roll sounds, timer alarms, how the dice roller starts, and data reset.
+- **Help on every screen**: press Help (Fn+H) for every key the current screen uses.
 
-## Device test builds
+## Install
 
-Every pull request and every push to `main` builds an arm64 `.deb` in GitHub Actions.
-Open the run under the **Actions** tab (or the PR's checks), download the
-`zerogm-deb` artifact, unzip it, copy the `.deb` to the Cardputer and install it:
+Download the `.deb` from the [releases](https://github.com/Dagamant/ZeroGM/releases)
+(or from a pull request's `zerogm-deb` build artifact), copy it to the Cardputer Zero
+and install it:
 
 ```sh
-sudo apt install --no-install-recommends ./ZeroGM_0.8.0_rev1_arm64.deb
+sudo apt install --no-install-recommends ./ZeroGM_1.0.0_rev1_arm64.deb
 ```
 
-Pushing a tag such as `v0.1.0` also attaches the `.deb` to a GitHub release. To build
-one locally: `cmake --workflow --preset cp0-cross-package` (needs
-`g++-aarch64-linux-gnu`; the CardputerZero sysroot is downloaded on first run).
+ZeroGM then shows up in the launcher. Every pull request and every push to `main`
+builds an arm64 `.deb` in GitHub Actions, and pushing a tag such as `v1.0.0` attaches
+it to a GitHub release. To build one yourself see
+[CardputerZero cross build](#cardputerzero-cross-build).
 
 ## Using ZeroGM
+
+<p>
+  <img src="./screenshot/zerogm-home-dark.png" alt="Home launcher in dark mode" width="320" />
+  <img src="./screenshot/zerogm-help-dark.png" alt="Key help popup for the dice roller" width="320" />
+</p>
+
+Each tool has a number on the home launcher. The bottom bar always shows the main keys
+for what is on screen, and **Help (Fn+H)** opens a list of every key; F / X scroll it.
 
 | Key | Where | Action |
 | --- | --- | --- |
 | F / X (or Fn+F / Fn+X) | lists | Move up / down |
-| Z / C (or Fn+Z / Fn+C) | settings | Change an option |
+| Z / C (or Fn+Z / Fn+C) | settings, pages | Change an option, previous / next |
 | Enter | lists | Open / activate |
 | Fn + F/X/Z/C | while typing | Arrow keys (plain F/X/Z/C type letters) |
-| 1 to 6 | home | Open a tool directly |
+| Fn+L / Fn+M | lists, long text | Page up / page down |
+| 1 to 7 | home | Open a tool, 7 is Settings |
 | T | home | Switch light and dark theme |
-| Esc | any tool | Back to home |
+| Esc | any tool | Back, and from a tool's main view, home |
 | Hold Esc | home | Quit |
-| Help (Fn+H) | anywhere | Keys for the current screen |
-| PrtSc (Fn+J) | anywhere | Save a screenshot |
+| Help (Fn+H) | anywhere | Every key for the current screen |
+| PrtSc (Fn+J) | anywhere | Save a screenshot to `~/Pictures/Screenshots` |
+
+Keys that delete or clear something ask twice: press them again within three seconds.
 
 ## Dice roller
 
@@ -359,15 +380,95 @@ dungeons are kept in `dungeon_generator.json`.
 **Your own themes and tables** go in the content folder like the other tools; see
 [`assets/data/README.md`](assets/data/README.md). U reloads, H lists problems.
 
+## Settings
+
+<p>
+  <img src="./screenshot/zerogm-settings-light.png" alt="Settings in light mode" width="320" />
+  <img src="./screenshot/zerogm-settings-dark.png" alt="Settings in dark mode" width="320" />
+</p>
+
+Press 7 on the home launcher. F / X choose a row; Z / C or Enter change it.
+
+| Setting | What it does |
+| --- | --- |
+| Theme | Light or dark (T on the home launcher does the same). |
+| Roll sounds | The roll sound in the dice roller and roll tables. M in either tool flips the same switch. |
+| Timer alarms | Whether a countdown plays its alarm when it ends (M on the Timers tab). |
+| Alarm sound | The default alarm for timers without their own. Each sound plays as you change it. |
+| Dice start with | The formula the dice roller opens with: the last one you used, or a fixed one such as `1d20` or `4d6kh3`. |
+| Shake to roll | Roll by shaking the device, when it has a motion sensor (K in the dice roller). |
+| Erase ... | Clears saved data: dice history and presets, the roll table log, timers and counters, NPC and dungeon history, all campaigns, or everything. Press Enter twice. Campaigns are moved to `campaigns/deleted/` rather than erased, and your own tables in `content/` are always kept. |
+
+The last row shows the version and where your data is saved.
+
 ## Data and content
 
 - **Your data** is saved as JSON under `$XDG_DATA_HOME/zerogm/`, or
   `~/.local/share/zerogm/` when that is not set. Set `ZEROGM_DATA_DIR` to use another
-  folder (handy for the simulator and tests).
+  folder (handy for the simulator and tests). To back up, copy that folder; campaigns
+  can also be exported one at a time as Markdown and JSON from the campaign hub (P, then E).
+
+  | File or folder | Holds |
+  | --- | --- |
+  | `settings.json` | Roll sounds and the dice start formula |
+  | `dice.json` | Dice history, presets, quick count, shake to roll |
+  | `timers.json` | Timers, counters, the round tracker and alarm settings |
+  | `roll_history.json` | Roll table results |
+  | `npc_generator.json`, `dungeon_generator.json` | Generator history and options |
+  | `campaigns/` | One file per campaign; `deleted/` keeps removed ones |
+  | `export/`, `import/` | Campaign export and import |
+  | `content/` | Your own tables and generator content |
+
+  The theme is kept in `~/.config/zerogm/zerogm.conf`.
 - **Content** (roll tables, option lists, name styles and the NPC and dungeon generators) lives in
   [`assets/data/`](assets/data/README.md). Put your own files, or replacements for
   built-in ones, in `<data dir>/content/`. Files with mistakes are skipped, and the log
   names the file, the field and the problem.
+
+### Adding your own roll table
+
+Save a file such as `~/.local/share/zerogm/content/market_day.json` on the device
+(one table per file), then press U in roll tables or restart ZeroGM:
+
+```json
+{
+  "id": "my.market_day",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Market day",
+  "category": "Towns",
+  "description": "What is going on at the market",
+  "dice": "d6",
+  "entries": [
+    { "range": "1-2", "text": "A pickpocket works the crowd." },
+    { "range": "3-4", "text": "{1d4+1} merchants argue over a {fish|spice|cloth} stall." },
+    { "range": "5", "text": "A {@tables.helper.trade} offers a strange bargain." },
+    { "range": "6", "text": "Two things at once:", "roll_again": 2 }
+  ]
+}
+```
+
+Leave out `dice` and `range` for a table where every entry is equally likely (or
+give entries a `weight`). `{1d4+1}` rolls dice, `{a|b|c}` picks one, and
+`{@table.id}` rolls on another table. The full format, the helper tables you can
+roll on, and NPC and dungeon content are in [`assets/data/README.md`](assets/data/README.md).
+H in roll tables shows what was loaded and any problems.
+
+## Performance
+
+Measured in the desktop simulator: the home screen is drawn about 15 ms after the
+display is ready (content files load in under 10 ms), opening any tool takes under
+70 ms in a debug build, and the LVGL heap stays flat at about 55 KiB after cycling
+through every tool many times, so moving between tools does not leak. ZeroGM logs the
+same numbers on the device at startup and on every screen switch:
+
+```text
+startup: content loaded at ... ms
+startup: first frame at ... ms, rss ... KiB
+screen 1: built in ... ms, lvgl heap ... KiB used (peak ... KiB), rss ... KiB
+```
+
+Run `zerogm` from a terminal on the device to see them.
 
 ## Project Overview
 
@@ -376,7 +477,8 @@ ZeroGM keeps the template's MVVM structure around LVGL:
 - **Services** (`src/services`, no LVGL): `Random` (one seedable source of all
   randomness), `DataStore` (atomic JSON save/load in the data dir) and
   `ContentLibrary` (loads and validates `assets/data` JSON). Covered by unit tests.
-- **Model** (`src/model`): app state and the tool catalog shown on the launcher.
+- **Model** (`src/model`): dice, roll tables, timers, campaigns, NPC and dungeon
+  generators, settings, and the tool catalog shown on the launcher. Covered by unit tests.
 - **View model** (`src/viewmodel`): exposes the current page, title and theme as LVGL
   subjects, with actions such as `open_page()` and `go_home()`.
 - **Screens** (`src/view/screens`): derive from `BaseScreen`, receive keys through
@@ -407,7 +509,7 @@ ctest --test-dir build/linux-x86-64 -C Debug --output-on-failure
 ├── assets/                 # Runtime assets used by the app
 │   ├── applications/       # Desktop/app launcher metadata
 │   ├── audio/              # Audio resources
-│   ├── data/               # JSON content files (option lists, later roll tables)
+│   ├── data/               # JSON content: roll tables, NPC and dungeon generators
 │   ├── fonts/              # TTF fonts loaded through FreeType
 │   └── images/             # Image resources
 ├── screenshot/             # Simulator and store screenshots
@@ -458,6 +560,7 @@ Common CMake cache options:
 | `APP_USE_DRM` | `OFF` | Use LVGL's Linux DRM/KMS backend instead of fbdev for embedded builds. |
 | `APP_DRM_DEVICE` | `/dev/dri/card0` | DRM device path used when `APP_USE_DRM=ON`. |
 | `APP_DRM_CONNECTOR_ID` | `-1` | DRM connector id used when `APP_USE_DRM=ON`; `-1` auto-selects. |
+| `ZEROGM_DEV_TOOLS` | `OFF` | Adds the widget gallery (key 0) to the home launcher, a test bench for the shared widgets. |
 
 Asset lookup order:
 
@@ -474,7 +577,7 @@ dark_mode=yes
 
 Set `dark_mode` to `yes` or `no`. The parser also accepts `true`/`false` and `1`/`0`.
 Installed device builds use `/etc/zerogm.conf` as the system default. Changing the theme
-from the navigation bar (keyboard shortcut `6`) writes a per-user override to
+(T on the home launcher, or Settings) writes a per-user override to
 `$XDG_CONFIG_HOME/zerogm/zerogm.conf`, or `~/.config/zerogm/zerogm.conf`
 when `XDG_CONFIG_HOME` is not set. The per-user file takes precedence on the next launch.
 
@@ -748,7 +851,7 @@ By default, the debian package is copied to '$HOME' folder, normally it's under 
 On your device, install the copied package with `apt` and replace the package file name with the one you copied:
 
 ```shell
-sudo apt install --no-install-recommends ./ZeroGM_0.8.0_rev1_arm64.deb
+sudo apt install --no-install-recommends ./ZeroGM_1.0.0_rev1_arm64.deb
 ```
 
 
@@ -805,7 +908,7 @@ Debian packages are produced with CPack and written to `dist/`. The package file
 Default example:
 
 ```text
-dist/ZeroGM_0.8.0_rev1_arm64.deb
+dist/ZeroGM_1.0.0_rev1_arm64.deb
 ```
 
 Package layout:
