@@ -1,0 +1,37 @@
+{
+  "id": "dungeon.options.layout",
+  "type": "option_list",
+  "version": 1,
+  "label": "Layout",
+  "options": [
+    {
+      "id": "branching",
+      "name": "Branching",
+      "description": "Passages split into side wings.",
+      "grow": "random",
+      "loops": 8,
+      "weight": 2
+    },
+    {
+      "id": "winding",
+      "name": "Winding",
+      "description": "One long path with a few short spurs.",
+      "grow": "newest",
+      "loops": 0
+    },
+    {
+      "id": "looping",
+      "name": "Looping",
+      "description": "Circuits and second ways round.",
+      "grow": "random",
+      "loops": 35
+    },
+    {
+      "id": "hub",
+      "name": "Hub",
+      "description": "A great hall with wings off it.",
+      "grow": "hub",
+      "loops": 12
+    }
+  ]
+}

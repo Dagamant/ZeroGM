@@ -1,0 +1,15 @@
+{
+  "id": "dungeon.boss.theme.cave",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon bosses: cave",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "the great beast the farmers fear",
+    "a cave troll matriarch",
+    "a brood mother spider in a cavern of webs",
+    "a blind wyrm that hunts by sound",
+    "the chieftain of the cave raiders, wearing a bear's skull"
+  ]
+}

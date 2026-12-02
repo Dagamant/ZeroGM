@@ -1,0 +1,16 @@
+{
+  "id": "dungeon.creature.theme.any",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon creatures: any",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "{1d6+1} scavengers",
+    "a hungry beast",
+    "{2d4} giant rats",
+    "{1d4} rival adventurers",
+    "a guardian that has outlived its masters",
+    "a giant spider"
+  ]
+}

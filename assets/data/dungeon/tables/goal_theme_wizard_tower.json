@@ -1,0 +1,16 @@
+{
+  "id": "dungeon.goal.theme.wizard_tower",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon goals: wizard tower",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "find the spellbook the mage hid before vanishing",
+    "free the creature imprisoned at the top, or make sure it stays there",
+    "stop the experiment that is warping the countryside",
+    "recover an artefact the mage borrowed and never returned",
+    "find out what the mage was watching in the sky",
+    "rescue an apprentice trapped in a frozen moment"
+  ]
+}

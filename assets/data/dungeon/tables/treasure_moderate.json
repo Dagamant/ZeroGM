@@ -1,0 +1,18 @@
+{
+  "id": "dungeon.treasure.moderate",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Treasure: moderate",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "{3d6} silver and {1d6} gold coins",
+    "{@tables.loot.minor}",
+    "a silver candlestick and a gold ring",
+    "a fine weapon with a jewelled hilt",
+    "{1d4} healing draughts",
+    "a scroll with one useful spell on it",
+    "a small chest of spices worth a fortune to a merchant",
+    "{@tables.loot.trinkets}, and {2d6} gold coins"
+  ]
+}

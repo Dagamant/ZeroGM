@@ -1,0 +1,15 @@
+{
+  "id": "dungeon.entrance.theme.sunken_ruin",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon entrances: sunken ruin",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "A tower roof poking out of the water at low tide.",
+    "A flooded stairway from the shore.",
+    "A sea cave leading into the lower halls.",
+    "A broken dome, reached by boat.",
+    "A dry tunnel from a lighthouse cellar."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "dungeon.hazard.theme.crypt",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon hazards: crypt",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "the floor is rotten over a burial pit",
+    "grave dust that makes breathing hard",
+    "a heavy coffin lid balanced to fall",
+    "black mould on the walls",
+    "{@dungeon.hazard.common}"
+  ]
+}

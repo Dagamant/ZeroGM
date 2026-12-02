@@ -1,0 +1,14 @@
+{
+  "id": "dungeon.name.theme.cave",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon names: cave",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "The {Black|Dripping|Echoing|Glittering|Whispering} {Caves|Hollows|Grotto|Deeps}",
+    "{Wolf|Bat|Bear|Serpent|Troll} {Hole|Den|Throat|Caves}",
+    "The {Long|Narrow|Cold} {Dark|Gullet|Crawl}",
+    "{@dungeon.founder}'s {Folly|Drop|Hollow}"
+  ]
+}

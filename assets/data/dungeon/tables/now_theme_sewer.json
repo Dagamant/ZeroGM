@@ -1,0 +1,16 @@
+{
+  "id": "dungeon.now.theme.sewer",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon inhabitants: sewer",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "a guild of thieves that runs the underside of the city",
+    "a rat king and its swarming court",
+    "a cult hiding from the city watch",
+    "an alchemist dumping something that changes the rats",
+    "the city's outcasts, and the gang that taxes them",
+    "something big that eats whatever comes down the drains"
+  ]
+}

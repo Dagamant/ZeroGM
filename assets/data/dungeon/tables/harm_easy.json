@@ -1,0 +1,15 @@
+{
+  "id": "dungeon.harm.easy",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Trap harm: easy",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "a nasty fright and a few bruises",
+    "a light wound",
+    "lost time and a loud noise",
+    "a sprained ankle",
+    "dropped gear in a hard-to-reach place"
+  ]
+}

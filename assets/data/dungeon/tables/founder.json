@@ -1,0 +1,20 @@
+{
+  "id": "dungeon.founder",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Founders",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "{@names.hearth.given.any}",
+    "{@names.northern.given.any}",
+    "{@names.imperial.given.any}",
+    "{@names.sunward.given.any}",
+    "{@names.sylvan.given.any}",
+    "{@names.deep.given.any}",
+    "{@names.burrow.given.any}",
+    "{@names.tinker.given.any}",
+    "{@names.warband.given.any}",
+    "{@names.wild.given.any}"
+  ]
+}

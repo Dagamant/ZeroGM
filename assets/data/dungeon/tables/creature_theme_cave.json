@@ -1,0 +1,20 @@
+{
+  "id": "dungeon.creature.theme.cave",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon creatures: cave",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "a cave bear, hungry after its sleep",
+    "{2d6} giant bats",
+    "{1d6+1} cave raiders with spears",
+    "a pale serpent as long as a cart",
+    "{2d4} eyeless crawlers",
+    "a pack of {1d4+2} cave wolves",
+    "a giant spider and her web",
+    "{1d4} troglodytes guarding their eggs",
+    "a cave troll, half asleep",
+    "a swarm of glowing beetles"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "dungeon.wandering",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Wandering encounters",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    {
+      "text": "{@dungeon.creature.theme.$theme}, {@dungeon.activity}",
+      "weight": 3
+    },
+    {
+      "text": "Signs: {@dungeon.omen}",
+      "weight": 2
+    },
+    "Someone alone, coming the other way. {@dungeon.npc.situation}"
+  ]
+}

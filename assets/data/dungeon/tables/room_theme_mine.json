@@ -1,0 +1,23 @@
+{
+  "id": "dungeon.room.theme.mine",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon rooms: mine",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "Main gallery: wide tunnels with cart tracks and props.",
+    "Lift shaft: a cage on a rusted chain, going down.",
+    "Ore chute: a steep slide of loose rock.",
+    "Foreman's office: a desk, maps and a payroll book.",
+    "Stope: a big worked-out chamber, its roof held up by pillars of ore.",
+    "Tool store: picks, shovels, lamps and powder kegs.",
+    "Flooded working: water to the chest in a dead-end tunnel.",
+    "Crystal seam: walls glittering with uncut gems.",
+    "Miners' shrine: lucky charms nailed to a beam.",
+    "Collapse: timber and rock filling the way, with a gap.",
+    "Pump room: a hand pump and pipes going down.",
+    "Dwarven gate: a carved stone door from older workings.",
+    "Mess cave: benches, a stove and tin plates."
+  ]
+}

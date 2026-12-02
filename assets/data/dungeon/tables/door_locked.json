@@ -1,0 +1,16 @@
+{
+  "id": "dungeon.door.locked",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Locked doors",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "a locked iron door",
+    "a barred door",
+    "a portcullis, down",
+    "a door with a heavy padlock",
+    "a door sealed with wax and a sigil",
+    "a locked grille"
+  ]
+}

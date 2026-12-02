@@ -1,0 +1,15 @@
+{
+  "id": "dungeon.entrance.theme.cave",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon entrances: cave",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "A low opening behind a waterfall.",
+    "A crack in a cliff, wide enough to squeeze through sideways.",
+    "A yawning cave mouth littered with gnawed bones.",
+    "A sinkhole in a meadow, with roots to climb down.",
+    "A tunnel that starts as an animal burrow and widens."
+  ]
+}

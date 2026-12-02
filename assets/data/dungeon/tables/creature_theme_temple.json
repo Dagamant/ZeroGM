@@ -1,0 +1,19 @@
+{
+  "id": "dungeon.creature.theme.temple",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon creatures: temple",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "{1d6+2} cultists at prayer",
+    "a temple guardian statue",
+    "{1d4} zealots who attack without warning",
+    "a holy beast, sacred and dangerous",
+    "{2d4} pilgrims, not quite right",
+    "a fallen priest's shadow",
+    "a winged servant of the god",
+    "{1d4} looters with crowbars",
+    "a choir of the dead"
+  ]
+}

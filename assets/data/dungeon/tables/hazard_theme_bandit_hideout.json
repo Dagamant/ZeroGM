@@ -1,0 +1,15 @@
+{
+  "id": "dungeon.hazard.theme.bandit_hideout",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon hazards: bandit hideout",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "a tripwire with bells and a falling net",
+    "a rotten ladder",
+    "lamp oil spilled across the floor",
+    "a tunnel the bandits rigged to collapse",
+    "{@dungeon.hazard.common}"
+  ]
+}

@@ -14,7 +14,7 @@ const std::vector<ToolInfo>& all_tools() {
         {AppPage::Tables, "Roll tables", "Encounters, events, rumours, loot", "M3", true, '3'},
         {AppPage::Campaign, "Campaign hub", "Characters, NPCs, places, sessions", "M4", true, '4'},
         {AppPage::Npcs, "NPC generator", "Names, looks, motives, secrets", "M5", true, '5'},
-        {AppPage::Dungeons, "Dungeon generator", "Rooms, threats and treasure", "M6", false, '6'},
+        {AppPage::Dungeons, "Dungeon generator", "Rooms, threats and treasure", "M6", true, '6'},
         {AppPage::Gallery, "Widget gallery", "Developer test bench", "M0", true, '0'},
     };
     return tools;

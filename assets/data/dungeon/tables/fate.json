@@ -1,0 +1,22 @@
+{
+  "id": "dungeon.fate",
+  "type": "roll_table",
+  "version": 1,
+  "name": "What happened",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "the builders dug too deep and woke something",
+    "a plague emptied it in a single season",
+    "it was sacked by enemies and left to rot",
+    "its master died, and nobody dared go in after",
+    "a flood drove everyone out",
+    "a curse turned the people inside against each other",
+    "it was sealed on purpose, and the seal is broken",
+    "the money ran out and it was left half-built",
+    "the people inside simply vanished one night",
+    "it was abandoned when its purpose was achieved; or failed",
+    "a betrayal from within opened the gates",
+    "it is still in use, by people who should not be there"
+  ]
+}

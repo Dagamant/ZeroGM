@@ -1,0 +1,14 @@
+{
+  "id": "dungeon.name.theme.temple",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon names: temple",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "The Temple of the {Sleeping|Hidden|Drowned|Burning|Hungry} {God|Star|Mother|King}",
+    "The {Sunken|Lost|Black|Golden} {Sanctum|Shrine|Fane|Cloister}",
+    "{Saint|Prophet} {@dungeon.founder}'s {Refuge|House|Rest}",
+    "The {House|Halls|Mysteries} of {the Moon|Silence|the Serpent|Ash}"
+  ]
+}

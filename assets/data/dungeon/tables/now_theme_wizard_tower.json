@@ -1,0 +1,16 @@
+{
+  "id": "dungeon.now.theme.wizard_tower",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon inhabitants: wizard tower",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "the mage's constructs, still following old orders",
+    "an apprentice who stayed too long and changed",
+    "rival treasure hunters with a stolen key",
+    "summoned things that were never sent back",
+    "the mage, after a fashion",
+    "a spirit who claims to be the mage's heir"
+  ]
+}

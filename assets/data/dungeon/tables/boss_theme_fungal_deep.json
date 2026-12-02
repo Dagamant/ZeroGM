@@ -1,0 +1,15 @@
+{
+  "id": "dungeon.boss.theme.fungal_deep",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon bosses: fungal deep",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "the heart of the fungus, which speaks through its servants",
+    "the druid, wearing the fungus like a crown",
+    "a fungus-ridden giant",
+    "the mushroom-folk king on his throne of caps",
+    "a beast made of a hundred spore-ridden bodies"
+  ]
+}

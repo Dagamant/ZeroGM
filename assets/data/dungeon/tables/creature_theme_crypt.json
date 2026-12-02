@@ -1,0 +1,20 @@
+{
+  "id": "dungeon.creature.theme.crypt",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon creatures: crypt",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "{2d4} shambling corpses in rotted burial wraps",
+    "a pack of {1d4+2} ghouls",
+    "{1d6+2} skeletons still in rusted armour",
+    "a wailing spirit bound to its bones",
+    "{2d6} grave rats, fat and bold",
+    "{1d4} grave robbers with shovels and lanterns",
+    "a carrion beast that nests in the coffins",
+    "a skeletal hound and its {1d4} restless masters",
+    "a swarm of bone beetles",
+    "a mourner who has not left in years"
+  ]
+}

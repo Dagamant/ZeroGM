@@ -1,0 +1,24 @@
+{
+  "id": "dungeon.room.theme.ruined_keep",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon rooms: ruined keep",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "Great hall: a long table, a cold hearth and banners eaten by moths.",
+    "Guardroom: racks for spears, a dice game left unfinished.",
+    "Barracks: rows of bunks, straw mattresses and personal chests.",
+    "Kitchen: a vast fireplace, hanging hooks and a well.",
+    "Armoury: mostly emptied, but a few things were missed.",
+    "Chapel: a small altar, cracked stained glass.",
+    "Lord's solar: a four-poster bed, a writing desk and a cold draught.",
+    "Dungeon cells: rusted bars and old chains on the walls.",
+    "Collapsed tower base: open to the sky, full of rubble.",
+    "Stables: empty stalls, cracked troughs, old harness.",
+    "Wine cellar: smashed barrels and a few that survived.",
+    "Map room: a carved table showing the valley, pieces still in place.",
+    "Battlements: a walkway with a view of the whole valley.",
+    "Treasury: a heavy door, scorched as if someone tried to burn it."
+  ]
+}

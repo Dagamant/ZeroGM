@@ -1,0 +1,16 @@
+{
+  "id": "dungeon.now.theme.mine",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon inhabitants: mine",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "the miners' ghosts, still working",
+    "kobolds who have claimed the tunnels",
+    "claim jumpers guarding a new seam",
+    "something the miners dug up",
+    "a band of outlaws using it as a base",
+    "deep things that came up the shafts"
+  ]
+}

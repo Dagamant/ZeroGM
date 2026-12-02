@@ -1,0 +1,22 @@
+{
+  "id": "dungeon.room.theme.fungal_deep",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon rooms: fungal deep",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "Glowing grove: mushrooms as tall as trees, giving soft light.",
+    "Spore cloud: the air thick with drifting dust.",
+    "Puffball field: huge round fungi that burst when touched.",
+    "Mycelium web: white threads covering every surface.",
+    "Rotting garden: old crops overgrown, still being tended.",
+    "Brain chamber: a great pulsing mass in the centre.",
+    "Hanging gardens: fungus dripping from the ceiling.",
+    "Insect farm: beetles grazing in neat rows.",
+    "Shrine of caps: a ring of mushrooms around a stone.",
+    "Pool of slime: a sticky lake of digested things.",
+    "Druid's cell: a living room grown out of fungus.",
+    "Colour cave: mushrooms in every colour, some pulsing."
+  ]
+}

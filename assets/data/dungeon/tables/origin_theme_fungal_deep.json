@@ -1,0 +1,16 @@
+{
+  "id": "dungeon.origin.theme.fungal_deep",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon origins: fungal deep",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "a cave system taken over by one vast fungus",
+    "a dwarven farm for cave crops, run wild",
+    "the cellars of a village that the spores swallowed",
+    "a druid's grove that grew underground",
+    "a crashed star, and the life that grew from it",
+    "a mine that broke into something soft and alive"
+  ]
+}

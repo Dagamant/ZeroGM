@@ -1,0 +1,15 @@
+{
+  "id": "dungeon.entrance.theme.wizard_tower",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon entrances: wizard tower",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "A door with no handle that opens when you speak to it.",
+    "A broken window on the first floor, reached by climbing the ivy.",
+    "A cellar door hidden in the herb garden.",
+    "A spiral stair that starts outside the tower.",
+    "A gate guarded by a statue that asks a question."
+  ]
+}

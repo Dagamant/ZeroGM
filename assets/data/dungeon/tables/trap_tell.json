@@ -1,0 +1,20 @@
+{
+  "id": "dungeon.trap.tell",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Trap tells",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "a faint line in the dust where the floor shifts",
+    "tiny holes in the walls at chest height",
+    "a smell of oil",
+    "scratches on the floor in an arc",
+    "a stone that is cleaner than the rest",
+    "a bone wedged in a crack, as if left by someone who knew",
+    "a draught from a gap that should not be there",
+    "an old skeleton right in front of it",
+    "rust stains running down from the ceiling",
+    "a thread glinting at ankle height"
+  ]
+}

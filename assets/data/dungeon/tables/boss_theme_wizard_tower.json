@@ -1,0 +1,15 @@
+{
+  "id": "dungeon.boss.theme.wizard_tower",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon bosses: wizard tower",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "the mage's greatest construct, a giant of brass and glass",
+    "the imprisoned creature, almost free",
+    "the mage, kept alive by the tower",
+    "a demon summoned for one task and never dismissed",
+    "the apprentice, now more spell than person"
+  ]
+}

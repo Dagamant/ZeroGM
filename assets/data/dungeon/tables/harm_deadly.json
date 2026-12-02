@@ -1,0 +1,15 @@
+{
+  "id": "dungeon.harm.deadly",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Trap harm: deadly",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "a wound that could kill",
+    "death unless someone acts fast",
+    "a deadly poison",
+    "a fall into darkness",
+    "being crushed, slowly"
+  ]
+}

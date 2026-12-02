@@ -1,0 +1,16 @@
+{
+  "id": "dungeon.now.theme.bandit_hideout",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon inhabitants: bandit hideout",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "a gang of highway robbers and their hangers-on",
+    "smugglers who pay the local lord to look away",
+    "a rebel band who rob only the rich (they say)",
+    "cutthroats who split from a larger gang",
+    "a bandit queen and her loyal crew",
+    "deserters turned to robbery"
+  ]
+}

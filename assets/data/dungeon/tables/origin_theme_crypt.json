@@ -1,0 +1,17 @@
+{
+  "id": "dungeon.origin.theme.crypt",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon origins: crypt",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "a family tomb for a line of proud nobles, extended for ten generations",
+    "a plague pit, later walled in and blessed in a hurry",
+    "the burial vaults beneath a vanished abbey",
+    "a war grave for an army that lost and was not allowed home",
+    "a tomb built by a ruler who planned to come back",
+    "a paupers' charnel house run by an order of gravediggers",
+    "the resting place of a hero, now half forgotten"
+  ]
+}

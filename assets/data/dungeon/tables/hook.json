@@ -1,0 +1,20 @@
+{
+  "id": "dungeon.hook",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon hooks",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "a frightened villager offers everything they have",
+    "a scholar will pay well for anything written",
+    "a noble wants it done quietly",
+    "a map was found on a dead traveller",
+    "the party's friend went in and has not come back",
+    "a temple asks for help, and promises blessings",
+    "a rival company is going in tomorrow",
+    "the local lord offers a pardon for a past crime",
+    "a dream showed it to one of the party",
+    "it has started to affect the nearby village"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "dungeon.room.theme.sewer",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon rooms: sewer",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "Junction: three tunnels meet over a churning pool.",
+    "Sluice room: rusted gears and a gate that can be raised.",
+    "Cistern: a vaulted chamber of still black water and pillars.",
+    "Overflow channel: knee-deep flowing water in a long tunnel.",
+    "Workers' post: a dry ledge with tools, a table and a logbook.",
+    "Rat nest: a heap of rags, bones and stolen shiny things.",
+    "Hidden cellar: a forgotten room from the city above.",
+    "Collapsed section: bricks and mud block half the tunnel.",
+    "Outfall: a drop where the water falls into darkness.",
+    "Smugglers' stash: crates on a raised platform.",
+    "Old shrine: a niche to a river god, still left offerings.",
+    "Settling pool: thick sludge that hides things.",
+    "Pump house: a great wheel, seized up years ago."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "dungeon.harm.moderate",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Trap harm: moderate",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "a real wound",
+    "a lot of noise that brings company",
+    "a wound and lost gear",
+    "a poison that saps strength for a day",
+    "separation from the group"
+  ]
+}

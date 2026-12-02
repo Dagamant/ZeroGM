@@ -1,0 +1,16 @@
+{
+  "id": "dungeon.goal.theme.temple",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon goals: temple",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "recover a holy relic for its rightful church",
+    "stop the cult's ceremony on the next new moon",
+    "ask the oracle one question",
+    "find a cure written in the temple's records",
+    "cleanse the desecrated altar",
+    "rescue a pilgrim taken by the cult"
+  ]
+}

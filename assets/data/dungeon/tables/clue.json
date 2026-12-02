@@ -1,0 +1,24 @@
+{
+  "id": "dungeon.clue",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Clues",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "a scrawled map with an X on room #GOAL",
+    "a diary: the last entry says \"they keep it in room #GOAL\"",
+    "fresh tracks leading towards room #ROOM",
+    "a dying message: \"#ROOM... the door...\"",
+    "a key with a tag marked #ROOM",
+    "a mural that shows the way to the goal",
+    "an overheard conversation about the goal",
+    "a letter from someone outside, paying the inhabitants",
+    "a list of names; one of them is someone the party knows",
+    "a drawing of a hidden door in room #ROOM",
+    "a note warning about the trap in room #ROOM",
+    "a broken lock: someone else is ahead of the party",
+    "an old inscription that explains what happened here",
+    "the founder's seal on a crate of supplies, recent"
+  ]
+}

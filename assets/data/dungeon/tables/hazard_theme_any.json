@@ -1,0 +1,11 @@
+{
+  "id": "dungeon.hazard.theme.any",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon hazards: any",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "{@dungeon.hazard.common}"
+  ]
+}

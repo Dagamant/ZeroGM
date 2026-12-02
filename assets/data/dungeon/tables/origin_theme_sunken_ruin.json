@@ -1,0 +1,16 @@
+{
+  "id": "dungeon.origin.theme.sunken_ruin",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon origins: sunken ruin",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "a palace that sank when the land fell into the sea",
+    "a lakeside temple flooded by a dam",
+    "a sea fort taken by the rising tide",
+    "a city district swallowed by a marsh",
+    "an underwater shrine built by a sea people",
+    "a library sealed against the water, now leaking"
+  ]
+}

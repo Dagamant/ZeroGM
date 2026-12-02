@@ -1,0 +1,22 @@
+{
+  "id": "dungeon.room.theme.bandit_hideout",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon rooms: bandit hideout",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "Common room: tables, dice, empty bottles and a fire pit.",
+    "Lookout post: a slit in the rock with a view of the road.",
+    "Bunk room: rough beds, stolen blankets and personal stashes.",
+    "Loot store: crates, barrels and bolts of cloth piled high.",
+    "Leader's quarters: a stolen four-poster bed and a locked chest.",
+    "Cells: a cage holding prisoners awaiting ransom.",
+    "Kitchen: a pot of stew, a cook's knives and a back way out.",
+    "Stables: horses, tack and a cart with a false bottom.",
+    "Training ground: straw targets full of arrows.",
+    "Fence's counter: scales, a ledger and a strongbox.",
+    "Bolt hole: a narrow tunnel to the outside.",
+    "Wine cellar: barrels with names chalked on them."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "dungeon.hazard.theme.wizard_tower",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon hazards: wizard tower",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "a ward that throws intruders across the room",
+    "an unstable potion that explodes when moved",
+    "gravity that pulls towards a wall",
+    "a time loop that repeats the last minute",
+    "{@dungeon.hazard.common}"
+  ]
+}

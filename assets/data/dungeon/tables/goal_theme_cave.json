@@ -1,0 +1,16 @@
+{
+  "id": "dungeon.goal.theme.cave",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon goals: cave",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "find the missing children who went in on a dare",
+    "kill or drive off the beast that raids the farms",
+    "bring back a glowing crystal from the deepest grotto",
+    "map the caves for a mining guild",
+    "find the source of the poisoned stream",
+    "copy the old paintings before the roof falls"
+  ]
+}

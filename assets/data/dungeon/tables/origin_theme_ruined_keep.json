@@ -1,0 +1,16 @@
+{
+  "id": "dungeon.origin.theme.ruined_keep",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon origins: ruined keep",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "a border fort built to watch a pass that nobody uses any more",
+    "the seat of a lord whose line ended badly",
+    "a fortress raised in a single summer by forced labour",
+    "a royal hunting lodge, fortified in a war",
+    "a castle built over an older ruin, which it never quite covered",
+    "the stronghold of a knightly order that was disbanded"
+  ]
+}

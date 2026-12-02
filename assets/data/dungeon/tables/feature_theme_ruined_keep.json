@@ -1,0 +1,18 @@
+{
+  "id": "dungeon.feature.theme.ruined_keep",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Room features: ruined keep",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "scorch marks and arrowheads from the last siege",
+    "a portrait hanging upside down",
+    "fresh bootprints over old ones",
+    "a rope ladder that someone drew up",
+    "the lord's crest, defaced",
+    "pigeons nesting in every gap",
+    "{@dungeon.feature.common}",
+    "{@dungeon.feature.common}"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "dungeon.creature.theme.fungal_deep",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon creatures: fungal deep",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "{1d6+2} mushroom-folk",
+    "{2d4} spore-ridden villagers",
+    "a giant beetle",
+    "a shambling mound of fungus",
+    "{1d4} spore-ridden wolves",
+    "a cloud of stinging spores that moves",
+    "{2d6} glowing grubs",
+    "a mushroom-folk elder who speaks with thoughts",
+    "a giant slug"
+  ]
+}

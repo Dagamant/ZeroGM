@@ -1,0 +1,16 @@
+{
+  "id": "dungeon.origin.theme.wizard_tower",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon origins: wizard tower",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "the home and workshop of a reclusive mage",
+    "a school for apprentices, closed after an accident",
+    "an observatory built to watch a particular star",
+    "a prison for a creature that could not be killed",
+    "a tower raised in a single night by a spell",
+    "the retreat of a mage who feared old age"
+  ]
+}

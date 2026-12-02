@@ -1,0 +1,16 @@
+{
+  "id": "dungeon.family",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Founding families",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "{@names.hearth.family}",
+    "{@names.northern.family}",
+    "{@names.imperial.family}",
+    "{@names.sunward.family}",
+    "{@names.sylvan.family}",
+    "{@names.deep.family}"
+  ]
+}

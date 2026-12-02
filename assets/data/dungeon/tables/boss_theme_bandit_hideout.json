@@ -1,0 +1,15 @@
+{
+  "id": "dungeon.boss.theme.bandit_hideout",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon bosses: bandit hideout",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "the bandit leader and their most loyal lieutenants",
+    "the bandit queen, who fights with two blades",
+    "a corrupt knight who leads the gang in secret",
+    "the gang's sorcerer, who keeps them in line",
+    "the leader's ogre bodyguard"
+  ]
+}

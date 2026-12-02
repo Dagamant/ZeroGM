@@ -252,7 +252,7 @@ TEST_CASE("built-in tables link up and roll cleanly") {
         FAIL_CHECK(issue.to_string());
     }
     CHECK(library.categories() ==
-          std::vector<std::string>{"Encounters", "Events", "Travel", "Towns", "Rumours", "Loot", "NPCs", "Names"});
+          std::vector<std::string>{"Encounters", "Events", "Travel", "Towns", "Rumours", "Loot", "NPCs", "Names", "Dungeons"});
     CHECK(library.in_category("Encounters").size() == 10);
 
     services::Random random(99);

@@ -1,0 +1,15 @@
+{
+  "id": "dungeon.entrance.theme.sewer",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon entrances: sewer",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "A grate in an alley, its bolts already loosened.",
+    "A storm drain outlet on the riverbank.",
+    "A cellar door behind a shuttered tavern.",
+    "A maintenance shaft with iron rungs.",
+    "A collapsed street, opening onto the tunnels below."
+  ]
+}

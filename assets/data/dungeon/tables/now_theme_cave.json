@@ -1,0 +1,16 @@
+{
+  "id": "dungeon.now.theme.cave",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon inhabitants: cave",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "a clan of cave-dwelling raiders",
+    "a great beast and the smaller things that live off its scraps",
+    "bats in their thousands, and whatever hunts them",
+    "a hermit who has gone strange in the dark",
+    "a lost expedition, starving and suspicious",
+    "eyeless things that came up from below"
+  ]
+}

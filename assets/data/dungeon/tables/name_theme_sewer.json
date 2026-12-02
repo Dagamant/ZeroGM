@@ -1,0 +1,14 @@
+{
+  "id": "dungeon.name.theme.sewer",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon names: sewer",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "The {Old|Deep|King's|Drowned} {Drains|Sewers|Culverts|Cisterns}",
+    "{Rat|Rot|Mire|Gutter} {Run|Warren|Under|Halls}",
+    "The {Undercity|Underway|Overflow} of {@dungeon.founder}",
+    "{Low|Black|Bitter} {Water|Tunnels|Channel}"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "dungeon.origin.theme.any",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon origins: any",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "nobody knows: it was old when the oldest town was young",
+    "a refuge dug in a time of war",
+    "a prison for something too dangerous to kill",
+    "a treasure vault, built to keep thieves out",
+    "the home of a people who moved away, or died"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "dungeon.treasure.tough",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Treasure: tough",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "{4d6} gold coins in a locked strongbox",
+    "a gem the size of a thumbnail",
+    "a magic {ring|cloak|amulet|pair of boots} with one small power",
+    "a suit of fine armour",
+    "{1d4} potions of different colours, unlabelled",
+    "a golden idol that someone will want back",
+    "{@tables.loot.minor}, and a pouch of {1d6} gems",
+    "a weapon that glows near danger"
+  ]
+}

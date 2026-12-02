@@ -1,0 +1,20 @@
+{
+  "id": "dungeon.creature.theme.sewer",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon creatures: sewer",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "{3d6} sewer rats, bolder than they should be",
+    "{1d4+1} thieves who know these tunnels",
+    "a giant crocodile in the deep channel",
+    "a mass of living sludge",
+    "{1d6} rat-folk scavengers",
+    "{2d4} cultists in stained robes",
+    "a swarm of biting flies",
+    "an outcast who knows a secret",
+    "a giant leech the size of a dog",
+    "{1d4} watch officers on the hunt"
+  ]
+}

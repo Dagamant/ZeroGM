@@ -1,0 +1,11 @@
+{
+  "id": "dungeon.list.trap",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Traps",
+  "category": "Dungeons",
+  "description": "A trap and the sign that gives it away",
+  "entries": [
+    "{@dungeon.trap.theme.any} Tell: {@dungeon.trap.tell}."
+  ]
+}

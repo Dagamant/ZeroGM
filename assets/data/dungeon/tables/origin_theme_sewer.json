@@ -1,0 +1,16 @@
+{
+  "id": "dungeon.origin.theme.sewer",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon origins: sewer",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "brick sewers built by the old empire under the city",
+    "a cistern network that fed the old town's fountains",
+    "storm drains dug after a great flood",
+    "smugglers' tunnels that joined the sewers by accident",
+    "the cellars of a burned district, now part of the drains",
+    "a reservoir sealed when the river moved"
+  ]
+}

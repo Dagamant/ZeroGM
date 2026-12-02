@@ -1,0 +1,16 @@
+{
+  "id": "dungeon.goal.theme.sunken_ruin",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon goals: sunken ruin",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "raise the drowned king's crown",
+    "find the reason the tide keeps rising",
+    "rescue the salvagers trapped by the tide",
+    "bring back a sealed book from the dry library",
+    "return a pearl to the sea folk to end a curse",
+    "map the ruin before the next storm buries it"
+  ]
+}

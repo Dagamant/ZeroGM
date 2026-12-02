@@ -1,0 +1,15 @@
+{
+  "id": "dungeon.hazard.theme.cave",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon hazards: cave",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "a slick slope down into deep water",
+    "a pocket of bad air low to the floor",
+    "a rockfall waiting to happen",
+    "a flash flood when it rains outside",
+    "{@dungeon.hazard.common}"
+  ]
+}

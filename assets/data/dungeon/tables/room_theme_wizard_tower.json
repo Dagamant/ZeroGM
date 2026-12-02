@@ -1,0 +1,24 @@
+{
+  "id": "dungeon.room.theme.wizard_tower",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon rooms: wizard tower",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "Library: shelves to the ceiling, books chained in place.",
+    "Laboratory: glassware, burners and a stain shaped like a person.",
+    "Summoning circle: a chalked ring on the floor, one line smudged.",
+    "Observatory: a great brass telescope aimed at one point in the sky.",
+    "Menagerie: empty cages, one with its bars bent outwards.",
+    "Apprentices' dormitory: narrow beds and graffiti in three alphabets.",
+    "Scriptorium: desks, dried ink and pages of the same word.",
+    "Alchemist's store: jars of powders, labelled in a code.",
+    "Mirror room: dozens of mirrors, one showing a different room.",
+    "Golem workshop: half-built bodies of clay and brass.",
+    "Study: a cold cup of tea that never goes cold.",
+    "Vault of wards: walls covered in glowing symbols.",
+    "Stair well: a spiral stair, longer inside than out.",
+    "Greenhouse: strange plants under a glass dome."
+  ]
+}

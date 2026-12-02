@@ -1,0 +1,20 @@
+{
+  "id": "dungeon.hazard.common",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Hazards: common",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "a pit hidden under a rotten floor",
+    "crumbling ledge over a long drop",
+    "a section of ceiling that is about to fall",
+    "thick smoke from a slow fire",
+    "a swarm of biting insects in the walls",
+    "deep, cold water that must be crossed",
+    "a slope of loose rubble",
+    "darkness that swallows lantern light",
+    "yellow mould that bursts into spores",
+    "a gas that makes everyone feel afraid"
+  ]
+}

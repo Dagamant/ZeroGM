@@ -1,0 +1,15 @@
+{
+  "id": "dungeon.entrance.theme.fungal_deep",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon entrances: fungal deep",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "A cave mouth softened by pale growth.",
+    "A cellar where the mushrooms broke through the floor.",
+    "A sinkhole lined with glowing caps.",
+    "A mine shaft furred with mould.",
+    "A hollow under a dead tree's roots."
+  ]
+}

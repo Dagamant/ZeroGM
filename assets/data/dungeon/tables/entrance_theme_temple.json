@@ -1,0 +1,15 @@
+{
+  "id": "dungeon.entrance.theme.temple",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon entrances: temple",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "Great bronze doors, ajar, with a step worn by many feet.",
+    "A pilgrims' stair carved into the cliff.",
+    "A hidden door behind a waterfall shrine.",
+    "A side gate used by servants.",
+    "A crack in the dome, reached from the roof."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "dungeon.creature.theme.ruined_keep",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon creatures: ruined keep",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "{1d6+2} deserters playing at being soldiers",
+    "{2d4} goblin raiders",
+    "a ghostly sentry who demands the password",
+    "{1d4} mercenaries on watch",
+    "a pair of war dogs",
+    "a wyvern nesting in the tower",
+    "{2d6} crows that are too clever",
+    "an ogre the occupiers pay in meat",
+    "{1d4+1} bandit crossbowmen on the walls"
+  ]
+}

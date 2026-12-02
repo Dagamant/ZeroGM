@@ -1,0 +1,15 @@
+{
+  "id": "dungeon.boss.theme.sewer",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon bosses: sewer",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "the rat king, a knot of rats that thinks as one",
+    "the thieves' master in her dry throne room",
+    "a giant albino crocodile",
+    "the cult leader and the thing they feed",
+    "a sludge that has eaten a hundred people's things"
+  ]
+}

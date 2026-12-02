@@ -1,0 +1,18 @@
+{
+  "id": "dungeon.treasure.deadly",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Treasure: deadly",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "a chest of {6d6} gold coins",
+    "a crown set with {1d6} gems",
+    "a weapon of legend, with a name and a temper",
+    "a {staff|wand|rod} that holds a powerful spell",
+    "{1d4} gems, each worth a small house",
+    "an artefact the old owners died to protect",
+    "a book of secrets that several factions will kill for",
+    "a magic {armour|shield|helm} that saved many lives"
+  ]
+}

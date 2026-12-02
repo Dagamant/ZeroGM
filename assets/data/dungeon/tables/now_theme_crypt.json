@@ -1,0 +1,17 @@
+{
+  "id": "dungeon.now.theme.crypt",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon inhabitants: crypt",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "the restless dead, woken by grave robbers who never left",
+    "a necromancer's apprentice, practising where nobody will check",
+    "ghouls who have eaten their way through the old sections",
+    "a cult that worships the founder's corpse",
+    "grave robbers fighting over the last sealed tombs",
+    "a mournful spirit and the vermin that fear it",
+    "something that wears the founder's face"
+  ]
+}

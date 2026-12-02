@@ -1,0 +1,20 @@
+{
+  "id": "dungeon.list.room",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Rooms",
+  "category": "Dungeons",
+  "description": "A room type and what it looks like, any theme",
+  "entries": [
+    "{@dungeon.room.theme.crypt}",
+    "{@dungeon.room.theme.cave}",
+    "{@dungeon.room.theme.ruined_keep}",
+    "{@dungeon.room.theme.sewer}",
+    "{@dungeon.room.theme.wizard_tower}",
+    "{@dungeon.room.theme.temple}",
+    "{@dungeon.room.theme.mine}",
+    "{@dungeon.room.theme.bandit_hideout}",
+    "{@dungeon.room.theme.sunken_ruin}",
+    "{@dungeon.room.theme.fungal_deep}"
+  ]
+}

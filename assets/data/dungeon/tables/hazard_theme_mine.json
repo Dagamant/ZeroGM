@@ -1,0 +1,15 @@
+{
+  "id": "dungeon.hazard.theme.mine",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon hazards: mine",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "firedamp: one spark and the tunnel burns",
+    "props that will give way if touched",
+    "a shaft hidden under loose boards",
+    "rising water from a breached seam",
+    "{@dungeon.hazard.common}"
+  ]
+}

@@ -173,3 +173,39 @@ if you like, a `npc.looks.people.treefolk` table. Without that table the generat
 uses `npc.looks.people.any`. New naming styles work the same way: add an option to
 `npc/options/style.json` and a `names.<id>` table (plus `names.<id>.given.any` if it
 rolls on given names with `$gender`).
+
+### Dungeon content
+
+The dungeon generator (`dungeon.generator`, in `dungeon/generator.json`) uses the
+`generator` format above for its options (theme, size, difficulty, layout) and the
+overview fields (name, origin, fate, inhabitants, goal, hook, rumour). The rooms
+come from the tables below. Its option lists carry extra numbers:
+
+| List | Extra keys on each option |
+| --- | --- |
+| `dungeon.themes` | `shape`: `"round"` draws the rooms as caves. |
+| `dungeon.options.size` | `rooms`: `[min, max]` rooms. `grid`: `[columns, rows]` of the map grid (one room per cell, so it needs at least `max` cells; wide grids fit the screen best). |
+| `dungeon.difficulty` | `stock`: percent chance of each part in a room (`encounter`, `hazard`, `trap`, `treasure`, `clue`, `npc`). `threat`: weights for `trivial`, `easy`, `fair`, `tough`, `deadly`. `doors`: weights for `open`, `door`, `locked`, `secret`, `trapped`. |
+| `dungeon.options.layout` | `grow`: `random` (branching), `newest` (one long path) or `hub` (wings off the second room). `loops`: percent chance that two neighbouring rooms get an extra connection. |
+
+| Ids | What |
+| --- | --- |
+| `dungeon.room.theme.<theme>` | Room types, written `Name: what it looks like.` |
+| `dungeon.feature.theme.<theme>` | One detail in every room. `dungeon.feature.common` is shared. |
+| `dungeon.creature.theme.<theme>`, `dungeon.boss.theme.<theme>` | Who is in a room, and the goal room's guardian. `dungeon.activity` says what they are doing. |
+| `dungeon.hazard.theme.<theme>`, `dungeon.trap.theme.<theme>` | Hazards and traps. `dungeon.trap.tell` gives the sign, `dungeon.harm.<difficulty>` the cost. |
+| `dungeon.treasure.<difficulty>` | Treasure; the goal room rolls twice. |
+| `dungeon.clue` | Clues. `#GOAL` becomes the goal room's number, `#ROOM` another room's. |
+| `dungeon.npc.situation` | Why someone is in the room; the person comes from the NPC generator. |
+| `dungeon.door.<kind>` | How a connection looks, for each door kind. |
+| `dungeon.entrance.theme.<theme>` | The way in, in room 1. |
+| `dungeon.name.theme.<theme>`, `dungeon.origin.theme.<theme>`, `dungeon.now.theme.<theme>`, `dungeon.goal.theme.<theme>`, `dungeon.fate`, `dungeon.hook`, `dungeon.rumour` | The overview. |
+| `dungeon.wandering` | The d6 wandering table made for each dungeon. |
+
+Every `.theme.<theme>` table has a `.theme.any` version that is used when a theme
+has no table of its own. To add a theme, put a copy of `dungeon/themes.json` in your
+content folder (same id) with one more option, such as
+`{"name": "Frozen vault", "id": "frozen_vault"}`, and add whichever
+`dungeon.<part>.theme.frozen_vault` tables you want; the rest fall back to `.any`.
+The tables screen lists a few of these under **Dungeons** (rooms, names, inhabitants,
+traps, hazards, treasure, wandering encounters and a quick room).

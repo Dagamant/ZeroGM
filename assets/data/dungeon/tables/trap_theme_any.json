@@ -1,0 +1,26 @@
+{
+  "id": "dungeon.trap.theme.any",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Traps",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "A pressure plate fires darts from the walls.",
+    "A tripwire drops a heavy net from the ceiling.",
+    "The floor tilts and slides into a pit.",
+    "A swinging blade sweeps across the doorway.",
+    "A false step on the stair gives way.",
+    "Opening the chest releases a cloud of gas.",
+    "A rune on the floor flashes with fire.",
+    "The doors slam and the room begins to fill with {water|sand|smoke}.",
+    "A spear springs up from the floor.",
+    "A great block of stone slides down to seal the way back.",
+    "A glyph on the wall puts anyone who reads it to sleep.",
+    "A pendulum blade swings from the dark above.",
+    "The ceiling slowly lowers when the door shuts.",
+    "A bell rings when stepped past, calling the nearest {@dungeon.creature.theme.$theme}.",
+    "A loose stone in the wall hides a nest of {scorpions|vipers|biting beetles}.",
+    "Oil pours from the ceiling and a spark follows."
+  ]
+}

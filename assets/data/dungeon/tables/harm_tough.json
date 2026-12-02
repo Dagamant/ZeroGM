@@ -1,0 +1,15 @@
+{
+  "id": "dungeon.harm.tough",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Trap harm: tough",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "a serious wound",
+    "a poison that lingers until treated",
+    "a fall that could break bones",
+    "trapped until help arrives",
+    "a serious wound to everyone in the room"
+  ]
+}

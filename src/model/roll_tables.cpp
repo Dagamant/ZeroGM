@@ -21,7 +21,7 @@ using services::Validator;
 // Categories in the order the tables screen shows them.
 const std::vector<std::string>& category_order() {
     static const std::vector<std::string> order = {
-        "Encounters", "Events", "Travel", "Towns", "Rumours", "Loot", "NPCs", "Names",
+        "Encounters", "Events", "Travel", "Towns", "Rumours", "Loot", "NPCs", "Names", "Dungeons",
     };
     return order;
 }

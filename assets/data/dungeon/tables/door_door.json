@@ -1,0 +1,16 @@
+{
+  "id": "dungeon.door.door",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Doors",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "a wooden door",
+    "a stout oak door",
+    "a stuck door",
+    "a door on squeaking hinges",
+    "a heavy stone door",
+    "a door with a peephole"
+  ]
+}

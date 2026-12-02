@@ -1,0 +1,16 @@
+{
+  "id": "dungeon.origin.theme.cave",
+  "type": "roll_table",
+  "version": 1,
+  "name": "Dungeon origins: cave",
+  "category": "Dungeons",
+  "hidden": true,
+  "entries": [
+    "a natural cave system carved by an underground river",
+    "a hermit's refuge, later dug deeper by others",
+    "a smugglers' route between the coast and the hills",
+    "a den used by beasts long before any people came",
+    "caves where an old people painted their gods on the walls",
+    "a lava tube from a long-dead volcano"
+  ]
+}
