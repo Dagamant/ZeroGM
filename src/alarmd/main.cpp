@@ -3,20 +3,23 @@
  *
  * zerogm-alarmd: rings ZeroGM countdowns when ZeroGM itself is not open.
  *
- * Installed as a systemd service by the .deb. Every half second it checks
- * the timers.json of each ZeroGM data folder it knows. When a running
- * countdown has reached zero and ZeroGM is not open for that folder, it plays
- * the timer's alarm sound. It never writes the file: ZeroGM shows the
- * "time's up" message the next time it opens.
+ * Installed as a systemd service by the .deb, running as an unprivileged
+ * system user. Every half second it checks the timers of each ZeroGM data
+ * folder it knows. When a running countdown has reached zero and ZeroGM is
+ * not open for that folder, it plays the timer's alarm sound. It never
+ * writes the timers: ZeroGM shows the "time's up" message the next time it
+ * opens.
  *
- * Data folders, first match wins:
- *   --data-dir DIR (repeatable), else $ZEROGM_DATA_DIR,
- *   else every /root/.local/share/zerogm and /home/<user>/.local/share/zerogm
- *   (rescanned every minute, so new users are picked up).
+ * Where the timers come from, first match wins:
+ *   --data-dir DIR (repeatable): DIR/timers.json and DIR/zerogm.pid,
+ *   else $ZEROGM_DATA_DIR the same way,
+ *   else the alarm spool (see model/alarm_spool.h): ZeroGM copies its
+ *   timers there, so the service never needs to read home folders.
  * Sounds: --assets DIR, else the installed assets, else the source tree.
  */
 
-#include "data_store.h"
+#include "alarm_spool.h"
+#include "json.h"
 #include "table_tools.h"
 
 #define MINIAUDIO_IMPLEMENTATION
@@ -43,6 +46,7 @@
 #include <filesystem>
 #include <fstream>
 #include <map>
+#include <optional>
 #include <set>
 #include <string>
 #include <thread>
@@ -71,9 +75,15 @@ void log(const std::string& text) {
     std::fflush(stderr);
 }
 
+// One set of timers to watch.
+struct Source {
+    fs::path timers;  // timers.json or its copy in the spool
+    fs::path pid;     // ZeroGM's pid file while it is open
+};
+
 // True when the pid file names a live ZeroGM process.
-bool zerogm_open(const fs::path& dir) {
-    std::ifstream pid_file(dir / "zerogm.pid");
+bool zerogm_open(const fs::path& pid_path) {
+    std::ifstream pid_file(pid_path);
     long pid = 0;
     if (!(pid_file >> pid) || pid <= 0) {
         return false;
@@ -86,20 +96,24 @@ bool zerogm_open(const fs::path& dir) {
     return name.rfind("zerogm", 0) == 0 && name != "zerogm-alarmd";
 }
 
-std::vector<fs::path> scan_data_dirs() {
-    std::vector<fs::path> dirs;
-    std::error_code ec;
-    auto add = [&dirs](const fs::path& dir) {
-        std::error_code e;
-        if (fs::is_directory(dir, e)) {
-            dirs.push_back(dir);
-        }
-    };
-    add("/root/.local/share/zerogm");
-    for (const auto& entry : fs::directory_iterator("/home", ec)) {
-        add(entry.path() / ".local/share/zerogm");
+std::vector<Source> spool_sources(const fs::path& spool) {
+    std::vector<Source> sources;
+    for (const auto& stem : model::table::spool_stems(spool)) {
+        sources.push_back({spool / (stem + ".json"), spool / (stem + ".pid")});
     }
-    return dirs;
+    return sources;
+}
+
+std::optional<services::Json> read_json(const fs::path& file) {
+    std::ifstream in(file, std::ios::binary);
+    if (!in) {
+        return std::nullopt;
+    }
+    auto json = services::Json::parse(in, nullptr, false);
+    if (json.is_discarded()) {
+        return std::nullopt;
+    }
+    return json;
 }
 
 class Player {
@@ -171,32 +185,34 @@ int main(int argc, char** argv) {
     std::signal(SIGTERM, on_signal);
     std::signal(SIGINT, on_signal);
 
-    std::vector<fs::path> dirs = fixed_dirs.empty() ? scan_data_dirs() : fixed_dirs;
-    log("watching " + std::to_string(dirs.size()) + " data folder(s), sounds in " + assets.string());
+    const fs::path spool = model::table::alarm_spool_dir();
+    std::vector<Source> fixed;
+    for (const auto& dir : fixed_dirs) {
+        fixed.push_back({dir / (std::string(model::table::kStoreName) + ".json"), dir / "zerogm.pid"});
+    }
+    if (fixed.empty()) {
+        log("watching " + spool.string() + ", sounds in " + assets.string());
+    } else {
+        log("watching " + std::to_string(fixed.size()) + " data folder(s), sounds in " + assets.string());
+    }
 
     std::map<fs::path, Folder> folders;
     std::set<std::string> handled;  // alarms already rung or left to ZeroGM
     Player player;
-    auto last_scan = std::chrono::steady_clock::now();
 
     while (g_running) {
-        if (fixed_dirs.empty() && std::chrono::steady_clock::now() - last_scan > std::chrono::minutes(1)) {
-            dirs = scan_data_dirs();
-            last_scan = std::chrono::steady_clock::now();
-        }
+        const auto sources = fixed.empty() ? spool_sources(spool) : fixed;
         const Millis now = model::table::wall_clock_now();
-        for (const auto& dir : dirs) {
-            auto& folder = folders[dir];
-            const fs::path file = dir / (std::string(model::table::kStoreName) + ".json");
+        for (const auto& source : sources) {
+            auto& folder = folders[source.timers];
+            const fs::path& file = source.timers;
             std::error_code ec;
             const auto mtime = fs::last_write_time(file, ec);
             if (ec) {
                 continue;
             }
             if (!folder.loaded || mtime != folder.mtime) {
-                services::DataStore store(dir);
-                std::string error;
-                if (const auto json = store.load(model::table::kStoreName, &error)) {
+                if (const auto json = read_json(file)) {
                     folder.tools = model::table::TableTools::from_json(*json);
                     folder.loaded = true;
                     folder.mtime = mtime;
@@ -209,9 +225,9 @@ int main(int argc, char** argv) {
             if (due.empty()) {
                 continue;
             }
-            const bool app_open = zerogm_open(dir);
+            const bool app_open = zerogm_open(source.pid);
             for (const auto& alarm : due) {
-                const std::string key = dir.string() + "|" + alarm.key;
+                const std::string key = source.timers.string() + "|" + alarm.key;
                 if (!handled.insert(key).second) {
                     continue;
                 }

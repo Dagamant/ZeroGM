@@ -33,6 +33,8 @@ public:
 
 private:
     static void timer_cb(lv_timer_t* timer);
+    // Copies timers.json to the alarm service's spool when it changed.
+    void sync_spool();
 
     viewmodel::BaseViewModel& view_model_;
     AssetManager& assets_;
@@ -40,6 +42,11 @@ private:
     std::unique_ptr<view::widgets::Toast> toast_;
     lv_timer_t* timer_{nullptr};
     std::filesystem::path pid_file_;
+    std::filesystem::path spool_;
+    std::string spool_stem_;
+    std::filesystem::file_time_type spool_synced_{};
+    bool spool_ok_{false};
+    uint32_t spool_checked_at_{0};
 };
 
 } // namespace app

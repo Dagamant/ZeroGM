@@ -8,6 +8,12 @@ ExecStart=/usr/bin/zerogm-alarmd
 Restart=always
 RestartSec=5
 Nice=10
+# Runs as a throwaway unprivileged user. It only reads the timers ZeroGM
+# copies to /var/lib/zerogm/alarms and plays sounds through the audio group.
+DynamicUser=yes
+SupplementaryGroups=audio
+ProtectHome=yes
+PrivateNetwork=yes
 
 [Install]
 WantedBy=multi-user.target
